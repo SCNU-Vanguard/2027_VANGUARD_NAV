@@ -2,7 +2,7 @@
 
 > 目标：提高哨兵车的定位精度。
 > 前提事实（已核对源码，非推测）：
-> - `small_gicp_relocalization` 无 `enable_relocalization` 参数（`start.sh` 里那段说明已过期）。
+> - `small_gicp_relocalization` 无 `enable_relocalization` 参数，不应按该参数切换重定位模式。
 > - Z-loc 后端支持 `common.frontend=legacy`，用近似时间同步（默认 `max_interval=0.05 s`）配对
 >   `sync_odom_topic` 与 `cloud_topic`（`src/backend/apps/node.cpp:107-140`）。
 > - `input_cloud_in_local_frame: false` 时，后端接受 **odom 系点云** 并自行转回传感器系。

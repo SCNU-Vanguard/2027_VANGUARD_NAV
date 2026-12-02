@@ -21,7 +21,7 @@ src/pb2025_robot_description.zip
 .deps/gtsam/
 
 # ===== 临时/回收目录 =====
-.tmp_run/tmp/
+.tmp_run/
 .Trash-*/
 .trash_*/
 .workbuddy/
@@ -32,6 +32,7 @@ src/pb2025_robot_description.zip
 .vscode/
 .idea/
 __pycache__/
+.pytest_cache/
 *.pyc
 .DS_Store
 

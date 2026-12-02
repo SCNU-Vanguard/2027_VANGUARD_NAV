@@ -339,10 +339,9 @@ startup_hint:
 │   ├── rmoss_interfaces/           # 消息与服务
 │   ├── chassis_cmd_world/          # 世界参考系底盘速度测试工具
 │   └── sdformat_tools/             # SDF 工具
-├── docs/                           # 分析、集成及历史调试记录
+├── docs/                           # 场地资料、集成及历史调试记录
 ├── .deps/deb/                      # 本地依赖安装包
-├── docs/                           # 场地资料与说明
-├── start.sh                        # 历史命令笔记，含旧路径和过期片段
+├── tools/                          # 录包与代价地图回归工具
 └── stop_all.sh                     # 按范围清理导航 / 仿真进程
 ```
 
