@@ -1,7 +1,0 @@
-cmake_minimum_required(VERSION 3.8)
-project(passage_costmap_check)
-find_package(ament_cmake REQUIRED)
-find_package(nav2_costmap_2d REQUIRED)
-find_package(rclcpp REQUIRED)
-add_executable(costmap main.cpp)
-ament_target_dependencies(costmap nav2_costmap_2d rclcpp)

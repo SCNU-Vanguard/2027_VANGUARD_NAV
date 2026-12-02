@@ -20,7 +20,6 @@
 #include <ignition/gazebo/components/Name.hh>
 #include <ignition/gazebo/components/Link.hh>
 #include <ignition/gazebo/components/Material.hh>
-#include <ignition/gazebo/components/VisualCmd.hh>
 
 #include <ignition/gazebo/SdfEntityCreator.hh>
 
@@ -86,7 +85,7 @@ class ignition::gazebo::systems::LightBarControllerPrivate
 public:
     void OnCmd(const ignition::msgs::Int32 &_msg);
     void Init(ignition::gazebo::EntityComponentManager &_ecm);
-    void UpdateVisualEnitiies(ignition::gazebo::EntityComponentManager &_ecm);
+    void UpdateVisualEnitiies();
 
 public:
     transport::Node node;
@@ -100,7 +99,7 @@ public:
     bool isDone{true};
     // cmd
     // 0:no light, 1:red light, 2:blue light, 3:yellow light, 4:white light
-    int targetState{0};
+    int targetState;
     bool change{false};
     std::mutex targetMutex;
 };
@@ -182,7 +181,7 @@ void LightBarController::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
         }
     }
     if(!this->dataPtr->isDone){
-        this->dataPtr->UpdateVisualEnitiies(_ecm);
+        this->dataPtr->UpdateVisualEnitiies();
         // check
         bool flag = true;
         for(auto &info: this->dataPtr->visualEntityInfos){
@@ -224,28 +223,17 @@ void LightBarControllerPrivate::Init(ignition::gazebo::EntityComponentManager &_
     }
 }
 
-void LightBarControllerPrivate::UpdateVisualEnitiies(
-    ignition::gazebo::EntityComponentManager &_ecm)
-{
-    // Update materials in place. Removing and recreating a visual on consecutive
-    // physics ticks races the GUI and sensor rendering threads in Fortress.
-    for (auto &info : this->visualEntityInfos) {
-        if (info.state != 0) {
-            continue;
+void LightBarControllerPrivate::UpdateVisualEnitiies(){
+    for(auto &info: this->visualEntityInfos){
+        if(info.state == 0){
+            this->creator->RequestRemoveEntity(info.entity);
+        }else if(info.state == 1){
+            info.entity = this->creator->CreateEntities(&(info.visualSdf));
+            this->creator->SetParent(info.entity , info.parentEntity);
         }
-        ignition::msgs::Visual command;
-        command.set_id(info.entity);
-        command.set_name(info.visualSdf.Name());
-        *command.mutable_material() = convert<ignition::msgs::Material>(*info.visualSdf.Material());
-        auto component = _ecm.Component<components::VisualCmd>(info.entity);
-        if (component) {
-            component->Data() = command;
-            _ecm.SetChanged(info.entity, components::VisualCmd::typeId,
-                ComponentState::OneTimeChange);
-        } else {
-            _ecm.CreateComponent(info.entity, components::VisualCmd(command));
-        }
-        info.state = 2;
+        if(info.state<2){
+            info.state++;
+        }  
     }
 }
 

@@ -1,9 +1,0 @@
-world: rmuc_2027
-robots:
-  rmuc_2027:
-  - name: red_standard_robot1
-    color: red
-    x_pose: '13.72'
-    y_pose: '13.50'
-    z_pose: '0.05'
-    yaw: '0.15'
