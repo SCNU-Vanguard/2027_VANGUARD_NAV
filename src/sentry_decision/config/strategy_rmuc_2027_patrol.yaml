@@ -1,0 +1,54 @@
+# rmuc_2027 CAD Field metres; north passage, red outpost. See README coordinate limits.
+schema: rmuc_2027_patrol_v1
+points:
+  supply: [3.0, 2.0, 0.0]  # User-selected simulated supply, not referee RFID area.
+  west_lower: [7.0, 5.0, 1.5708]
+  west_upper: [7.0, 10.0, 0.7]
+  outpost_front: [11.3, 12.3, 0.0]  # Exterior grey lane: first screenshot circle.
+  tunnel_approach: [11.85, 13.5, 0.0]
+  tunnel_entry: [12.50, 13.5, 0.0]
+  tunnel_exit: [13.98, 13.5, 0.0]
+  east_clearance: [15.30, 13.5, 0.0]
+  patrol_anchor: [16.75, 12.20, -1.5708]
+  patrol_a: [16.65, 12.20, -1.5708]
+  patrol_b: [16.90, 12.20, -1.5708]
+outbound: [west_lower, west_upper, outpost_front, tunnel_approach, tunnel_entry, tunnel_exit, east_clearance, patrol_anchor]
+tunnel_points: [tunnel_approach, tunnel_entry, tunnel_exit]
+supply_point: supply
+patrol:
+  # Conservative centre fence on the upper arm of the outpost white markings.
+  # This is a centre-position fence, not a replacement for Nav2 footprint collision.
+  polygon: [[16.35, 11.85], [17.25, 11.85], [17.25, 12.39], [16.35, 12.39]]
+  boundary_margin: 0.16
+  points: [patrol_a, patrol_b]
+thresholds:
+  supply_hp: 120
+  supply_ammo: 30
+  exit_hp: 380
+  exit_ammo: 280
+  arrival_radius: 0.12
+  default_speed_multiplier: 1.0
+  tunnel_speed_multiplier: 0.16
+  enemy_timeout: 0.3
+  enemy_lost_hold: 1.0
+  enemy_confidence: 0.6
+  stop_linear: 0.03
+  stop_angular: 0.05
+  stop_settle_time: 0.3
+  odom_timeout: 0.3
+  patrol_dwell: 1.0
+  patrol_plan_timeout: 0.5
+  fire_period: 0.25
+# Reactive priority, async actions return RUNNING and support halt/cancel.
+tree:
+  selector:
+    - sequence:
+        - condition: supply_required
+        - action: resupply
+    - sequence:
+        - condition: enemy_present
+        - action: engage
+    - sequence:
+        - condition: outbound_pending
+        - action: outbound
+    - action: patrol

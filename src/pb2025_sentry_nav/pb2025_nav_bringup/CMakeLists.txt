@@ -13,6 +13,8 @@ find_package(ament_lint_auto REQUIRED)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+install(PROGRAMS scripts/rviz2_compat.py DESTINATION lib/${PROJECT_NAME})
+
 ament_auto_package(
   INSTALL_TO_SHARE
   launch

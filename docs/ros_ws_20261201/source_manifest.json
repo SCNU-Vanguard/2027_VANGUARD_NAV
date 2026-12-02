@@ -1,0 +1,2298 @@
+[
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/package.xml",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/package.xml",
+    "sha256": "a1eafbf7c27d6faec7f1c0cfefe50cbb45831414b11f9d3f360b863d0ee83f41",
+    "target_sha256": "a1eafbf7c27d6faec7f1c0cfefe50cbb45831414b11f9d3f360b863d0ee83f41",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/CMakeLists.txt",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/CMakeLists.txt",
+    "sha256": "565681127e89d7b0df7b161183fbcd2b8220948f80ebfcb955663a8de0ac79f5",
+    "target_sha256": "565681127e89d7b0df7b161183fbcd2b8220948f80ebfcb955663a8de0ac79f5",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/costmap_plugins.xml",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/costmap_plugins.xml",
+    "sha256": "bc439b67648aa5e47cc153cc5b116a7e711fea3feb6364579b0d56f505a7da7a",
+    "target_sha256": "bc439b67648aa5e47cc153cc5b116a7e711fea3feb6364579b0d56f505a7da7a",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/src/layers/tunnel_layer.cpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/src/layers/tunnel_layer.cpp",
+    "sha256": "95683e9a0c883806434178ddae07b39432b22305112c5410db48505e2d7374b4",
+    "target_sha256": "95683e9a0c883806434178ddae07b39432b22305112c5410db48505e2d7374b4",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/src/layers/passage_inflation_layer.cpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/src/layers/passage_inflation_layer.cpp",
+    "sha256": "7a05de93afdddd4b503556496e122fc46c1a4a46d818c88f999fc52e5e4766e9",
+    "target_sha256": "7a05de93afdddd4b503556496e122fc46c1a4a46d818c88f999fc52e5e4766e9",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/src/layers/intensity_voxel_layer.cpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/src/layers/intensity_voxel_layer.cpp",
+    "sha256": "b40c0511ce3b31874df8e956d09db2b41060a08560d2228f1f0f93e63c78b8c0",
+    "target_sha256": "b40c0511ce3b31874df8e956d09db2b41060a08560d2228f1f0f93e63c78b8c0",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/passage_inflation_layer.hpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/passage_inflation_layer.hpp",
+    "sha256": "888583ca701cbd15a0cbc68eecebdad0b71193d0902811e728eae19bb3d121c3",
+    "target_sha256": "888583ca701cbd15a0cbc68eecebdad0b71193d0902811e728eae19bb3d121c3",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/tunnel_layer.hpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/tunnel_layer.hpp",
+    "sha256": "b39c4d75ddd66119ec57e1b3d24e699f4556e377e69763b42ee7289323cab4d1",
+    "target_sha256": "b39c4d75ddd66119ec57e1b3d24e699f4556e377e69763b42ee7289323cab4d1",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/intensity_voxel_layer.hpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/intensity_voxel_layer.hpp",
+    "sha256": "d439e154daaa80d934a7ec7c00bbe049fb00666beaf317206afe2d280ae44dcb",
+    "target_sha256": "d439e154daaa80d934a7ec7c00bbe049fb00666beaf317206afe2d280ae44dcb",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/traversability_grid.hpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/include/pb_nav2_plugins/layers/traversability_grid.hpp",
+    "sha256": "3aa2607c86970feec07a08b014e0de697a0a734a1f90b5ec0edfc1a3fa4a7920",
+    "target_sha256": "3aa2607c86970feec07a08b014e0de697a0a734a1f90b5ec0edfc1a3fa4a7920",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb_nav2_plugins/test/test_traversability_grid.cpp",
+    "target": "pb2025_sentry_nav/pb_nav2_plugins/test/test_traversability_grid.cpp",
+    "sha256": "0368de563418c73bdc1d43ab7825c31346bfa0e5f9aaa4e06bec856af35e4566",
+    "target_sha256": "0368de563418c73bdc1d43ab7825c31346bfa0e5f9aaa4e06bec856af35e4566",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/sensor_scan_generation/src/sensor_scan_generation.cpp",
+    "target": "pb2025_sentry_nav/sensor_scan_generation/src/sensor_scan_generation.cpp",
+    "sha256": "29abfeb8ab264a38bbf393c0f835046bf1e747da7d12215573966ea132219a7f",
+    "target_sha256": "29abfeb8ab264a38bbf393c0f835046bf1e747da7d12215573966ea132219a7f",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/sensor_scan_generation/include/sensor_scan_generation/sensor_scan_generation.hpp",
+    "target": "pb2025_sentry_nav/sensor_scan_generation/include/sensor_scan_generation/sensor_scan_generation.hpp",
+    "sha256": "bcb2717e71d4c103f6e8f13bbc7eec442c9484c527f180bcdea463d397d7363e",
+    "target_sha256": "bcb2717e71d4c103f6e8f13bbc7eec442c9484c527f180bcdea463d397d7363e",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/fake_vel_transform/src/fake_vel_transform.cpp",
+    "target": "pb2025_sentry_nav/fake_vel_transform/src/fake_vel_transform.cpp",
+    "sha256": "6b1c434f58d1c700f578e811f9c1b763dfb83984a638035f6641d0e23a448127",
+    "target_sha256": "6b1c434f58d1c700f578e811f9c1b763dfb83984a638035f6641d0e23a448127",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp",
+    "target": "pb2025_sentry_nav/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp",
+    "sha256": "9e7d3d7fa9b6c5f65c95e0cecfff29bddce082e4646d812af07e47e48eac3fd2",
+    "target_sha256": "9e7d3d7fa9b6c5f65c95e0cecfff29bddce082e4646d812af07e47e48eac3fd2",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/LICENSE",
+    "target": "mpc_controller/LICENSE",
+    "sha256": "fe3eea6c599e23a00c08c5f5cb2320c30adc8f8687db5fcec9b79a662c53ff6b",
+    "target_sha256": "fe3eea6c599e23a00c08c5f5cb2320c30adc8f8687db5fcec9b79a662c53ff6b",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/Doxyfile",
+    "target": "mpc_controller/Doxyfile",
+    "sha256": "2fca9ffeeff3f03f7af545ba1a39ccd28723b284459ef834b947fcb256d6a0ed",
+    "target_sha256": "2fca9ffeeff3f03f7af545ba1a39ccd28723b284459ef834b947fcb256d6a0ed",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/.gitignore",
+    "target": "mpc_controller/.gitignore",
+    "sha256": "066b790be3339712fae0c07bbf0aac7d6f450fd7780c2045ee278012e61374ac",
+    "target_sha256": "066b790be3339712fae0c07bbf0aac7d6f450fd7780c2045ee278012e61374ac",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/INSTALL_LOCAL.md",
+    "target": "mpc_controller/INSTALL_LOCAL.md",
+    "sha256": "08af81b731320bdb3076f58138db8f01b58c57b0f75ae5ae2ed7c99a0be76be6",
+    "target_sha256": "08af81b731320bdb3076f58138db8f01b58c57b0f75ae5ae2ed7c99a0be76be6",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/readme.md",
+    "target": "mpc_controller/readme.md",
+    "sha256": "2c811a43cd5d13b10044e89961aa54288fc5de84eec3181eecb083e7a888cc29",
+    "target_sha256": "2c811a43cd5d13b10044e89961aa54288fc5de84eec3181eecb083e7a888cc29",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/controller/package.xml",
+    "target": "mpc_controller/src/core/controller/controller/package.xml",
+    "sha256": "0ad92fea651b39de64f8ac8d35a279725904d91b7edcf4b4e6b278cf1755ae24",
+    "target_sha256": "0ad92fea651b39de64f8ac8d35a279725904d91b7edcf4b4e6b278cf1755ae24",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/controller/CMakeLists.txt",
+    "target": "mpc_controller/src/core/controller/controller/CMakeLists.txt",
+    "sha256": "c0539d830e6c3444956411288193dc6a6c751650c0fe8dac18d365ef6eb1c346",
+    "target_sha256": "c0539d830e6c3444956411288193dc6a6c751650c0fe8dac18d365ef6eb1c346",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/controller/src/controller.cpp",
+    "target": "mpc_controller/src/core/controller/controller/src/controller.cpp",
+    "sha256": "8b635a9572a5499299d757663131d4bee9c4e13d7bfadd9f58ea148c4588c4bd",
+    "target_sha256": "8b635a9572a5499299d757663131d4bee9c4e13d7bfadd9f58ea148c4588c4bd",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/controller/include/controller/controller.hpp",
+    "target": "mpc_controller/src/core/controller/controller/include/controller/controller.hpp",
+    "sha256": "005ddf127af55ca2a593b9cc97f4ecc4c69ab909c484064bc124ca27b9e1e500",
+    "target_sha256": "005ddf127af55ca2a593b9cc97f4ecc4c69ab909c484064bc124ca27b9e1e500",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/LICENSE",
+    "target": "mpc_controller/src/core/controller/mpc_controller/LICENSE",
+    "sha256": "143077f9f6a8de5a99f78c2c2472801fb53cf240277ef661642f079b9acdfff8",
+    "target_sha256": "143077f9f6a8de5a99f78c2c2472801fb53cf240277ef661642f079b9acdfff8",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/package.xml",
+    "target": "mpc_controller/src/core/controller/mpc_controller/package.xml",
+    "sha256": "6f3a230cd1aab20c241b04fa77009f5fc831517eb63e40e945bd399462a32010",
+    "target_sha256": "6f3a230cd1aab20c241b04fa77009f5fc831517eb63e40e945bd399462a32010",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/CMakeLists.txt",
+    "target": "mpc_controller/src/core/controller/mpc_controller/CMakeLists.txt",
+    "sha256": "61a926e38616722023c7ee9789dfdcf3f25ef10b3068719518dfa235f24e12de",
+    "target_sha256": "61a926e38616722023c7ee9789dfdcf3f25ef10b3068719518dfa235f24e12de",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/plugins.xml",
+    "target": "mpc_controller/src/core/controller/mpc_controller/plugins.xml",
+    "sha256": "6a5c738dda6d718ae2bd566bc8d6f55a88dd7643ad84e25c4ae034c5bb2556c6",
+    "target_sha256": "6a5c738dda6d718ae2bd566bc8d6f55a88dd7643ad84e25c4ae034c5bb2556c6",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/src/mpc_controller.cpp",
+    "target": "mpc_controller/src/core/controller/mpc_controller/src/mpc_controller.cpp",
+    "sha256": "438640e419eb516ca061477571c1bae8657acf34135a12af7601512bc7a2cc5d",
+    "target_sha256": "438640e419eb516ca061477571c1bae8657acf34135a12af7601512bc7a2cc5d",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/include/mpc_controller/path_sampling.hpp",
+    "target": "mpc_controller/src/core/controller/mpc_controller/include/mpc_controller/path_sampling.hpp",
+    "sha256": "12fc4e98f6e1abff86a74a2278310bb46a9f5e685542544c3037e37468d91b99",
+    "target_sha256": "12fc4e98f6e1abff86a74a2278310bb46a9f5e685542544c3037e37468d91b99",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/include/mpc_controller/collision_guard.hpp",
+    "target": "mpc_controller/src/core/controller/mpc_controller/include/mpc_controller/collision_guard.hpp",
+    "sha256": "c23cf1a74da496b3db571e8969c68297835295edc3bfd85e2e39885626d34b06",
+    "target_sha256": "c23cf1a74da496b3db571e8969c68297835295edc3bfd85e2e39885626d34b06",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/include/mpc_controller/mpc_controller.hpp",
+    "target": "mpc_controller/src/core/controller/mpc_controller/include/mpc_controller/mpc_controller.hpp",
+    "sha256": "b1a93b09767b95de0d44730b7a1b068dfec55f888bcf57f2aca96391922a8816",
+    "target_sha256": "b1a93b09767b95de0d44730b7a1b068dfec55f888bcf57f2aca96391922a8816",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/test/test_navigation_safety.cpp",
+    "target": "mpc_controller/src/core/controller/mpc_controller/test/test_navigation_safety.cpp",
+    "sha256": "2a92f0b2736fff1c666b60db769ead6802fcea162e7af314bb7d90300443a774",
+    "target_sha256": "2a92f0b2736fff1c666b60db769ead6802fcea162e7af314bb7d90300443a774",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/launch/mpc_simulation.launch.py",
+    "target": "mpc_controller/src/core/controller/mpc_controller/launch/mpc_simulation.launch.py",
+    "sha256": "c7308f64ff1d1d9336853338232237afb9d5c229bfac4b10b14a797f02925295",
+    "target_sha256": "a4be6ae47d63e6edc73cfa7177d6dc424e75f1828432726bfbbd46386e8e9640",
+    "adapted": true
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/config/nav2_params_rmuc_2027.yaml",
+    "target": "mpc_controller/src/core/controller/mpc_controller/config/nav2_params_rmuc_2027.yaml",
+    "sha256": "26f37d9a62ec702d19f6fe993299d619d8fd46c7e962f23f758926ea9bc5a0bc",
+    "target_sha256": "26f37d9a62ec702d19f6fe993299d619d8fd46c7e962f23f758926ea9bc5a0bc",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/controller/mpc_controller/config/nav2_params.yaml",
+    "target": "mpc_controller/src/core/controller/mpc_controller/config/nav2_params.yaml",
+    "sha256": "5ba12459e3338193d3728ff5f43263892143749ba1c49bf57e69c94706a1178e",
+    "target_sha256": "5ba12459e3338193d3728ff5f43263892143749ba1c49bf57e69c94706a1178e",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/package.xml",
+    "target": "mpc_controller/src/core/system_config/package.xml",
+    "sha256": "380d1d035e307d914203662420d9da477886476223b8f6b5dfb3e4bce9535d89",
+    "target_sha256": "380d1d035e307d914203662420d9da477886476223b8f6b5dfb3e4bce9535d89",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/CMakeLists.txt",
+    "target": "mpc_controller/src/core/system_config/CMakeLists.txt",
+    "sha256": "eba50709c6009619ab75948fa97136a9cb3b73573116af6e531a42b891715901",
+    "target_sha256": "eba50709c6009619ab75948fa97136a9cb3b73573116af6e531a42b891715901",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/src/proto_util.cpp",
+    "target": "mpc_controller/src/core/system_config/src/proto_util.cpp",
+    "sha256": "a2d13de855536fb15edee075c0ef1a09c113f6fed94b6e71588bdfbe50f96681",
+    "target_sha256": "a2d13de855536fb15edee075c0ef1a09c113f6fed94b6e71588bdfbe50f96681",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/src/system_config.cpp",
+    "target": "mpc_controller/src/core/system_config/src/system_config.cpp",
+    "sha256": "f65f1771accc5f2363e2fc109ce50be4cf10514291c92f9146d5f1c44c64d3b3",
+    "target_sha256": "f65f1771accc5f2363e2fc109ce50be4cf10514291c92f9146d5f1c44c64d3b3",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/system_config.pb.txt",
+    "target": "mpc_controller/src/core/system_config/system_config/system_config.pb.txt",
+    "sha256": "5b2c5b04c011eaacfc1de1d80c19895820cec6ab9ba04f11d4300c3de96caad8",
+    "target_sha256": "5b2c5b04c011eaacfc1de1d80c19895820cec6ab9ba04f11d4300c3de96caad8",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/system_config.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/system_config.proto",
+    "sha256": "eeb65068408b03ad3537c56d17168f819d026dc25d7b15cc003a31148de9f1f8",
+    "target_sha256": "eeb65068408b03ad3537c56d17168f819d026dc25d7b15cc003a31148de9f1f8",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/common_protos/geometry_protos/points.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/common_protos/geometry_protos/points.proto",
+    "sha256": "5719b2c03429002c4f553c645e01b090dfa9f1e1e6b81169605de5733de4e229",
+    "target_sha256": "5719b2c03429002c4f553c645e01b090dfa9f1e1e6b81169605de5733de4e229",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/rpp_controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/rpp_controller.proto",
+    "sha256": "d8b3371ab9a190aad94e95cbd4e02c33dee3be2e9bbc39301da1c5209a922c5b",
+    "target_sha256": "d8b3371ab9a190aad94e95cbd4e02c33dee3be2e9bbc39301da1c5209a922c5b",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/controller.proto",
+    "sha256": "c9183939d6c6535fab4a136092eec37a5d035fb0741ec19966ea834c782cd6aa",
+    "target_sha256": "c9183939d6c6535fab4a136092eec37a5d035fb0741ec19966ea834c782cd6aa",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/pid_controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/pid_controller.proto",
+    "sha256": "eaa1fd5198df1028659963719cc5b845548acbef3c2efebd49533252f0bffdbf",
+    "target_sha256": "eaa1fd5198df1028659963719cc5b845548acbef3c2efebd49533252f0bffdbf",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/lqr_controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/lqr_controller.proto",
+    "sha256": "5ced888e12db5db11fb0fc0a93c4e112245ae2fb69827953a0edca4fd8cea11d",
+    "target_sha256": "5ced888e12db5db11fb0fc0a93c4e112245ae2fb69827953a0edca4fd8cea11d",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/mpc_controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/mpc_controller.proto",
+    "sha256": "b567339580e0e7e56deef66b05de25e2c97132939b20cdf91ae11a40ba149fb6",
+    "target_sha256": "b567339580e0e7e56deef66b05de25e2c97132939b20cdf91ae11a40ba149fb6",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/orca_controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/orca_controller.proto",
+    "sha256": "276619a10e0c0d71062a362b520675e457cc71a7ba24e12977f8dd7b5b0490da",
+    "target_sha256": "276619a10e0c0d71062a362b520675e457cc71a7ba24e12977f8dd7b5b0490da",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/controller_protos/apf_controller.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/controller_protos/apf_controller.proto",
+    "sha256": "79ab393cbef2a8e80916cbc601f9f101336fdd7eefc538722460f91c753237db",
+    "target_sha256": "79ab393cbef2a8e80916cbc601f9f101336fdd7eefc538722460f91c753237db",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/path_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/path_planner.proto",
+    "sha256": "e1d38231a16c46eb4f33ab92b59fbbcbfa169f32962b6479ab2056191472a239",
+    "target_sha256": "e1d38231a16c46eb4f33ab92b59fbbcbfa169f32962b6479ab2056191472a239",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/ga_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/ga_planner.proto",
+    "sha256": "400a2f952ed0ed28f9362b3f94d3aa8e45421cda6e0b5f23133d5d7c5e596084",
+    "target_sha256": "400a2f952ed0ed28f9362b3f94d3aa8e45421cda6e0b5f23133d5d7c5e596084",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/aco_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/aco_planner.proto",
+    "sha256": "7e7dfa9d3305749e3da06d6e54015647a87c4c494301c150410de1158ec52366",
+    "target_sha256": "7e7dfa9d3305749e3da06d6e54015647a87c4c494301c150410de1158ec52366",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/pso_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/pso_planner.proto",
+    "sha256": "4bbdacc03726dd907eeaedde4b2dd009626e352d76ef012c5d3f5b1ca7849256",
+    "target_sha256": "4bbdacc03726dd907eeaedde4b2dd009626e352d76ef012c5d3f5b1ca7849256",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/evolutionary_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/evolutionary_planner/evolutionary_planner.proto",
+    "sha256": "526a350889f75ca967dc285e6f487db532a4b1e3c52bfd3d87c1d7a3a3ac5dcd",
+    "target_sha256": "526a350889f75ca967dc285e6f487db532a4b1e3c52bfd3d87c1d7a3a3ac5dcd",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/sample_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/sample_planner.proto",
+    "sha256": "913495b611a3384ad069ba6b401b41e6342556fe0f419ac586f23cbd681c5923",
+    "target_sha256": "913495b611a3384ad069ba6b401b41e6342556fe0f419ac586f23cbd681c5923",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/rrt_star_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/rrt_star_planner.proto",
+    "sha256": "e132a4b48d84225bfc09a601b94a6e7fe8e1e632f1e80ed8dfee77c93f650508",
+    "target_sha256": "e132a4b48d84225bfc09a601b94a6e7fe8e1e632f1e80ed8dfee77c93f650508",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/rrt_connect_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/rrt_connect_planner.proto",
+    "sha256": "deb6f94da3266981d0c16fcf693d038185014d73414fff85005880537c067eb3",
+    "target_sha256": "deb6f94da3266981d0c16fcf693d038185014d73414fff85005880537c067eb3",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/rrt_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/rrt_planner.proto",
+    "sha256": "36750f3e122718d01eb9bf4e4ae24e2e115763f712fc95a057e596deab574931",
+    "target_sha256": "36750f3e122718d01eb9bf4e4ae24e2e115763f712fc95a057e596deab574931",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/informed_rrt_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/sample_planner/informed_rrt_planner.proto",
+    "sha256": "b496701ae83769639b6adfffefd8543947d7d06c651127d2f320b1af74d229ed",
+    "target_sha256": "b496701ae83769639b6adfffefd8543947d7d06c651127d2f320b1af74d229ed",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/graph_planner/graph_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/graph_planner/graph_planner.proto",
+    "sha256": "accd70cd286974a921f03d84bb16bc0df75de20e728324373184ffe0715a1d44",
+    "target_sha256": "accd70cd286974a921f03d84bb16bc0df75de20e728324373184ffe0715a1d44",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/system_config/path_planner_protos/graph_planner/hybrid_astar_planner.proto",
+    "target": "mpc_controller/src/core/system_config/system_config/path_planner_protos/graph_planner/hybrid_astar_planner.proto",
+    "sha256": "995966a34858e485df9a99be8488060060e85a0ef297bad16dde4e86aeb7314f",
+    "target_sha256": "995966a34858e485df9a99be8488060060e85a0ef297bad16dde4e86aeb7314f",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/include/system_config/proto_util.h",
+    "target": "mpc_controller/src/core/system_config/include/system_config/proto_util.h",
+    "sha256": "54c6a5dde838b786f687cc245cb8da342c73f025cbff22bce03e7a264957c611",
+    "target_sha256": "54c6a5dde838b786f687cc245cb8da342c73f025cbff22bce03e7a264957c611",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/system_config/include/system_config/system_config.h",
+    "target": "mpc_controller/src/core/system_config/include/system_config/system_config.h",
+    "sha256": "3b2d6336ff2e2fc8fea896e2df33b420fa24d7838b27e46e87e5fc65c1bd55aa",
+    "target_sha256": "3b2d6336ff2e2fc8fea896e2df33b420fa24d7838b27e46e87e5fc65c1bd55aa",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/package.xml",
+    "target": "mpc_controller/src/core/common/package.xml",
+    "sha256": "0cbd1fc3251f3ebedc08fd2f2b8fb26fe15a9c910edb8c6d706520c7552ae834",
+    "target_sha256": "0cbd1fc3251f3ebedc08fd2f2b8fb26fe15a9c910edb8c6d706520c7552ae834",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/CMakeLists.txt",
+    "target": "mpc_controller/src/core/common/CMakeLists.txt",
+    "sha256": "a1e46442e0666da2e0043373ebce0e2f6424e5cde630a3f68f3ae11cf60e4c58",
+    "target_sha256": "a1e46442e0666da2e0043373ebce0e2f6424e5cde630a3f68f3ae11cf60e4c58",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/conanfile.txt",
+    "target": "mpc_controller/src/core/common/conanfile.txt",
+    "sha256": "83e9d943f1e36692afd4accfc316fcb88fe0390eb8a38531a8f1c1c4de3a24ab",
+    "target_sha256": "83e9d943f1e36692afd4accfc316fcb88fe0390eb8a38531a8f1c1c4de3a24ab",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/math/math_helper.cpp",
+    "target": "mpc_controller/src/core/common/src/math/math_helper.cpp",
+    "sha256": "5611fc3cdde425bcd05afb85078ccf05f1e19d7ecaae61d51a89c13be5ae6004",
+    "target_sha256": "5611fc3cdde425bcd05afb85078ccf05f1e19d7ecaae61d51a89c13be5ae6004",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/vec2d.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/vec2d.cpp",
+    "sha256": "784651c8e87baa7d7431da82e35fedb67f82058ebcc7ba2cb9255f140f69394d",
+    "target_sha256": "784651c8e87baa7d7431da82e35fedb67f82058ebcc7ba2cb9255f140f69394d",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/angles.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/angles.cpp",
+    "sha256": "53bf07361e44e63cb093ea942e4c4803f2ffb7b5ba2b2a67f98de2b1648785ec",
+    "target_sha256": "53bf07361e44e63cb093ea942e4c4803f2ffb7b5ba2b2a67f98de2b1648785ec",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/collision_checker.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/collision_checker.cpp",
+    "sha256": "285978adfdec655fe96913d07badb8b8f7f1222b4e8e9aae4a4167c349d631f0",
+    "target_sha256": "285978adfdec655fe96913d07badb8b8f7f1222b4e8e9aae4a4167c349d631f0",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/curve.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/curve.cpp",
+    "sha256": "c41c90b0e0d6675f12347de2d2b3d0583b104567d9d167fefdeb995c8d10f85e",
+    "target_sha256": "c41c90b0e0d6675f12347de2d2b3d0583b104567d9d167fefdeb995c8d10f85e",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/dubins_curve.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/dubins_curve.cpp",
+    "sha256": "097e79b67c5194084a4839b778df7bc4b7ef9eead9d62a65944afcc546d15fae",
+    "target_sha256": "097e79b67c5194084a4839b778df7bc4b7ef9eead9d62a65944afcc546d15fae",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/cubic_spline_curve.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/cubic_spline_curve.cpp",
+    "sha256": "61a84a11ec24bc750aec13c4cd712afb9ea389e9b7413a8faed86689a07a106c",
+    "target_sha256": "61a84a11ec24bc750aec13c4cd712afb9ea389e9b7413a8faed86689a07a106c",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/reeds_shepp_curve.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/reeds_shepp_curve.cpp",
+    "sha256": "cf5484ca803f7db61c1c3fd240c5c656b24f3684e04da94e493ea1b99e19fd48",
+    "target_sha256": "cf5484ca803f7db61c1c3fd240c5c656b24f3684e04da94e493ea1b99e19fd48",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/bezier_curve.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/bezier_curve.cpp",
+    "sha256": "b1f7a6551ec9e10dd36b42aeb65b8fb04bbe3a51b8798c2903c73d21399e06db",
+    "target_sha256": "b1f7a6551ec9e10dd36b42aeb65b8fb04bbe3a51b8798c2903c73d21399e06db",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/bspline_curve.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/bspline_curve.cpp",
+    "sha256": "aa8e6806182706b0fc13f22446d1b0eab5f8304754ab31b88a6f62496dde8196",
+    "target_sha256": "aa8e6806182706b0fc13f22446d1b0eab5f8304754ab31b88a6f62496dde8196",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/geometry/curve/quintic_polynomial.cpp",
+    "target": "mpc_controller/src/core/common/src/geometry/curve/quintic_polynomial.cpp",
+    "sha256": "6593ea96861ceed3564005f3e878ca185a0f819800f4dfa5a6a41731d5550daa",
+    "target_sha256": "6593ea96861ceed3564005f3e878ca185a0f819800f4dfa5a6a41731d5550daa",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/util/visualizer.cpp",
+    "target": "mpc_controller/src/core/common/src/util/visualizer.cpp",
+    "sha256": "1a37baedec52b6b8260075b299b067f3d13dc7928959ffcadc8b5fc4af1241fd",
+    "target_sha256": "1a37baedec52b6b8260075b299b067f3d13dc7928959ffcadc8b5fc4af1241fd",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/src/util/visualizer.cpp.back",
+    "target": "mpc_controller/src/core/common/src/util/visualizer.cpp.back",
+    "sha256": "fc8723034c7697951e06df93e5bea21be13fb8072314543a6592fc51b5fca499",
+    "target_sha256": "fc8723034c7697951e06df93e5bea21be13fb8072314543a6592fc51b5fca499",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/math/math_helper.h",
+    "target": "mpc_controller/src/core/common/include/common/math/math_helper.h",
+    "sha256": "8d080f514e897231a02adf9ac204a86479ba1025987ba4419caff7a88a523f4c",
+    "target_sha256": "8d080f514e897231a02adf9ac204a86479ba1025987ba4419caff7a88a523f4c",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/structure/node.h",
+    "target": "mpc_controller/src/core/common/include/common/structure/node.h",
+    "sha256": "a4e69fff5fe85843f1505aecc7ad673d2bef703a8f55da1ac41b9944888436f0",
+    "target_sha256": "a4e69fff5fe85843f1505aecc7ad673d2bef703a8f55da1ac41b9944888436f0",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/structure/singleton.h",
+    "target": "mpc_controller/src/core/common/include/common/structure/singleton.h",
+    "sha256": "de80827848db5927568a66db16fd5ebddd418cb7b3b4c85cb4f9d9248a8f7e7c",
+    "target_sha256": "de80827848db5927568a66db16fd5ebddd418cb7b3b4c85cb4f9d9248a8f7e7c",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/structure/kd_tree.h",
+    "target": "mpc_controller/src/core/common/include/common/structure/kd_tree.h",
+    "sha256": "8ba2cc38c1b9b46a37a63e4fa2f927eeec4290580a75ea90e70f7d833627204a",
+    "target_sha256": "8ba2cc38c1b9b46a37a63e4fa2f927eeec4290580a75ea90e70f7d833627204a",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/point.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/point.h",
+    "sha256": "b45b2aa529cc26a2428b66b146400ab01045e28d95abd098cde51c3fb92f9fa4",
+    "target_sha256": "b45b2aa529cc26a2428b66b146400ab01045e28d95abd098cde51c3fb92f9fa4",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/angles.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/angles.h",
+    "sha256": "014daa7f464c2012613adc119af8977ce18f630abe6acc3c186343a6b0483aeb",
+    "target_sha256": "014daa7f464c2012613adc119af8977ce18f630abe6acc3c186343a6b0483aeb",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/collision_checker.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/collision_checker.h",
+    "sha256": "98232bf2712a984fb1a01c151521ee26c9760c3f7b78996886a4e75fd970a128",
+    "target_sha256": "98232bf2712a984fb1a01c151521ee26c9760c3f7b78996886a4e75fd970a128",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/vec2d.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/vec2d.h",
+    "sha256": "2a4874190d07d4a7a28abeae42ea2c1636ab981b10c0e6af644f15f6fd5d560d",
+    "target_sha256": "2a4874190d07d4a7a28abeae42ea2c1636ab981b10c0e6af644f15f6fd5d560d",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/curve.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/curve.h",
+    "sha256": "e34f2acf681863f3a54d984bb6106fbc06976a4bad8736b54cf325e6009b2d68",
+    "target_sha256": "e34f2acf681863f3a54d984bb6106fbc06976a4bad8736b54cf325e6009b2d68",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/quintic_polynomial.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/quintic_polynomial.h",
+    "sha256": "ed0068e8c1513cfbabea33d407ad38731c245428537e3633d974af128fe269b5",
+    "target_sha256": "ed0068e8c1513cfbabea33d407ad38731c245428537e3633d974af128fe269b5",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/dubins_curve.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/dubins_curve.h",
+    "sha256": "3b4f195d3cf8deab071794a5a1d7ce5a32907dfc1c280fbe270d7fcb2a2de4be",
+    "target_sha256": "3b4f195d3cf8deab071794a5a1d7ce5a32907dfc1c280fbe270d7fcb2a2de4be",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/bspline_curve.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/bspline_curve.h",
+    "sha256": "9163c965368067d7784a993ff289b35cde0e514397937aadadc4398b210b8fa0",
+    "target_sha256": "9163c965368067d7784a993ff289b35cde0e514397937aadadc4398b210b8fa0",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/bezier_curve.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/bezier_curve.h",
+    "sha256": "97976c0898dade598fa6e601389cad43a8e44ee5f6b9a312c95779ef530a8776",
+    "target_sha256": "97976c0898dade598fa6e601389cad43a8e44ee5f6b9a312c95779ef530a8776",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/reeds_shepp_curve.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/reeds_shepp_curve.h",
+    "sha256": "480a7d4195ea2d44cacee7c2a3142e6a4a6e58f5ac35f7342d044159f17c0242",
+    "target_sha256": "480a7d4195ea2d44cacee7c2a3142e6a4a6e58f5ac35f7342d044159f17c0242",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/geometry/curve/cubic_spline_curve.h",
+    "target": "mpc_controller/src/core/common/include/common/geometry/curve/cubic_spline_curve.h",
+    "sha256": "0d0cd3725887f3da4d3a905d54e6544c44265b0ca0ec60f49c2b31fcab0832e5",
+    "target_sha256": "0d0cd3725887f3da4d3a905d54e6544c44265b0ca0ec60f49c2b31fcab0832e5",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/util/log.h",
+    "target": "mpc_controller/src/core/common/include/common/util/log.h",
+    "sha256": "eb2e701d7ac1e9dec197e37be209ce31eca95e017fae09edebf916c14d82c785",
+    "target_sha256": "eb2e701d7ac1e9dec197e37be209ce31eca95e017fae09edebf916c14d82c785",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/src/core/common/include/common/util/visualizer.hpp",
+    "target": "mpc_controller/src/core/common/include/common/util/visualizer.hpp",
+    "sha256": "b17ebe23b6639c4ebcaaf6cf97cf58fe3fde987fc7c4346e623c8873acbb7bac",
+    "target_sha256": "b17ebe23b6639c4ebcaaf6cf97cf58fe3fde987fc7c4346e623c8873acbb7bac",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/3rd/conaninfo.txt",
+    "target": "mpc_controller/3rd/conaninfo.txt",
+    "sha256": "9e5b8aefcdd24779b475f0c3af292819ebb4a535078734a6f8463ca84d6f5948",
+    "target_sha256": "9e5b8aefcdd24779b475f0c3af292819ebb4a535078734a6f8463ca84d6f5948",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/3rd/conanfile.py",
+    "target": "mpc_controller/3rd/conanfile.py",
+    "sha256": "c8518c64f714b794f0f6546d8204fc0968530aab2426a380be888da482eb0e9a",
+    "target_sha256": "c8518c64f714b794f0f6546d8204fc0968530aab2426a380be888da482eb0e9a",
+    "adapted": false
+  },
+  {
+    "source": "mpc_controller/3rd/conan_install.sh",
+    "target": "mpc_controller/3rd/conan_install.sh",
+    "sha256": "0f5ab8a0885bba952bab677a719ed105cab50de4061fed55c5544335cca4b0e1",
+    "target_sha256": "0f5ab8a0885bba952bab677a719ed105cab50de4061fed55c5544335cca4b0e1",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/ros-humble-osqp-vendor_0.2.0-1jammy.20260304.202429_amd64.deb",
+    "target": "osqp_vendor/ros-humble-osqp-vendor_0.2.0-1jammy.20260304.202429_amd64.deb",
+    "sha256": "2235f52eede6bb8dceaf86104a7056d76db63f26480f4fb294567a8a0cb25063",
+    "target_sha256": "2235f52eede6bb8dceaf86104a7056d76db63f26480f4fb294567a8a0cb25063",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/package.xml",
+    "target": "osqp_vendor/package.xml",
+    "sha256": "004954eb8a74af46d6be8440b009fdb0d311dba090337d78954ee0eb4033936f",
+    "target_sha256": "004954eb8a74af46d6be8440b009fdb0d311dba090337d78954ee0eb4033936f",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/CMakeLists.txt",
+    "target": "osqp_vendor/CMakeLists.txt",
+    "sha256": "97a24b223ba1f13a6923f0433def280b7129b2e2652f1b4b4cb66313a00de04f",
+    "target_sha256": "97a24b223ba1f13a6923f0433def280b7129b2e2652f1b4b4cb66313a00de04f",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/README.md",
+    "target": "osqp_vendor/README.md",
+    "sha256": "8a1f8904e161bf9db8ae22d30275d4d7f313bccff7120f84e39237bbf014e3a8",
+    "target_sha256": "8a1f8904e161bf9db8ae22d30275d4d7f313bccff7120f84e39237bbf014e3a8",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/COPYRIGHT",
+    "target": "osqp_vendor/COPYRIGHT",
+    "sha256": "7afcf6aaca3ae3eda3c72335ef642ac254fd8d7ad5637b84c334e73c8a181d4c",
+    "target_sha256": "7afcf6aaca3ae3eda3c72335ef642ac254fd8d7ad5637b84c334e73c8a181d4c",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/libosqp.so",
+    "target": "osqp_vendor/vendor/lib/libosqp.so",
+    "sha256": "2ceb66df604fdd55163154377c2fb38513a3c78d755e223ee28b0d37c57a64c6",
+    "target_sha256": "2ceb66df604fdd55163154377c2fb38513a3c78d755e223ee28b0d37c57a64c6",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/libqdldl.so",
+    "target": "osqp_vendor/vendor/lib/libqdldl.so",
+    "sha256": "8b7e93085ddd9671f923800315d373678b5f3c4d895c02b89556197bac5e9df5",
+    "target_sha256": "8b7e93085ddd9671f923800315d373678b5f3c4d895c02b89556197bac5e9df5",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/libqdldl.a",
+    "target": "osqp_vendor/vendor/lib/libqdldl.a",
+    "sha256": "94c021748eb4bd6c0be1d0b2525c0345ff0a9987364e7f6a8dc39e45fd355e97",
+    "target_sha256": "94c021748eb4bd6c0be1d0b2525c0345ff0a9987364e7f6a8dc39e45fd355e97",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/libosqp.a",
+    "target": "osqp_vendor/vendor/lib/libosqp.a",
+    "sha256": "fdfb916b21b62ddddc3fb759f07fe7e119946ca3b7900b5b66558e436c19f477",
+    "target_sha256": "fdfb916b21b62ddddc3fb759f07fe7e119946ca3b7900b5b66558e436c19f477",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/cmake/qdldl/qdldl-targets.cmake",
+    "target": "osqp_vendor/vendor/lib/cmake/qdldl/qdldl-targets.cmake",
+    "sha256": "ab7b84e54c143c7360a2e813db88bb164331f42558e5cd656d0da823b38b3191",
+    "target_sha256": "ab7b84e54c143c7360a2e813db88bb164331f42558e5cd656d0da823b38b3191",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/cmake/qdldl/qdldl-config.cmake",
+    "target": "osqp_vendor/vendor/lib/cmake/qdldl/qdldl-config.cmake",
+    "sha256": "ca9f48f7cc0168b8b4e5527e2b25440df1e39187f4ec0f7300cf0f4e67ce57e5",
+    "target_sha256": "ca9f48f7cc0168b8b4e5527e2b25440df1e39187f4ec0f7300cf0f4e67ce57e5",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/cmake/qdldl/qdldl-targets-none.cmake",
+    "target": "osqp_vendor/vendor/lib/cmake/qdldl/qdldl-targets-none.cmake",
+    "sha256": "99d8de113f072d8ca09bbdd0796f347e5ba4baa3fb360d5b9a3da8ed498aad34",
+    "target_sha256": "99d8de113f072d8ca09bbdd0796f347e5ba4baa3fb360d5b9a3da8ed498aad34",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/cmake/osqp/osqp-targets.cmake",
+    "target": "osqp_vendor/vendor/lib/cmake/osqp/osqp-targets.cmake",
+    "sha256": "695202c95d558641b5bad1687c14e2396f9b44b21f124bb74f0d04b9f227b911",
+    "target_sha256": "695202c95d558641b5bad1687c14e2396f9b44b21f124bb74f0d04b9f227b911",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/cmake/osqp/osqp-targets-none.cmake",
+    "target": "osqp_vendor/vendor/lib/cmake/osqp/osqp-targets-none.cmake",
+    "sha256": "c9332e7d1f745144d7d78e4b7d037ea400bde25a9f08c1bffcb2ec17b046121b",
+    "target_sha256": "c9332e7d1f745144d7d78e4b7d037ea400bde25a9f08c1bffcb2ec17b046121b",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/lib/cmake/osqp/osqp-config.cmake",
+    "target": "osqp_vendor/vendor/lib/cmake/osqp/osqp-config.cmake",
+    "sha256": "88599b2a1e3334ad8119e0ec7244e45495e96d772063bacdeae8c5c4f550c680",
+    "target_sha256": "88599b2a1e3334ad8119e0ec7244e45495e96d772063bacdeae8c5c4f550c680",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/qdldl/qdldl_types.h",
+    "target": "osqp_vendor/vendor/include/qdldl/qdldl_types.h",
+    "sha256": "8648792a8d97e6bab1107863eea44ea96e71d4e56ddde257929e60e05088bf88",
+    "target_sha256": "8648792a8d97e6bab1107863eea44ea96e71d4e56ddde257929e60e05088bf88",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/qdldl/qdldl.h",
+    "target": "osqp_vendor/vendor/include/qdldl/qdldl.h",
+    "sha256": "655d5e234e247e8b0d61f476586ba78abdb7d98eb7919e738c19da5116a985ca",
+    "target_sha256": "655d5e234e247e8b0d61f476586ba78abdb7d98eb7919e738c19da5116a985ca",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/auxil.h",
+    "target": "osqp_vendor/vendor/include/osqp/auxil.h",
+    "sha256": "1e8ca1d2d5a012715d7e5416250b5bb19a7315bc84f94dd097990d0e1f6980a3",
+    "target_sha256": "1e8ca1d2d5a012715d7e5416250b5bb19a7315bc84f94dd097990d0e1f6980a3",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/util.h",
+    "target": "osqp_vendor/vendor/include/osqp/util.h",
+    "sha256": "5de324451e9fe8b2f0c2921a4ccf2eff6d7ea75dd3bfac420ade74cca56a17dc",
+    "target_sha256": "5de324451e9fe8b2f0c2921a4ccf2eff6d7ea75dd3bfac420ade74cca56a17dc",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/lin_sys.h",
+    "target": "osqp_vendor/vendor/include/osqp/lin_sys.h",
+    "sha256": "20ff31b415f86576068170833a95075d05e6f7077d3e92d3b5226453dc221ef9",
+    "target_sha256": "20ff31b415f86576068170833a95075d05e6f7077d3e92d3b5226453dc221ef9",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/scaling.h",
+    "target": "osqp_vendor/vendor/include/osqp/scaling.h",
+    "sha256": "115a21bdb28c4dda236fd7c1d44d5fa62546ffeff12cc2346cf42283e482c4bc",
+    "target_sha256": "115a21bdb28c4dda236fd7c1d44d5fa62546ffeff12cc2346cf42283e482c4bc",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/proj.h",
+    "target": "osqp_vendor/vendor/include/osqp/proj.h",
+    "sha256": "c4dd3e009756b2834fed55ae13080c2757bfe97b994de596b0b7a9afb58b2538",
+    "target_sha256": "c4dd3e009756b2834fed55ae13080c2757bfe97b994de596b0b7a9afb58b2538",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/polish.h",
+    "target": "osqp_vendor/vendor/include/osqp/polish.h",
+    "sha256": "8138562f59f7430fb93c438dc882db59ec5627ecdceab3eddfea815cb72aed89",
+    "target_sha256": "8138562f59f7430fb93c438dc882db59ec5627ecdceab3eddfea815cb72aed89",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/ctrlc.h",
+    "target": "osqp_vendor/vendor/include/osqp/ctrlc.h",
+    "sha256": "dfce86e1bb835cd285163ec0e3fb03f4ac22900fcbbb3c53a263258c80b69c5f",
+    "target_sha256": "dfce86e1bb835cd285163ec0e3fb03f4ac22900fcbbb3c53a263258c80b69c5f",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/osqp_configure.h",
+    "target": "osqp_vendor/vendor/include/osqp/osqp_configure.h",
+    "sha256": "4f7ed6eda0fb5df2af2192ccc1bbc8ac35741a01ad71b2f18a0f9c4103dafd97",
+    "target_sha256": "4f7ed6eda0fb5df2af2192ccc1bbc8ac35741a01ad71b2f18a0f9c4103dafd97",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/lin_alg.h",
+    "target": "osqp_vendor/vendor/include/osqp/lin_alg.h",
+    "sha256": "2b4ed81f5a2e2e7eb34a9b7b3b875824c8aee1381b308a2bd86b8faf15efad34",
+    "target_sha256": "2b4ed81f5a2e2e7eb34a9b7b3b875824c8aee1381b308a2bd86b8faf15efad34",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/error.h",
+    "target": "osqp_vendor/vendor/include/osqp/error.h",
+    "sha256": "abd178fedd4f9c91381b6580ed2b4512d749770c823ddc0e3b1053828b42d8cb",
+    "target_sha256": "abd178fedd4f9c91381b6580ed2b4512d749770c823ddc0e3b1053828b42d8cb",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/types.h",
+    "target": "osqp_vendor/vendor/include/osqp/types.h",
+    "sha256": "5d37d2351e5c604c3b7944c60a6d4f594b65bee89ecdacb573d2787a5fa913cc",
+    "target_sha256": "5d37d2351e5c604c3b7944c60a6d4f594b65bee89ecdacb573d2787a5fa913cc",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/osqp.h",
+    "target": "osqp_vendor/vendor/include/osqp/osqp.h",
+    "sha256": "fd7243e3907e26618f8965954a9cba3c29d16a3622ca96696bb8503972b3cc6b",
+    "target_sha256": "fd7243e3907e26618f8965954a9cba3c29d16a3622ca96696bb8503972b3cc6b",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/glob_opts.h",
+    "target": "osqp_vendor/vendor/include/osqp/glob_opts.h",
+    "sha256": "c6501648c91054c54d09474a045a761b88430ff79fdfc2e0d1d4f3b7f5e343fe",
+    "target_sha256": "c6501648c91054c54d09474a045a761b88430ff79fdfc2e0d1d4f3b7f5e343fe",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/cs.h",
+    "target": "osqp_vendor/vendor/include/osqp/cs.h",
+    "sha256": "ce356eb51d39d3852cce3fe4a1ea9c8df72f651426d9585a1d4478ef00c7b546",
+    "target_sha256": "ce356eb51d39d3852cce3fe4a1ea9c8df72f651426d9585a1d4478ef00c7b546",
+    "adapted": false
+  },
+  {
+    "source": "osqp_vendor/vendor/include/osqp/constants.h",
+    "target": "osqp_vendor/vendor/include/osqp/constants.h",
+    "sha256": "baf7ec847bf0daa040b13cff196e7f1332da0fe3c6c921af968a462666a15ceb",
+    "target_sha256": "baf7ec847bf0daa040b13cff196e7f1332da0fe3c6c921af968a462666a15ceb",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/small_gicp_relocalization/src/small_gicp_relocalization.cpp",
+    "target": "pb2025_sentry_nav/small_gicp_relocalization/src/small_gicp_relocalization.cpp",
+    "sha256": "5692931e273625e361c1f55d053942d2803af42124702d5e1a6be293c830ec0d",
+    "target_sha256": "5692931e273625e361c1f55d053942d2803af42124702d5e1a6be293c830ec0d",
+    "adapted": false
+  },
+  {
+    "source": "rmoss_gazebo/rmoss_gz_base/CMakeLists.txt",
+    "target": "rmoss_gazebo/rmoss_gz_base/CMakeLists.txt",
+    "sha256": "e2d0aaae12109140d9f5230746d32fbdcee221bd570476f77c05a51dd03e9b77",
+    "target_sha256": "e2d0aaae12109140d9f5230746d32fbdcee221bd570476f77c05a51dd03e9b77",
+    "adapted": false
+  },
+  {
+    "source": "rmoss_gazebo/rmoss_gz_base/src/chassis_controller.cpp",
+    "target": "rmoss_gazebo/rmoss_gz_base/src/chassis_controller.cpp",
+    "sha256": "b25e883f596ccc709d2cd06ac39cfaecda419f11af14675535fdb50a2208f8e6",
+    "target_sha256": "b25e883f596ccc709d2cd06ac39cfaecda419f11af14675535fdb50a2208f8e6",
+    "adapted": false
+  },
+  {
+    "source": "rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/chassis_controller.hpp",
+    "target": "rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/chassis_controller.hpp",
+    "sha256": "0e637a529752380756ac9f2307932fa31d7cc2ed784335dde56cfebd364bb32f",
+    "target_sha256": "0e637a529752380756ac9f2307932fa31d7cc2ed784335dde56cfebd364bb32f",
+    "adapted": false
+  },
+  {
+    "source": "rmoss_gazebo/rmoss_gz_plugins/plugins/light_bar_controller/LightBarController.cc",
+    "target": "rmoss_gazebo/rmoss_gz_plugins/plugins/light_bar_controller/LightBarController.cc",
+    "sha256": "44f2e4bab1425dd1bea8ce6ca60e5b2df53b4c6a3f4e63af90f4d0661e33b805",
+    "target_sha256": "44f2e4bab1425dd1bea8ce6ca60e5b2df53b4c6a3f4e63af90f4d0661e33b805",
+    "adapted": false
+  },
+  {
+    "source": "rmoss_gazebo/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc",
+    "target": "rmoss_gazebo/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc",
+    "sha256": "336f398d6433bd2cce03a88b691c3b25cd88e0f44c5ae2c2e56ed672847bc31e",
+    "target_sha256": "336f398d6433bd2cce03a88b691c3b25cd88e0f44c5ae2c2e56ed672847bc31e",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/launch/gazebo.launch.py",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/launch/gazebo.launch.py",
+    "sha256": "aa8bea00bfbbdb55aba76625749832ad8e71b0be940a7b0bced241b232c80284",
+    "target_sha256": "aa8bea00bfbbdb55aba76625749832ad8e71b0be940a7b0bced241b232c80284",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/launch/bringup_sim.launch.py",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/launch/bringup_sim.launch.py",
+    "sha256": "910c20e92a32849a6ac172381ee613c06cb276681e16ec87af3ae34fa8b6a78d",
+    "target_sha256": "910c20e92a32849a6ac172381ee613c06cb276681e16ec87af3ae34fa8b6a78d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/launch/spawn_robots.launch.py",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/launch/spawn_robots.launch.py",
+    "sha256": "49ea1a9089b460bd9d9422af65c57b47feaa882b794158a4e4ae5bce791357b4",
+    "target_sha256": "49ea1a9089b460bd9d9422af65c57b47feaa882b794158a4e4ae5bce791357b4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/config/gz_world.yaml",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/config/gz_world.yaml",
+    "sha256": "a8ee35c3d6fdb4f28bf31fa1c5f2d8604a96dc6df22b1396f9546b67a27693d9",
+    "target_sha256": "a8ee35c3d6fdb4f28bf31fa1c5f2d8604a96dc6df22b1396f9546b67a27693d9",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/worlds/rmuc_2027_world.sdf",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/worlds/rmuc_2027_world.sdf",
+    "sha256": "3581d8f5fba25c12239a32a4c8c10e30de5ed5ea571f4a3f748590e2d37ed746",
+    "target_sha256": "3581d8f5fba25c12239a32a4c8c10e30de5ed5ea571f4a3f748590e2d37ed746",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/ign/gui_rmuc_2027.config",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/ign/gui_rmuc_2027.config",
+    "sha256": "9b73145be2f4d245ff4465e6b96b6ca0b7652ac98ca8724b62eaa9e77aa85e78",
+    "target_sha256": "9b73145be2f4d245ff4465e6b96b6ca0b7652ac98ca8724b62eaa9e77aa85e78",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/config/simulation/nav2_params_rmuc_2027.yaml",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/config/simulation/nav2_params_rmuc_2027.yaml",
+    "sha256": "94869c068ccd47997772e1d7a3e74147f0bff72bf9814b84684aa6a0be723816",
+    "target_sha256": "94869c068ccd47997772e1d7a3e74147f0bff72bf9814b84684aa6a0be723816",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/config/simulation/rmuc_2027_traversability.grid",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/config/simulation/rmuc_2027_traversability.grid",
+    "sha256": "f8da37838a99f7106104d02d1bbb2c57611530a47e08a38088de6ee971542b87",
+    "target_sha256": "f8da37838a99f7106104d02d1bbb2c57611530a47e08a38088de6ee971542b87",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/map/simulation/rmuc_2027.yaml",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/map/simulation/rmuc_2027.yaml",
+    "sha256": "587853c2e0299e8a2a04c217f0e154ec0f3efbd674489c608abda817d97ae8b7",
+    "target_sha256": "587853c2e0299e8a2a04c217f0e154ec0f3efbd674489c608abda817d97ae8b7",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/map/simulation/rmuc_2027.pgm",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/map/simulation/rmuc_2027.pgm",
+    "sha256": "48da965625b840853e319e16c7a373b8676c8816512697d24932ce704c5fcb2c",
+    "target_sha256": "48da965625b840853e319e16c7a373b8676c8816512697d24932ce704c5fcb2c",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/pcd/simulation/rmuc_2027.pcd",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/pcd/simulation/rmuc_2027.pcd",
+    "sha256": "2f5c6029aeaf46ff9e24608051b11d4a9105a72c76b9f7fc0df253be95041b76",
+    "target_sha256": "2f5c6029aeaf46ff9e24608051b11d4a9105a72c76b9f7fc0df253be95041b76",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/rviz/nav2_rmuc_2027.rviz",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/rviz/nav2_rmuc_2027.rviz",
+    "sha256": "afeb24cd874912f1b30df0c50163d3a9f3807cc073cf031fcdc44b380ab87ac7",
+    "target_sha256": "afeb24cd874912f1b30df0c50163d3a9f3807cc073cf031fcdc44b380ab87ac7",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/scripts/rviz2_compat.py",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/scripts/rviz2_compat.py",
+    "sha256": "acc0a2bbc638351e8c9aac54379539c34513530da09b9f35c70bfecd808d66e8",
+    "target_sha256": "acc0a2bbc638351e8c9aac54379539c34513530da09b9f35c70bfecd808d66e8",
+    "adapted": false
+  },
+  {
+    "source": "sentry_decision/launch/mpc_simulation.launch.py",
+    "target": "sentry_decision/launch/mpc_simulation.launch.py",
+    "sha256": "36eab43f7ed6303f31ba042e197599cc9281246d3eae15af40a13574f7c74fde",
+    "target_sha256": "bd57187d1382191fa8052ddc64070f06c3a67018f9a09f844c52f3b942c298c7",
+    "adapted": true
+  },
+  {
+    "source": "sentry_decision/launch/tunnel_simulation.launch.py",
+    "target": "sentry_decision/launch/tunnel_simulation.launch.py",
+    "sha256": "c0e15d840bdcdb3ff80027a605e0858090451265fefd064e65b215a474cd9fd8",
+    "target_sha256": "c0e15d840bdcdb3ff80027a605e0858090451265fefd064e65b215a474cd9fd8",
+    "adapted": false
+  },
+  {
+    "source": "sentry_decision/config/tunnel_spawn_south_test.yaml",
+    "target": "sentry_decision/config/tunnel_spawn_south_test.yaml",
+    "sha256": "876264aab39f62a9adae13875b7ce8a591834b48addba1c5816bd12decbeaa7d",
+    "target_sha256": "876264aab39f62a9adae13875b7ce8a591834b48addba1c5816bd12decbeaa7d",
+    "adapted": false
+  },
+  {
+    "source": "sentry_decision/test/test_mpc_launch.py",
+    "target": "sentry_decision/test/test_mpc_launch.py",
+    "sha256": "56286eaab5a3811330f1489f8c96d8d1590193acd707041b8e1c936b76937a0d",
+    "target_sha256": "070d26a0056ad9c57b86923fe5e88f21e4df0d5a8edf5dba3a581f5f296526aa",
+    "adapted": true
+  },
+  {
+    "source": "sentry_decision/README.md",
+    "target": "sentry_decision/README.md",
+    "sha256": "731127b7a8cf1cae2bce618395d580227cd9dded140dbcac56985ce3a1bab770",
+    "target_sha256": "2ea8fb451e1bcf976257ff9b489a83e45d9ac7c6b76b5ee2993ce3c68c9d8e77",
+    "adapted": true
+  },
+  {
+    "source": "sentry_decision/SIMULATION_LOCAL.md",
+    "target": "sentry_decision/SIMULATION_LOCAL.md",
+    "sha256": "e25427bad0341d0e6dbf02284b3041b2ae4d5fda67bbdefafd84686de3bfc1bc",
+    "target_sha256": "e25427bad0341d0e6dbf02284b3041b2ae4d5fda67bbdefafd84686de3bfc1bc",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/build_traversability_annotations.py",
+    "target": "rmu_gazebo_simulator/tools/build_traversability_annotations.py",
+    "sha256": "8ca3bf4e2dd0ba6d791eb7615906dc59aba64b2ca3ec3690bd80db1349c5b8d0",
+    "target_sha256": "6a49584a81d62f1967d38bcffe1ac208f227ba4cb8df7827f3629cb5686f8112",
+    "adapted": true
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/optimize_field_geometry.py",
+    "target": "rmu_gazebo_simulator/tools/optimize_field_geometry.py",
+    "sha256": "f6f35128b7eaa492a59561895385316a2a0ea72300ca6167379b9342efada593",
+    "target_sha256": "f6f35128b7eaa492a59561895385316a2a0ea72300ca6167379b9342efada593",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/restore_tunnel_geometry.py",
+    "target": "rmu_gazebo_simulator/tools/restore_tunnel_geometry.py",
+    "sha256": "56dfcd15c8784224288a510915228880d09eacc70fd780ab5251017f23737f1f",
+    "target_sha256": "56dfcd15c8784224288a510915228880d09eacc70fd780ab5251017f23737f1f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/check_tunnel_geometry.py",
+    "target": "rmu_gazebo_simulator/tools/check_tunnel_geometry.py",
+    "sha256": "22ce28bf1bbe48baa47a49f94bcb9c8d500a73aa7885cddda03ee349c72f5bb5",
+    "target_sha256": "22ce28bf1bbe48baa47a49f94bcb9c8d500a73aa7885cddda03ee349c72f5bb5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/restore_field_geometry.py",
+    "target": "rmu_gazebo_simulator/tools/restore_field_geometry.py",
+    "sha256": "f814427e7a2fa3e43bb31fae9f30fc43b5aa8903670b7f9a478f4019aa29d6a4",
+    "target_sha256": "f814427e7a2fa3e43bb31fae9f30fc43b5aa8903670b7f9a478f4019aa29d6a4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/refine_rmuc2027_traversability.py",
+    "target": "rmu_gazebo_simulator/tools/refine_rmuc2027_traversability.py",
+    "sha256": "09309ce81c7bb352af973388d3c69ecb85543df143fa301c4bcbae2eb3b7512e",
+    "target_sha256": "09309ce81c7bb352af973388d3c69ecb85543df143fa301c4bcbae2eb3b7512e",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/tools/import_rmuc2027.py",
+    "target": "rmu_gazebo_simulator/tools/import_rmuc2027.py",
+    "sha256": "5eaaa76c3bfe4b9ed4aa37febdb22bcd70e2dc0c5e01c2e9574ba77d3878b94b",
+    "target_sha256": "5eaaa76c3bfe4b9ed4aa37febdb22bcd70e2dc0c5e01c2e9574ba77d3878b94b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/RMUC_2027_PORT.md",
+    "target": "rmu_gazebo_simulator/RMUC_2027_PORT.md",
+    "sha256": "a3022b53d6207e8ac98c1dafd4059563d09a1eb3da35fe435490ac2c6a142c08",
+    "target_sha256": "a3022b53d6207e8ac98c1dafd4059563d09a1eb3da35fe435490ac2c6a142c08",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/model.sdf",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/model.sdf",
+    "sha256": "f6ab738f79d3464111898b5756221afe2052c8ea597a6b6bd0185c119cdc75cf",
+    "target_sha256": "f6ab738f79d3464111898b5756221afe2052c8ea597a6b6bd0185c119cdc75cf",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/model.config",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/model.config",
+    "sha256": "893e04d405a8aad31eb4196ef88d144deb1d11a102cb21cb25edbcfea44a30bd",
+    "target_sha256": "893e04d405a8aad31eb4196ef88d144deb1d11a102cb21cb25edbcfea44a30bd",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/UPSTREAM_README.md",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/UPSTREAM_README.md",
+    "sha256": "73795a08fdcb6ccb153d54dec33fca88b765214510d1671b1a85c80ac76a09bc",
+    "target_sha256": "73795a08fdcb6ccb153d54dec33fca88b765214510d1671b1a85c80ac76a09bc",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/source.json",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/source.json",
+    "sha256": "ba19b2a24d2c16d08ece0db034c2e21bc8ed0328d82f57a76a3b569074a8b442",
+    "target_sha256": "ba19b2a24d2c16d08ece0db034c2e21bc8ed0328d82f57a76a3b569074a8b442",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/field_geometry.json",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/field_geometry.json",
+    "sha256": "27a991c9580f461e1494ee08e65fc17439cb848710e69417a9e20696d82d2003",
+    "target_sha256": "27a991c9580f461e1494ee08e65fc17439cb848710e69417a9e20696d82d2003",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/field_reference.json",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/field_reference.json",
+    "sha256": "c7eb6a1ca7f522dfb8e18d9f15f95adadb070f22d1aabb1ffb4fd54d3b493155",
+    "target_sha256": "c7eb6a1ca7f522dfb8e18d9f15f95adadb070f22d1aabb1ffb4fd54d3b493155",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_0.stl",
+    "sha256": "27153187ec74def0373954eb9112eea893d803bef682c6f95cb42a278bf932aa",
+    "target_sha256": "27153187ec74def0373954eb9112eea893d803bef682c6f95cb42a278bf932aa",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_1.stl",
+    "sha256": "2e262142ea381f2d72f007fe663662fc71669aa8ec9563ba53dd0794271a5f0d",
+    "target_sha256": "2e262142ea381f2d72f007fe663662fc71669aa8ec9563ba53dd0794271a5f0d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_2.stl",
+    "sha256": "05e61624131fc62f64a188a54dc028ddfc3ce4083f4372f87c6d8c077051ff36",
+    "target_sha256": "05e61624131fc62f64a188a54dc028ddfc3ce4083f4372f87c6d8c077051ff36",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_3.stl",
+    "sha256": "6b299e75e66d5bca17128e2f17619e96b4670582020bfef4fd7e8219cf23b4b0",
+    "target_sha256": "6b299e75e66d5bca17128e2f17619e96b4670582020bfef4fd7e8219cf23b4b0",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_4.stl",
+    "sha256": "4346f45228d424994d65c562941bb760fbe32560f4675d3efbde5ebe66cf0971",
+    "target_sha256": "4346f45228d424994d65c562941bb760fbe32560f4675d3efbde5ebe66cf0971",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_5.stl",
+    "sha256": "2b4bb6d2bf666d2e0e328086426303b1c110f14b714e93be67cd151284676915",
+    "target_sha256": "2b4bb6d2bf666d2e0e328086426303b1c110f14b714e93be67cd151284676915",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_6.stl",
+    "sha256": "fac0fc68d231d1c32703abb85d1a1f597a19f9cf590c3eb0689ed964d5789b7d",
+    "target_sha256": "fac0fc68d231d1c32703abb85d1a1f597a19f9cf590c3eb0689ed964d5789b7d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_7.stl",
+    "sha256": "0e8526fd087c5e31f7713d2ed35eb8931cf1bb0626fb4ed6695101c50fa407de",
+    "target_sha256": "0e8526fd087c5e31f7713d2ed35eb8931cf1bb0626fb4ed6695101c50fa407de",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_8.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_8.stl",
+    "sha256": "c29204cabd7064d6180f86f3c8548d09a55970efc81bcc012ec225a182e9703d",
+    "target_sha256": "c29204cabd7064d6180f86f3c8548d09a55970efc81bcc012ec225a182e9703d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_9.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_9.stl",
+    "sha256": "4ec99caf20f544d30d72f65ceb83d153c4e5c368123795f0be34dfd1797fb5c3",
+    "target_sha256": "4ec99caf20f544d30d72f65ceb83d153c4e5c368123795f0be34dfd1797fb5c3",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_10.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_10.stl",
+    "sha256": "f1861be5ca0c25b58bbd59d41fe01b03a8b06659a3cdcd032d67b122acae8f7b",
+    "target_sha256": "f1861be5ca0c25b58bbd59d41fe01b03a8b06659a3cdcd032d67b122acae8f7b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_11.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_11.stl",
+    "sha256": "78976ea3f235fd267a1c60678903a77d345ce338df9234bed266d1077994113b",
+    "target_sha256": "78976ea3f235fd267a1c60678903a77d345ce338df9234bed266d1077994113b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_12.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_12.stl",
+    "sha256": "332a0e750bd8aac2f3209293c5c5994a802d4a2d17e8c5efcc3ef0602826b6d3",
+    "target_sha256": "332a0e750bd8aac2f3209293c5c5994a802d4a2d17e8c5efcc3ef0602826b6d3",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_13.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_13.stl",
+    "sha256": "42a024a8a2fffefe678c5ae73dc5fba89fa76962419bb5a5af0f95e492408ef5",
+    "target_sha256": "42a024a8a2fffefe678c5ae73dc5fba89fa76962419bb5a5af0f95e492408ef5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_14.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_14.stl",
+    "sha256": "ae58d426d77664d655aec1e79cfcfe8c9a90e77be60c8ea673c35acd04a04703",
+    "target_sha256": "ae58d426d77664d655aec1e79cfcfe8c9a90e77be60c8ea673c35acd04a04703",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_15.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_15.stl",
+    "sha256": "52f8ec6b51e7c1491515fa789252b40544bf047b8be2416bdf00dc44245eee96",
+    "target_sha256": "52f8ec6b51e7c1491515fa789252b40544bf047b8be2416bdf00dc44245eee96",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_16.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_16.stl",
+    "sha256": "3761601775855b3cf177b792563eb8c1190054a698ce1f927836215406ac5f1f",
+    "target_sha256": "3761601775855b3cf177b792563eb8c1190054a698ce1f927836215406ac5f1f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_17.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_17.stl",
+    "sha256": "5bc837bb3296815cbb01404efc3cfd7fe3b0d1a4399cad5776576d6cbc2174ae",
+    "target_sha256": "5bc837bb3296815cbb01404efc3cfd7fe3b0d1a4399cad5776576d6cbc2174ae",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_18.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_18.stl",
+    "sha256": "3aa993179f0c8fbd55d291fc9839ca716b18485f05eb1c2cbc7975820af7f552",
+    "target_sha256": "3aa993179f0c8fbd55d291fc9839ca716b18485f05eb1c2cbc7975820af7f552",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_19.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_19.stl",
+    "sha256": "e732a108edb784582c64f44170785ecbebca2197a2a37139b04d71885e4fe66d",
+    "target_sha256": "e732a108edb784582c64f44170785ecbebca2197a2a37139b04d71885e4fe66d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_20.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_20.stl",
+    "sha256": "851f6921a751bf395b86a43971730b4e6fa6d94dd9e488470daabe56b033b261",
+    "target_sha256": "851f6921a751bf395b86a43971730b4e6fa6d94dd9e488470daabe56b033b261",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_21.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_21.stl",
+    "sha256": "41708449672c1b091954a8356a171e05947ea01e4e62279b530d2cf1da53d098",
+    "target_sha256": "41708449672c1b091954a8356a171e05947ea01e4e62279b530d2cf1da53d098",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_22.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_22.stl",
+    "sha256": "7cc037c442decdc85d007bd2b390657b5bb5d7818a86c347b0c0b241cd2e697b",
+    "target_sha256": "7cc037c442decdc85d007bd2b390657b5bb5d7818a86c347b0c0b241cd2e697b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_23.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_23.stl",
+    "sha256": "5cc72a5d2dd9c0dd40cc1ef48550fc302e1ee1e7aaec11722bdbd4cf0a393ca5",
+    "target_sha256": "5cc72a5d2dd9c0dd40cc1ef48550fc302e1ee1e7aaec11722bdbd4cf0a393ca5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_24.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_24.stl",
+    "sha256": "de5d867d9b99becec6924bb8a1d5c1df56f1f020e5a021e6722c978415079edd",
+    "target_sha256": "de5d867d9b99becec6924bb8a1d5c1df56f1f020e5a021e6722c978415079edd",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_25.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_25.stl",
+    "sha256": "69e1bf50cf76845b0fd822e1f18bc83b660c4068e79699be3fd5644e2bbd7a32",
+    "target_sha256": "69e1bf50cf76845b0fd822e1f18bc83b660c4068e79699be3fd5644e2bbd7a32",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_26.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_26.stl",
+    "sha256": "8a87dfac1ca98faaba6077495520112d0b491d53f31cd2f2b1666f73d0e30b37",
+    "target_sha256": "8a87dfac1ca98faaba6077495520112d0b491d53f31cd2f2b1666f73d0e30b37",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_27.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_27.stl",
+    "sha256": "59426387f2a06908a0b66335f1365b67125470403777bc8b9e29bb58153bf979",
+    "target_sha256": "59426387f2a06908a0b66335f1365b67125470403777bc8b9e29bb58153bf979",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_28.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_28.stl",
+    "sha256": "593380918efc0561b3bc2df9ac769bae69abccbe6b4ab67cff0b09b039b2d80f",
+    "target_sha256": "593380918efc0561b3bc2df9ac769bae69abccbe6b4ab67cff0b09b039b2d80f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_29.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_29.stl",
+    "sha256": "012b209911c147464cfde321282bed2917679b698197bbac5db392fd4353e47f",
+    "target_sha256": "012b209911c147464cfde321282bed2917679b698197bbac5db392fd4353e47f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_30.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_30.stl",
+    "sha256": "3eb9704e6b92ab1169eb8b9c439f89e78cee379795660897063f63f7e17d429b",
+    "target_sha256": "3eb9704e6b92ab1169eb8b9c439f89e78cee379795660897063f63f7e17d429b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_31.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_31.stl",
+    "sha256": "53220205b9168599ebb249a60602e91714f3a1f8dfcab7e5e7ef92f601c7814f",
+    "target_sha256": "53220205b9168599ebb249a60602e91714f3a1f8dfcab7e5e7ef92f601c7814f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_32.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_32.stl",
+    "sha256": "60df67c99de9c6ccb1fddb5f15c5ddb18dea44e2364a537d15593117245865f4",
+    "target_sha256": "60df67c99de9c6ccb1fddb5f15c5ddb18dea44e2364a537d15593117245865f4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_33.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_33.stl",
+    "sha256": "277f3bdd1dd74b911b3f623cb384f25547580f9c0ef458021938099c573f8cff",
+    "target_sha256": "277f3bdd1dd74b911b3f623cb384f25547580f9c0ef458021938099c573f8cff",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_34.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_34.stl",
+    "sha256": "760bd1b970507c4fc43947c56b2cde516832594f769f7be8c6930b44f17f750a",
+    "target_sha256": "760bd1b970507c4fc43947c56b2cde516832594f769f7be8c6930b44f17f750a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_35.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_35.stl",
+    "sha256": "0b85c98f7bed7a85b8825b37257e4885d841239776a1e5a4e45ce6ead55b8ef8",
+    "target_sha256": "0b85c98f7bed7a85b8825b37257e4885d841239776a1e5a4e45ce6ead55b8ef8",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_36.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_36.stl",
+    "sha256": "8a1df52065471778668517baf3ffaae126e41db1b49ff9d70774d59cb751d96c",
+    "target_sha256": "8a1df52065471778668517baf3ffaae126e41db1b49ff9d70774d59cb751d96c",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_37.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_37.stl",
+    "sha256": "f36416851fc7d9222dea83508abd22d3267fc2a9f5ab1d9a9c0dadeb23ea33a5",
+    "target_sha256": "f36416851fc7d9222dea83508abd22d3267fc2a9f5ab1d9a9c0dadeb23ea33a5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_38.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/cad_38.stl",
+    "sha256": "76dd1239afdc2322560adeab75ce1f382d7f3c7e7562f087d361afd0c11c0e5f",
+    "target_sha256": "76dd1239afdc2322560adeab75ce1f382d7f3c7e7562f087d361afd0c11c0e5f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_0.stl",
+    "sha256": "c47e28509199a74c998d55ccaac7790402a5bedd94f7b6fe55ef02f4e6012a16",
+    "target_sha256": "c47e28509199a74c998d55ccaac7790402a5bedd94f7b6fe55ef02f4e6012a16",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_1.stl",
+    "sha256": "5075d5b9d2f843f5bf88f343c36a3a4d30ca157997a6d8e49243d245757fbe41",
+    "target_sha256": "5075d5b9d2f843f5bf88f343c36a3a4d30ca157997a6d8e49243d245757fbe41",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_2.stl",
+    "sha256": "3ff5afd027b6561917c5d9637dade7bda5e4656d84098c0381ee5f9c6ae6f026",
+    "target_sha256": "3ff5afd027b6561917c5d9637dade7bda5e4656d84098c0381ee5f9c6ae6f026",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_3.stl",
+    "sha256": "4c17d0d5bf101098780da470f209db46ab70b4f13ab07467d31e881bf2c00042",
+    "target_sha256": "4c17d0d5bf101098780da470f209db46ab70b4f13ab07467d31e881bf2c00042",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_4.stl",
+    "sha256": "e82eb55f20bf61686ef75df09054b0f9b533cc1dcad297bd8fe01faee06783c2",
+    "target_sha256": "e82eb55f20bf61686ef75df09054b0f9b533cc1dcad297bd8fe01faee06783c2",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_5.stl",
+    "sha256": "0ed6b2ae4c2e9aa38015ef9ec33d2b628c099f7d334aed6ba4ed5bf3b75f3fe5",
+    "target_sha256": "0ed6b2ae4c2e9aa38015ef9ec33d2b628c099f7d334aed6ba4ed5bf3b75f3fe5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_6.stl",
+    "sha256": "40883e000085dd6669d492997fb08535d08c136b9c7ae3c07ba0297bc5047694",
+    "target_sha256": "40883e000085dd6669d492997fb08535d08c136b9c7ae3c07ba0297bc5047694",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_0_7.stl",
+    "sha256": "9c35284206295ede2154db335a9b597b0900627e8225969146d01b0bce6bd32f",
+    "target_sha256": "9c35284206295ede2154db335a9b597b0900627e8225969146d01b0bce6bd32f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_0.stl",
+    "sha256": "145c2dc52e314cf962e1283157f6b627543446ba9b0c5600c77f4de41449a3c9",
+    "target_sha256": "145c2dc52e314cf962e1283157f6b627543446ba9b0c5600c77f4de41449a3c9",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_1.stl",
+    "sha256": "c59f79e1fbcf133672bc9697f86c9b9170f73ec162f6a75f18150aeb7e47d2a3",
+    "target_sha256": "c59f79e1fbcf133672bc9697f86c9b9170f73ec162f6a75f18150aeb7e47d2a3",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_3.stl",
+    "sha256": "6f16224d8efa4ee8f44fe59fb06355400b90dbdd8c51d4f4a02cdc8535e9b84c",
+    "target_sha256": "6f16224d8efa4ee8f44fe59fb06355400b90dbdd8c51d4f4a02cdc8535e9b84c",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_4.stl",
+    "sha256": "e5b0b98be0dccab69200af828ee696d39dd51883bbaafcb995ca3248a0641605",
+    "target_sha256": "e5b0b98be0dccab69200af828ee696d39dd51883bbaafcb995ca3248a0641605",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_5.stl",
+    "sha256": "5ba937736d087f56453b608ea0947435232976929656bba5480b6acd4f01487c",
+    "target_sha256": "5ba937736d087f56453b608ea0947435232976929656bba5480b6acd4f01487c",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_6.stl",
+    "sha256": "fe39eaf77d0cc35b379754615bc27771f97f8b844af6887c6fb5ee3b5b9c627d",
+    "target_sha256": "fe39eaf77d0cc35b379754615bc27771f97f8b844af6887c6fb5ee3b5b9c627d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_1_7.stl",
+    "sha256": "cb372ee6f1e5caec2108bec8b27ffc84c4d7a093aa2c9d2bb3813ca368a7ec6a",
+    "target_sha256": "cb372ee6f1e5caec2108bec8b27ffc84c4d7a093aa2c9d2bb3813ca368a7ec6a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_0.stl",
+    "sha256": "b2974bb9b3d55831535d543dd50647b7416627ba3723e6ee53445111038351ce",
+    "target_sha256": "b2974bb9b3d55831535d543dd50647b7416627ba3723e6ee53445111038351ce",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_1.stl",
+    "sha256": "d30c1684113f70ff2d58f1a9d255129bda9d5489e8a4c124d94940b96904e51a",
+    "target_sha256": "d30c1684113f70ff2d58f1a9d255129bda9d5489e8a4c124d94940b96904e51a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_2.stl",
+    "sha256": "2b6ddcf84c9c25b047f6fe8e8f5d1a2a3fe65367afa43fa499ce224086a60334",
+    "target_sha256": "2b6ddcf84c9c25b047f6fe8e8f5d1a2a3fe65367afa43fa499ce224086a60334",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_3.stl",
+    "sha256": "44e2b777c5be2cd1ee12f0edf0467e2e19b4b2844e44f723e7d3df189ae0d02d",
+    "target_sha256": "44e2b777c5be2cd1ee12f0edf0467e2e19b4b2844e44f723e7d3df189ae0d02d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_4.stl",
+    "sha256": "8686905e53bc0dcba4731dec1a2f17325fd68f2c16d66046341f9c2e5d50b637",
+    "target_sha256": "8686905e53bc0dcba4731dec1a2f17325fd68f2c16d66046341f9c2e5d50b637",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_5.stl",
+    "sha256": "ea5f60cc48f643a35b05b79d1a76896f1a66dcabfa2e81742c5721cb6e5931ed",
+    "target_sha256": "ea5f60cc48f643a35b05b79d1a76896f1a66dcabfa2e81742c5721cb6e5931ed",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_6.stl",
+    "sha256": "88ab3588af90b07fb5b0c28f06d4d4ad89c03827603ca802542a441c0bd20b85",
+    "target_sha256": "88ab3588af90b07fb5b0c28f06d4d4ad89c03827603ca802542a441c0bd20b85",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_2_7.stl",
+    "sha256": "d7cc3f7733db58bf6dd4fd9f58a2e72485c4b5ce0f9057a9cccd7c5f91657cc4",
+    "target_sha256": "d7cc3f7733db58bf6dd4fd9f58a2e72485c4b5ce0f9057a9cccd7c5f91657cc4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_0.stl",
+    "sha256": "6a487905423bafdd57a7dfe22fc3a344f65bd20c6ad6733a23cdafc978f3521d",
+    "target_sha256": "6a487905423bafdd57a7dfe22fc3a344f65bd20c6ad6733a23cdafc978f3521d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_1.stl",
+    "sha256": "d735474fc3bb4b2e867b8afd341642ce3be07876dfe581646d69600df56b0a72",
+    "target_sha256": "d735474fc3bb4b2e867b8afd341642ce3be07876dfe581646d69600df56b0a72",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_2.stl",
+    "sha256": "7b117117aa48864994405678368d538349fb21f106cd53627d90318427dede68",
+    "target_sha256": "7b117117aa48864994405678368d538349fb21f106cd53627d90318427dede68",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_3.stl",
+    "sha256": "729ecab11a8c48977ac1fc8365bc194d1f2c202ab7066526816f0a8b2c262c8a",
+    "target_sha256": "729ecab11a8c48977ac1fc8365bc194d1f2c202ab7066526816f0a8b2c262c8a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_4.stl",
+    "sha256": "b8314866f2266b63c5fe19ebdf0400d2ec0d9b6a3730723c412b159428f29dc5",
+    "target_sha256": "b8314866f2266b63c5fe19ebdf0400d2ec0d9b6a3730723c412b159428f29dc5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_5.stl",
+    "sha256": "62b9de3775fef232628d7804c2e050d9fab559c14d26195321aabc95c4ab94a8",
+    "target_sha256": "62b9de3775fef232628d7804c2e050d9fab559c14d26195321aabc95c4ab94a8",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_6.stl",
+    "sha256": "d3b0b3e5eb75e5a1cd8740c514662be628a30b0eec78ada2285159b0b0900eb6",
+    "target_sha256": "d3b0b3e5eb75e5a1cd8740c514662be628a30b0eec78ada2285159b0b0900eb6",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_3_7.stl",
+    "sha256": "cf8f922c654d513f0f96ca27acce79b40cdf0729536eab2c4701fe343b2daf0f",
+    "target_sha256": "cf8f922c654d513f0f96ca27acce79b40cdf0729536eab2c4701fe343b2daf0f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_0.stl",
+    "sha256": "ad1a897778d059f380e1e0ff7051427ac5b6fa856ca5017785a4f1e6f159616e",
+    "target_sha256": "ad1a897778d059f380e1e0ff7051427ac5b6fa856ca5017785a4f1e6f159616e",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_1.stl",
+    "sha256": "df7492a29d4fe7001e9d3c4e239c82dbfba216fdfb6f872cd1a53b7d82e262e0",
+    "target_sha256": "df7492a29d4fe7001e9d3c4e239c82dbfba216fdfb6f872cd1a53b7d82e262e0",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_2.stl",
+    "sha256": "80c2355584070fe3490a294f9662fbc9a69f9b2c48e97303e4f3a8c943259bd1",
+    "target_sha256": "80c2355584070fe3490a294f9662fbc9a69f9b2c48e97303e4f3a8c943259bd1",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_3.stl",
+    "sha256": "07e859491a50e7ea6387d43054a6c8e109a49655082b170c31e836d7f953d939",
+    "target_sha256": "07e859491a50e7ea6387d43054a6c8e109a49655082b170c31e836d7f953d939",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_4.stl",
+    "sha256": "c195dc5a22d25eba4c5c81668afcc205ac11b27c3611a0c85c4f3933a50367a8",
+    "target_sha256": "c195dc5a22d25eba4c5c81668afcc205ac11b27c3611a0c85c4f3933a50367a8",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_5.stl",
+    "sha256": "4e35c861ebae0f23609fc21d9fa10c888d599d9f3d35a62a0757e5aecb5b286f",
+    "target_sha256": "4e35c861ebae0f23609fc21d9fa10c888d599d9f3d35a62a0757e5aecb5b286f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_6.stl",
+    "sha256": "03eda111fbdc9f4dc44c82995190bdf57a0a39582e3d635b503b11395e05cd0e",
+    "target_sha256": "03eda111fbdc9f4dc44c82995190bdf57a0a39582e3d635b503b11395e05cd0e",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_4_7.stl",
+    "sha256": "9c8edefa1054a0bd18ee004bb7e57d1f5b3959d57479fa550d2ca4de97edd1c8",
+    "target_sha256": "9c8edefa1054a0bd18ee004bb7e57d1f5b3959d57479fa550d2ca4de97edd1c8",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_0.stl",
+    "sha256": "939ca1e2efa4d27a29c94c878f73a227d5ab5f2154ea81f0b4e394d53e2b7851",
+    "target_sha256": "939ca1e2efa4d27a29c94c878f73a227d5ab5f2154ea81f0b4e394d53e2b7851",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_1.stl",
+    "sha256": "3d99a188416dc3a5886f130794eb0f9a52f404098ffee2177301ef07994ef8f6",
+    "target_sha256": "3d99a188416dc3a5886f130794eb0f9a52f404098ffee2177301ef07994ef8f6",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_2.stl",
+    "sha256": "f425b64003f61bfbe22aac20fbb2f61e070b3ece9dfe635e542932c5f9d617cb",
+    "target_sha256": "f425b64003f61bfbe22aac20fbb2f61e070b3ece9dfe635e542932c5f9d617cb",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_3.stl",
+    "sha256": "5a7c387c8021b2423e2e1ee22fa7021b5dc79f351b7bb0a48c98093267883603",
+    "target_sha256": "5a7c387c8021b2423e2e1ee22fa7021b5dc79f351b7bb0a48c98093267883603",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_4.stl",
+    "sha256": "3ac1b93a51b4b69ecce675ee2020a47144788464496a87ed8e92ddb1283c88c4",
+    "target_sha256": "3ac1b93a51b4b69ecce675ee2020a47144788464496a87ed8e92ddb1283c88c4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_5.stl",
+    "sha256": "85d3a7fde702820a16c9b7650a3155ab8eb4f3a61f50b0cc36dadebed1ed1e03",
+    "target_sha256": "85d3a7fde702820a16c9b7650a3155ab8eb4f3a61f50b0cc36dadebed1ed1e03",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_6.stl",
+    "sha256": "8f4605d035dfa4257049281f6cfba731450c658ba3425f325a7ebf538935c14d",
+    "target_sha256": "8f4605d035dfa4257049281f6cfba731450c658ba3425f325a7ebf538935c14d",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_5_7.stl",
+    "sha256": "0170f8c3cf5b418c3d9442deb3de9e3c86c9766d53d508824a8837280ff2318c",
+    "target_sha256": "0170f8c3cf5b418c3d9442deb3de9e3c86c9766d53d508824a8837280ff2318c",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_0.stl",
+    "sha256": "9762545691dc196c70438c2bc6e85f96050770dba2f5cf97d04a99eb0eda87c5",
+    "target_sha256": "9762545691dc196c70438c2bc6e85f96050770dba2f5cf97d04a99eb0eda87c5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_1.stl",
+    "sha256": "65d35605536388c332e26645605df456c80bfda998bc042fc5c91ed4b7fc3327",
+    "target_sha256": "65d35605536388c332e26645605df456c80bfda998bc042fc5c91ed4b7fc3327",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_2.stl",
+    "sha256": "fd90a44a12187e08f3f71340b6c494a4642c74003ea2448b4d76a3f3ab9d97fe",
+    "target_sha256": "fd90a44a12187e08f3f71340b6c494a4642c74003ea2448b4d76a3f3ab9d97fe",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_3.stl",
+    "sha256": "333ce2f3b46dd491ab2f60d27b134ccab901c6e4171b5968a9a11ad0329735a3",
+    "target_sha256": "333ce2f3b46dd491ab2f60d27b134ccab901c6e4171b5968a9a11ad0329735a3",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_4.stl",
+    "sha256": "e3c97ac9f775445933faf73c6054a5437c96ab83a08ee12d6190747129ff798b",
+    "target_sha256": "e3c97ac9f775445933faf73c6054a5437c96ab83a08ee12d6190747129ff798b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_5.stl",
+    "sha256": "e6df3900a857738eca3f1f216a6ef317a177ef5750ecb47fd9a740129935a205",
+    "target_sha256": "e6df3900a857738eca3f1f216a6ef317a177ef5750ecb47fd9a740129935a205",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_6.stl",
+    "sha256": "0c8e7f5a42a1f2d76e622083861ef01ff3943200825bfeead5c7adcbf60e1ad5",
+    "target_sha256": "0c8e7f5a42a1f2d76e622083861ef01ff3943200825bfeead5c7adcbf60e1ad5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_6_7.stl",
+    "sha256": "d164b8188bd5f1070bafde7095d5ba7ad7eff92c713883c3f87b3a7b39aee096",
+    "target_sha256": "d164b8188bd5f1070bafde7095d5ba7ad7eff92c713883c3f87b3a7b39aee096",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_0.stl",
+    "sha256": "e3b917cba4086c4029e8611e96ab3aebd6c38507c5862675b97cc403516e6386",
+    "target_sha256": "e3b917cba4086c4029e8611e96ab3aebd6c38507c5862675b97cc403516e6386",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_1.stl",
+    "sha256": "577e878f144ef0fdcef87a9ef2ef2b3b5b8ef98ccfeba059986485782671884f",
+    "target_sha256": "577e878f144ef0fdcef87a9ef2ef2b3b5b8ef98ccfeba059986485782671884f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_2.stl",
+    "sha256": "f0ebce3856fbdef2588224cbfb24fe92c5559a7a7b89592c54c6b96a08dd814a",
+    "target_sha256": "f0ebce3856fbdef2588224cbfb24fe92c5559a7a7b89592c54c6b96a08dd814a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_3.stl",
+    "sha256": "c17f3d5bef9d7f40d597c2aa306a3a6fc69233d479076cc3d9dee9dfd8c2e387",
+    "target_sha256": "c17f3d5bef9d7f40d597c2aa306a3a6fc69233d479076cc3d9dee9dfd8c2e387",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_4.stl",
+    "sha256": "3a4b3f9bb454efdc44b65fe499ecfb534829f65191e0732cb69430cf400a08b6",
+    "target_sha256": "3a4b3f9bb454efdc44b65fe499ecfb534829f65191e0732cb69430cf400a08b6",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_5.stl",
+    "sha256": "2a977dc154f3d0072fd344f78caa65a8d9843cbee982fdf01f082b67416126a4",
+    "target_sha256": "2a977dc154f3d0072fd344f78caa65a8d9843cbee982fdf01f082b67416126a4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_6.stl",
+    "sha256": "c33d966b63acacfde73cb47269a7a279cc5625937dc96e00903aae14fe7f7b62",
+    "target_sha256": "c33d966b63acacfde73cb47269a7a279cc5625937dc96e00903aae14fe7f7b62",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_7_7.stl",
+    "sha256": "1c2823fa55c725639c3b3411acec7e5a5e22b7b7b9bd75cf16fe271a7d2b8f28",
+    "target_sha256": "1c2823fa55c725639c3b3411acec7e5a5e22b7b7b9bd75cf16fe271a7d2b8f28",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_0.stl",
+    "sha256": "84b076b704a85f59caa2e7ba1266e666dccf220bc03cd01ef8a5d58208432835",
+    "target_sha256": "84b076b704a85f59caa2e7ba1266e666dccf220bc03cd01ef8a5d58208432835",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_1.stl",
+    "sha256": "a0270255890d18e40517d0d108d82dcc58322d0b2992a39a9af66e4701a4999a",
+    "target_sha256": "a0270255890d18e40517d0d108d82dcc58322d0b2992a39a9af66e4701a4999a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_2.stl",
+    "sha256": "2b1ad79054ef18b54c47d0bb28792d99be2b9eef0ea190e0544fe487b3303165",
+    "target_sha256": "2b1ad79054ef18b54c47d0bb28792d99be2b9eef0ea190e0544fe487b3303165",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_3.stl",
+    "sha256": "9b703bf5419cd5c3490c4d3740cf2d83efb74de1a47aae657a11e65e226ac35e",
+    "target_sha256": "9b703bf5419cd5c3490c4d3740cf2d83efb74de1a47aae657a11e65e226ac35e",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_4.stl",
+    "sha256": "42a4459d7bf7ca581290b9f6136e1e8e50942e30364f1e6bdff55b22d5e371c9",
+    "target_sha256": "42a4459d7bf7ca581290b9f6136e1e8e50942e30364f1e6bdff55b22d5e371c9",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_5.stl",
+    "sha256": "bbfeb529b6e72fe16a923d4fb8f359e71860ac8d92d7f4a0ce748feb862f7634",
+    "target_sha256": "bbfeb529b6e72fe16a923d4fb8f359e71860ac8d92d7f4a0ce748feb862f7634",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_6.stl",
+    "sha256": "b6167a3949d12746e87225e9f904b2a87c991077a4b9119680d89df7a09b9a58",
+    "target_sha256": "b6167a3949d12746e87225e9f904b2a87c991077a4b9119680d89df7a09b9a58",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_8_7.stl",
+    "sha256": "45790a179681b382c9bff6851072a64c32b31ffb37bca3974fed2485db59afa7",
+    "target_sha256": "45790a179681b382c9bff6851072a64c32b31ffb37bca3974fed2485db59afa7",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_0.stl",
+    "sha256": "bab23ee381d1d60e78d11c8b77f1c2cef805519bc1318075baba4a118a5dda9f",
+    "target_sha256": "bab23ee381d1d60e78d11c8b77f1c2cef805519bc1318075baba4a118a5dda9f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_1.stl",
+    "sha256": "7d7ae2f82d2f57fb5ec07e0bac1e7bef3b9183468887dc8dc1ccbb41a1795068",
+    "target_sha256": "7d7ae2f82d2f57fb5ec07e0bac1e7bef3b9183468887dc8dc1ccbb41a1795068",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_2.stl",
+    "sha256": "473a7f76fa4de60bbba4b110bed824f55b6e82430e278da6980c03ff51b7cb16",
+    "target_sha256": "473a7f76fa4de60bbba4b110bed824f55b6e82430e278da6980c03ff51b7cb16",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_3.stl",
+    "sha256": "4b1ae21961a4993ee0bb5e2c3ac9957df91a278c2b080a5e14f10584d3233921",
+    "target_sha256": "4b1ae21961a4993ee0bb5e2c3ac9957df91a278c2b080a5e14f10584d3233921",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_4.stl",
+    "sha256": "3314b6160cb56aa06dc0cb90714eab96c9ed012fc5be4ef0f096e2e9972e2c18",
+    "target_sha256": "3314b6160cb56aa06dc0cb90714eab96c9ed012fc5be4ef0f096e2e9972e2c18",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_5.stl",
+    "sha256": "2d3cd1712fc8cc1217a76413adc44c868561a7a372882353427b8148a56678db",
+    "target_sha256": "2d3cd1712fc8cc1217a76413adc44c868561a7a372882353427b8148a56678db",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_6.stl",
+    "sha256": "a5bc8f312525c18735b2f20b16926193b7029ca8da1f62874a558935215ce64a",
+    "target_sha256": "a5bc8f312525c18735b2f20b16926193b7029ca8da1f62874a558935215ce64a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_9_7.stl",
+    "sha256": "13c1b24757d453bb03d693d2a97db2532e4c58776c7ca671aeecf427ff7e68d7",
+    "target_sha256": "13c1b24757d453bb03d693d2a97db2532e4c58776c7ca671aeecf427ff7e68d7",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_0.stl",
+    "sha256": "ca75cbf29f5b8890d57c086f097a2aeed5b4d672f5e15cb7dbc7e5ad46f328f3",
+    "target_sha256": "ca75cbf29f5b8890d57c086f097a2aeed5b4d672f5e15cb7dbc7e5ad46f328f3",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_1.stl",
+    "sha256": "83ed1f72ef07ae47c312d47d82a705c3acaefabcae615ffb02d09b6cc5bf5af5",
+    "target_sha256": "83ed1f72ef07ae47c312d47d82a705c3acaefabcae615ffb02d09b6cc5bf5af5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_2.stl",
+    "sha256": "13465312f701b405f03fb69fbce3334e0924fa31eb790dc4dbb0ac90f384637c",
+    "target_sha256": "13465312f701b405f03fb69fbce3334e0924fa31eb790dc4dbb0ac90f384637c",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_3.stl",
+    "sha256": "7f4f608ee91f93e7af46f07c958119e37627d01a8b28178fac6f5eca3f9ab2b7",
+    "target_sha256": "7f4f608ee91f93e7af46f07c958119e37627d01a8b28178fac6f5eca3f9ab2b7",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_4.stl",
+    "sha256": "c8431c4e9bf050c359591a478acebce8de8ff1d7271bd2f9e818fb6b503bd634",
+    "target_sha256": "c8431c4e9bf050c359591a478acebce8de8ff1d7271bd2f9e818fb6b503bd634",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_5.stl",
+    "sha256": "67fafa1bae39be8c7db51253da20e41779f8e32d94fef5f9da06f01597fccf42",
+    "target_sha256": "67fafa1bae39be8c7db51253da20e41779f8e32d94fef5f9da06f01597fccf42",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_6.stl",
+    "sha256": "03b48451054d4146226b22a38faeec72b619cb36444be002cc37ab1f93ac13c3",
+    "target_sha256": "03b48451054d4146226b22a38faeec72b619cb36444be002cc37ab1f93ac13c3",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_10_7.stl",
+    "sha256": "d4498dc8e1e4237b033e9d27f9b215ad383bf0eba48d27dc59e6bad62ebf353b",
+    "target_sha256": "d4498dc8e1e4237b033e9d27f9b215ad383bf0eba48d27dc59e6bad62ebf353b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_0.stl",
+    "sha256": "3f1a2128489de4c2c437615cd19d31e030bf9fd2c255c02f158691dc86243a32",
+    "target_sha256": "3f1a2128489de4c2c437615cd19d31e030bf9fd2c255c02f158691dc86243a32",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_1.stl",
+    "sha256": "785b7dd321bba7480114d64ebc056939c24b8619969bd27537dd451158c77d19",
+    "target_sha256": "785b7dd321bba7480114d64ebc056939c24b8619969bd27537dd451158c77d19",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_2.stl",
+    "sha256": "b9da912621d71492bcbf32e506ed4e7238fb2fcac46182ee970f9460ed1ed758",
+    "target_sha256": "b9da912621d71492bcbf32e506ed4e7238fb2fcac46182ee970f9460ed1ed758",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_3.stl",
+    "sha256": "4a727bdd1b1a40c2a4791369ba78f93862c36dbe76e4016f1c2d2376cc7d300c",
+    "target_sha256": "4a727bdd1b1a40c2a4791369ba78f93862c36dbe76e4016f1c2d2376cc7d300c",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_4.stl",
+    "sha256": "3fc8880cf60fcfd792dff66b500214b637fb4dc952838bc61477a6b6169a663a",
+    "target_sha256": "3fc8880cf60fcfd792dff66b500214b637fb4dc952838bc61477a6b6169a663a",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_5.stl",
+    "sha256": "3715a5fae353f5937e86b00737dff65b627e607e9fda091cf6a355f006da2157",
+    "target_sha256": "3715a5fae353f5937e86b00737dff65b627e607e9fda091cf6a355f006da2157",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_6.stl",
+    "sha256": "1d4ad25c1a98559799444290709424385940c1a39dee0f1a7c2128f78bdb0c7f",
+    "target_sha256": "1d4ad25c1a98559799444290709424385940c1a39dee0f1a7c2128f78bdb0c7f",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_11_7.stl",
+    "sha256": "19b1fec6bea3f472aaee80e5fc00365589672372e1c7fc613f6b462af19d84df",
+    "target_sha256": "19b1fec6bea3f472aaee80e5fc00365589672372e1c7fc613f6b462af19d84df",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_0.stl",
+    "sha256": "55d4a0db8fddfc0e4b08d870442cc236d0371c807779c72ef3e0943231d2d66b",
+    "target_sha256": "55d4a0db8fddfc0e4b08d870442cc236d0371c807779c72ef3e0943231d2d66b",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_1.stl",
+    "sha256": "a5f06a7a9f3b847144795963a5b19ae9e71dd74f532907fac2654a57f71f2846",
+    "target_sha256": "a5f06a7a9f3b847144795963a5b19ae9e71dd74f532907fac2654a57f71f2846",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_2.stl",
+    "sha256": "2e2299a2408551e86372284919dedc8668eb4ddfda1147a937e3f2823ba605a6",
+    "target_sha256": "2e2299a2408551e86372284919dedc8668eb4ddfda1147a937e3f2823ba605a6",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_3.stl",
+    "sha256": "82012b1a5f287b3c513f29c35c6f52f2c50d4181019d197d7499e243778c0059",
+    "target_sha256": "82012b1a5f287b3c513f29c35c6f52f2c50d4181019d197d7499e243778c0059",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_4.stl",
+    "sha256": "77170bf2472900da79969cec39417386e9539a2cfbb963fb7e99cb6a1ecbece1",
+    "target_sha256": "77170bf2472900da79969cec39417386e9539a2cfbb963fb7e99cb6a1ecbece1",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_5.stl",
+    "sha256": "6dbfacaf5136ab9642178b87f4b31a8c18e1e779eff0b55a6bd47aa6711547b8",
+    "target_sha256": "6dbfacaf5136ab9642178b87f4b31a8c18e1e779eff0b55a6bd47aa6711547b8",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_6.stl",
+    "sha256": "ab6f5b8f915a99f6612e9949320ab4628287798820460674c9e769ac4b033ce4",
+    "target_sha256": "ab6f5b8f915a99f6612e9949320ab4628287798820460674c9e769ac4b033ce4",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_12_7.stl",
+    "sha256": "602a27dc75d53554fc37734e14ea56f3990967658b6f2ce8ec917bbff3aac990",
+    "target_sha256": "602a27dc75d53554fc37734e14ea56f3990967658b6f2ce8ec917bbff3aac990",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_0.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_0.stl",
+    "sha256": "59170d14b2d078efe5f76474279729d7272c25ed71d47814b91a542ec1e4d0df",
+    "target_sha256": "59170d14b2d078efe5f76474279729d7272c25ed71d47814b91a542ec1e4d0df",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_1.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_1.stl",
+    "sha256": "a2f6f8a880aafbea4b2ddf11c5cacc35328f7df6f60d56782cc0db015710e6b2",
+    "target_sha256": "a2f6f8a880aafbea4b2ddf11c5cacc35328f7df6f60d56782cc0db015710e6b2",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_2.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_2.stl",
+    "sha256": "ee301b0a70eda2379b783803ee72a47f21bcd99e76ac98b1315cf407fa6df7e5",
+    "target_sha256": "ee301b0a70eda2379b783803ee72a47f21bcd99e76ac98b1315cf407fa6df7e5",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_3.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_3.stl",
+    "sha256": "053496ed30147f4ce7471bcf039d1758a8e87afc6cb578f1b6f79e2363d73ffa",
+    "target_sha256": "053496ed30147f4ce7471bcf039d1758a8e87afc6cb578f1b6f79e2363d73ffa",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_4.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_4.stl",
+    "sha256": "ca3f28fe72b935843582ede9245783487a60f032beb939de3efcabfb727997aa",
+    "target_sha256": "ca3f28fe72b935843582ede9245783487a60f032beb939de3efcabfb727997aa",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_5.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_5.stl",
+    "sha256": "00785223b3e9aa738550b911c44dc8de3b258e6f5480134a3ae179178a49a0fd",
+    "target_sha256": "00785223b3e9aa738550b911c44dc8de3b258e6f5480134a3ae179178a49a0fd",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_6.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_6.stl",
+    "sha256": "2568b91d5d27dfe1a057e6c8cf124e7931fcf453d17dab96d8e68e3a077a69db",
+    "target_sha256": "2568b91d5d27dfe1a057e6c8cf124e7931fcf453d17dab96d8e68e3a077a69db",
+    "adapted": false
+  },
+  {
+    "source": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_7.stl",
+    "target": "rmu_gazebo_simulator/rmu_gazebo_simulator/resource/models/rmuc_2027/meshes/performance/collision_13_7.stl",
+    "sha256": "0d0f1858af66e48812b6de59ba725b1d5eae5c0506c9816bd4ab6d19d122438c",
+    "target_sha256": "0d0f1858af66e48812b6de59ba725b1d5eae5c0506c9816bd4ab6d19d122438c",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/launch/rm_navigation_simulation_launch.py",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/launch/rmuc_2027_navigation.launch.py",
+    "sha256": "1cb12fd72fc2c020831e9baee98e0fd556655fa875c75f6dcb02d7246382ca42",
+    "target_sha256": "952af8a67efc86df0ceec58722c63bed940bed8462f9e7a72073da02dc2f6919",
+    "adapted": true
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/launch/bringup_launch.py",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/launch/bringup_rmuc_2027.launch.py",
+    "sha256": "a5ae64d8a408b7d4afe885ab5e41e1b49331d42cb33eddd0922e3ff9550e5457",
+    "target_sha256": "a1d35293a5ad0037487b5b9b14a488c1113c684c82a3960ca347967e4968b64b",
+    "adapted": true
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/launch/localization_launch.py",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/launch/localization_rmuc_2027.launch.py",
+    "sha256": "10a89a965b56fcacf9430120411c31611cb51e12055ee24bd7c2eba4357ea808",
+    "target_sha256": "10a89a965b56fcacf9430120411c31611cb51e12055ee24bd7c2eba4357ea808",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/launch/navigation_launch.py",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/launch/navigation_rmuc_2027.launch.py",
+    "sha256": "603baede9216c95270cbb20ccd33d9a97e444ec9573c3f5eb594141f9fc57c24",
+    "target_sha256": "603baede9216c95270cbb20ccd33d9a97e444ec9573c3f5eb594141f9fc57c24",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/pb2025_nav_bringup/launch/rviz_launch.py",
+    "target": "pb2025_sentry_nav/pb2025_nav_bringup/launch/rviz_rmuc_2027.launch.py",
+    "sha256": "c0b06233cd550d486e65d491c80d0426097ed72f9e042003054b223fdee5d19b",
+    "target_sha256": "c0b06233cd550d486e65d491c80d0426097ed72f9e042003054b223fdee5d19b",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/ign_sim_pointcloud_tool/src/point_cloud_converter.cpp",
+    "target": "pb2025_sentry_nav/ign_sim_pointcloud_tool/src/point_cloud_converter.cpp",
+    "sha256": "65cb224dfe7a2e2258f6c81d8aca1a198670c358d61f3438ed7a357a4d81ccd3",
+    "target_sha256": "65cb224dfe7a2e2258f6c81d8aca1a198670c358d61f3438ed7a357a4d81ccd3",
+    "adapted": false
+  },
+  {
+    "source": "pb2025_sentry_nav/ign_sim_pointcloud_tool/include/ign_sim_pointcloud_tool/point_cloud_converter.hpp",
+    "target": "pb2025_sentry_nav/ign_sim_pointcloud_tool/include/ign_sim_pointcloud_tool/point_cloud_converter.hpp",
+    "sha256": "ce87b5d6c92af582215ddc71b183cd8dc22aab488660cb7043d356a7f9163d88",
+    "target_sha256": "ce87b5d6c92af582215ddc71b183cd8dc22aab488660cb7043d356a7f9163d88",
+    "adapted": false
+  }
+]

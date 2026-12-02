@@ -1,0 +1,47 @@
+{
+  "regions": {
+    "north_tunnel": {
+      "bounds": [
+        12.35,
+        13.75,
+        13.15,
+        13.8
+      ],
+      "cost": 5,
+      "cells": 364
+    },
+    "south_tunnel": {
+      "bounds": [
+        14.25,
+        15.65,
+        1.2,
+        1.85
+      ],
+      "cost": 5,
+      "cells": 364
+    },
+    "south_corrugation": {
+      "bounds": [
+        5.15,
+        7.55,
+        0.05,
+        2.12
+      ],
+      "cost": 254,
+      "cells": 1968
+    },
+    "north_corrugation": {
+      "bounds": [
+        20.45,
+        22.85,
+        12.88,
+        14.95
+      ],
+      "cost": 254,
+      "cells": 1968
+    }
+  },
+  "cells": 4664,
+  "map_sha256": "48da965625b840853e319e16c7a373b8676c8816512697d24932ce704c5fcb2c",
+  "annotation_file": "/home/c/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup/config/simulation/rmuc_2027_traversability.grid"
+}

@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "global": [
+      5,
+      5
+    ],
+    "local": [
+      5,
+      5
+    ]
+  },
+  "blocked": {
+    "global": [
+      254,
+      254
+    ],
+    "local": [
+      254,
+      254
+    ]
+  },
+  "restored": {
+    "global": [
+      5,
+      5
+    ],
+    "local": [
+      5,
+      5
+    ]
+  },
+  "passed": true
+}

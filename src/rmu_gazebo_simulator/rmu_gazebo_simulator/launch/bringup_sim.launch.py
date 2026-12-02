@@ -17,7 +17,8 @@ import os
 import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, TextSubstitution, PythonExpression
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 
@@ -29,10 +30,14 @@ def generate_launch_description():
         config = yaml.safe_load(file)
         selected_world = config.get("world")
 
-    world_sdf_path = os.path.join(
-        pkg_simulator, "resource", "worlds", f"{selected_world}_world.sdf"
-    )
-    ign_config_path = os.path.join(pkg_simulator, "resource", "ign", "gui.config")
+    world = LaunchConfiguration("world")
+    world_sdf_path = PathJoinSubstitution([
+        pkg_simulator, "resource", "worlds", [world, TextSubstitution(text="_world.sdf")]
+    ])
+    ign_config_path = PathJoinSubstitution([
+        pkg_simulator, "resource", "ign",
+        PythonExpression(["'gui_rmuc_2027.config' if '", world, "' == 'rmuc_2027' else 'gui.config'"])
+    ])
 
     gazebo_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -50,7 +55,11 @@ def generate_launch_description():
         ),
         launch_arguments={
             "gz_world_path": gz_world_path,
-            "world": selected_world,
+            "world": world,
+            "cmd_vel_in_chassis_frame": LaunchConfiguration("cmd_vel_in_chassis_frame"),
+            "spawn_config": LaunchConfiguration("spawn_config"),
+            "sensor_profile": LaunchConfiguration("sensor_profile"),
+            "robot_profile": LaunchConfiguration("robot_profile"),
         }.items(),
     )
 
@@ -62,6 +71,11 @@ def generate_launch_description():
 
     ld = LaunchDescription()
 
+    ld.add_action(DeclareLaunchArgument("world", default_value=selected_world))
+    ld.add_action(DeclareLaunchArgument("cmd_vel_in_chassis_frame", default_value="false"))
+    ld.add_action(DeclareLaunchArgument("sensor_profile", default_value="balanced"))
+    ld.add_action(DeclareLaunchArgument("robot_profile", default_value="example"))
+    ld.add_action(DeclareLaunchArgument("spawn_config", default_value=gz_world_path))
     ld.add_action(gazebo_launch)
     ld.add_action(spawn_robots_launch)
     ld.add_action(referee_system_launch)
