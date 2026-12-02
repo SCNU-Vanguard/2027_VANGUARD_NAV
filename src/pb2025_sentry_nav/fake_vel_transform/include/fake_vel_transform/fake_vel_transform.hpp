@@ -71,10 +71,11 @@ private:
   std::string input_cmd_vel_topic_;
   std::string output_cmd_vel_topic_;
   float spin_speed_;
+  bool input_in_robot_frame_{false};
 
   std::mutex cmd_vel_mutex_;
   geometry_msgs::msg::Twist::SharedPtr latest_cmd_vel_;
-  double current_robot_base_angle_;
+  double current_robot_base_angle_{0.0};
   rclcpp::Time last_controller_activate_time_;
 };
 

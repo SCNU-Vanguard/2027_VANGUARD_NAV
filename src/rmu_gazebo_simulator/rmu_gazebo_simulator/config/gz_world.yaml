@@ -1,14 +1,6 @@
-world: "rmuc_2026"
+world: "rmuc_2027"
 
 robots:
-
-  rmuc_2026:
-    - name: "red_standard_robot1"
-      color: "red"
-      x_pose: "-10.10"
-      y_pose: "-0.0"
-      z_pose: "0.5"
-      yaw: "0.0"
 
   rmul_2024:
     - name: "red_standard_robot1"
@@ -69,3 +61,11 @@ robots:
     #   y_pose: "6.45"
     #   z_pose: "0.28"
     #   yaw: "3.14"
+
+  rmuc_2027:
+    - name: "red_standard_robot1"
+      color: "red"
+      x_pose: "3.0"
+      y_pose: "2.0"
+      z_pose: "0.08"
+      yaw: "0.0"

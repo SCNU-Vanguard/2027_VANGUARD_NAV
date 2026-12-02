@@ -1,0 +1,20 @@
+[
+  {
+    "side": "south",
+    "blocked_cells": 1968,
+    "min_cost": 254,
+    "max_cost": 254,
+    "status": 4,
+    "path_points": 642,
+    "crosses_forbidden": false
+  },
+  {
+    "side": "north",
+    "blocked_cells": 1968,
+    "min_cost": 254,
+    "max_cost": 254,
+    "status": 4,
+    "path_points": 641,
+    "crosses_forbidden": false
+  }
+]

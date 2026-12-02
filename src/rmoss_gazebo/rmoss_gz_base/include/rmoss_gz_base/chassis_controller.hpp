@@ -62,6 +62,7 @@ private:
   geometry_msgs::msg::Twist target_vel_;
   // pid and pid parameter
   double cur_yaw_{0};
+  bool cmd_vel_in_chassis_frame_{false};
   PidParam chassis_pid_param_;
   ignition::math::PID chassis_pid_;
   // flag

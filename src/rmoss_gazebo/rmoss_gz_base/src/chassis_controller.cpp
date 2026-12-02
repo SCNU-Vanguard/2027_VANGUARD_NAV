@@ -28,6 +28,8 @@ ChassisController::ChassisController(
 {
   node_->declare_parameter(controller_name + ".follow_yaw", follow_mode_flag_);
   node_->get_parameter(controller_name + ".follow_yaw", follow_mode_flag_);
+  node_->declare_parameter(controller_name + ".cmd_vel_in_chassis_frame", false);
+  node_->get_parameter(controller_name + ".cmd_vel_in_chassis_frame", cmd_vel_in_chassis_frame_);
   declare_pid_parameter(node_, controller_name + ".follow_yaw_pid");
   get_pid_parameter(node_, controller_name + ".follow_yaw_pid", chassis_pid_param_);
   set_chassis_pid(chassis_pid_param_);
@@ -60,8 +62,12 @@ void ChassisController::update()
     result_vel.angular.z = chassis_pid_.Update(-cur_yaw_, DT);
   } else {
     result_vel.angular.z = target_vel_.angular.z;
-    result_vel.linear.x =  target_vel_.linear.x * std::cos(-cur_yaw_) + target_vel_.linear.y * std::sin(-cur_yaw_);
-    result_vel.linear.y = -target_vel_.linear.x * std::sin(-cur_yaw_) + target_vel_.linear.y * std::cos(-cur_yaw_);
+    if (cmd_vel_in_chassis_frame_) {
+      result_vel.linear = target_vel_.linear;
+    } else {
+      result_vel.linear.x = target_vel_.linear.x * std::cos(-cur_yaw_) + target_vel_.linear.y * std::sin(-cur_yaw_);
+      result_vel.linear.y = -target_vel_.linear.x * std::sin(-cur_yaw_) + target_vel_.linear.y * std::cos(-cur_yaw_);
+    }
   }
   // publish CMD
   chassis_actuator_->set(result_vel);

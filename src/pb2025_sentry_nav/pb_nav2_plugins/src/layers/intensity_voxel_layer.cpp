@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "pb_nav2_plugins/layers/intensity_voxel_layer.hpp"
+#include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
 
 #include <vector>
 
@@ -50,6 +51,8 @@ void IntensityVoxelLayer::onInitialize()
     node->declare_parameter(name_ + ".unknown_threshold", 15) + (VOXEL_BITS - size_z_);
   mark_threshold_ = node->declare_parameter(name_ + ".mark_threshold", 0);
   publish_voxel_ = node->declare_parameter(name_ + ".publish_voxel_map", false);
+  const auto annotation = node->declare_parameter(name_ + ".annotation_file", std::string{});
+  traversability_.load(annotation);
 
   if (publish_voxel_) {
     voxel_pub_ = node->create_publisher<nav2_msgs::msg::VoxelGrid>("voxel_grid", 1);
@@ -124,6 +127,16 @@ void IntensityVoxelLayer::updateBounds(
   // update the global current status
   current_ = current;
 
+  // Transform once per cloud update, including height/roll/pitch. When TF is
+  // unavailable, retain obstacles rather than applying map annotations blindly.
+  geometry_msgs::msg::TransformStamped to_map;
+  bool annotation_ready = !traversability_.empty();
+  if (annotation_ready && global_frame_ != "map") {
+    try {
+      to_map = tf_->lookupTransform("map", global_frame_, tf2::TimePointZero);
+    } catch (const tf2::TransformException &) {annotation_ready = false;}
+  }
+
   // place the new obstacles into a priority queue... each with a priority of zero to begin with
   for (const auto & obs : observations) {
     double sq_obstacle_max_range = obs.obstacle_max_range_ * obs.obstacle_max_range_;
@@ -135,6 +148,17 @@ void IntensityVoxelLayer::updateBounds(
     sensor_msgs::PointCloud2ConstIterator<float> it_i(*obs.cloud_, "intensity");
     for (; it_x != it_x.end(); ++it_x, ++it_y, ++it_z, ++it_i) {
       double px = *it_x, py = *it_y, pz = *it_z;
+
+      if (annotation_ready) {
+        geometry_msgs::msg::PointStamped point, mapped;
+        point.point.x = px; point.point.y = py; point.point.z = pz;
+        if (global_frame_ != "map") {
+          tf2::doTransform(point, mapped, to_map);
+        } else {mapped = point;}
+        if (traversability_.knownSurface(mapped.point.x, mapped.point.y, mapped.point.z)) {
+          continue;
+        }
+      }
 
       // if the obstacle is too low/high, we won't add it
       if (pz < min_obstacle_height_ || pz > max_obstacle_height_) {

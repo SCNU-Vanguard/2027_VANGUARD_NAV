@@ -36,6 +36,8 @@ FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)
   this->declare_parameter<std::string>("input_cmd_vel_topic", "");
   this->declare_parameter<std::string>("output_cmd_vel_topic", "");
   this->declare_parameter<float>("init_spin_speed", 0.0);
+  this->declare_parameter<bool>("input_in_robot_frame", false);
+  this->get_parameter("input_in_robot_frame", input_in_robot_frame_);
 
   this->get_parameter("robot_base_frame", robot_base_frame_);
   this->get_parameter("fake_robot_base_frame", fake_robot_base_frame_);
@@ -93,6 +95,12 @@ void FakeVelTransform::odometryCallback(const nav_msgs::msg::Odometry::ConstShar
 void FakeVelTransform::cmdVelCallback(const geometry_msgs::msg::Twist::SharedPtr msg)
 {
   std::lock_guard<std::mutex> lock(cmd_vel_mutex_);
+  if (input_in_robot_frame_) {
+    // Nav2 already returns chassis-frame velocities. Do not rotate using the
+    // independently moving gimbal, or wait for an unrelated path message.
+    cmd_vel_chassis_pub_->publish(transformVelocity(msg, 0.0));
+    return;
+  }
   const bool is_zero_vel = std::abs(msg->linear.x) < EPSILON && std::abs(msg->linear.y) < EPSILON &&
                            std::abs(msg->angular.z) < EPSILON;
   if (

@@ -1,0 +1,1886 @@
+{
+  "source": "https://github.com/diaofenyuan/RMUC_2027map_unity",
+  "commit": "f55769a94578362f84e7cd25fe0b3f5fc5e11a8a",
+  "source_ply_sha256": "794d1736e76f3092f08aa268097fc1cfa3e39cd4d6a034b86b19f72229681076",
+  "source_triangles": 7071310,
+  "simulation_triangles": 7069063,
+  "bounds_m": [
+    [
+      -1.0232259484155293e-09,
+      -0.5015655755996704,
+      -0.3009999990463257
+    ],
+    [
+      27.99999237060547,
+      15.501565933227539,
+      3.4976871013641357
+    ]
+  ],
+  "coordinates": "CAD Field metres, X/Y unchanged, Z up; no Unity transform",
+  "map_ready": false,
+  "collision_triangles": 7062586,
+  "collision_ground": "Analytic floor slabs replace only original triangles within 1 mm of floor",
+  "full_field_restoration": {
+    "method": "Original triangles without welding, rounding or decimation",
+    "materials": [
+      {
+        "material": "cad_0",
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "visual_triangles": 744,
+        "collision_triangles": 730
+      },
+      {
+        "material": "cad_1",
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "visual_triangles": 62812,
+        "collision_triangles": 62771
+      },
+      {
+        "material": "cad_2",
+        "rgb": [
+          0,
+          255,
+          0
+        ],
+        "visual_triangles": 5452,
+        "collision_triangles": 5452
+      },
+      {
+        "material": "cad_3",
+        "rgb": [
+          0,
+          255,
+          255
+        ],
+        "visual_triangles": 840,
+        "collision_triangles": 840
+      },
+      {
+        "material": "cad_4",
+        "rgb": [
+          1,
+          0,
+          79
+        ],
+        "visual_triangles": 803,
+        "collision_triangles": 803
+      },
+      {
+        "material": "cad_5",
+        "rgb": [
+          1,
+          244,
+          1
+        ],
+        "visual_triangles": 1424,
+        "collision_triangles": 1424
+      },
+      {
+        "material": "cad_6",
+        "rgb": [
+          2,
+          2,
+          2
+        ],
+        "visual_triangles": 8176,
+        "collision_triangles": 8176
+      },
+      {
+        "material": "cad_7",
+        "rgb": [
+          2,
+          3,
+          3
+        ],
+        "visual_triangles": 1104,
+        "collision_triangles": 1104
+      },
+      {
+        "material": "cad_8",
+        "rgb": [
+          4,
+          17,
+          131
+        ],
+        "visual_triangles": 12092,
+        "collision_triangles": 12092
+      },
+      {
+        "material": "cad_9",
+        "rgb": [
+          5,
+          1,
+          0
+        ],
+        "visual_triangles": 60,
+        "collision_triangles": 60
+      },
+      {
+        "material": "cad_10",
+        "rgb": [
+          8,
+          8,
+          8
+        ],
+        "visual_triangles": 2082135,
+        "collision_triangles": 2082099
+      },
+      {
+        "material": "cad_11",
+        "rgb": [
+          12,
+          59,
+          226
+        ],
+        "visual_triangles": 14952,
+        "collision_triangles": 14952
+      },
+      {
+        "material": "cad_12",
+        "rgb": [
+          13,
+          13,
+          13
+        ],
+        "visual_triangles": 731106,
+        "collision_triangles": 731106
+      },
+      {
+        "material": "cad_13",
+        "rgb": [
+          13,
+          79,
+          90
+        ],
+        "visual_triangles": 14680,
+        "collision_triangles": 14680
+      },
+      {
+        "material": "cad_14",
+        "rgb": [
+          19,
+          19,
+          19
+        ],
+        "visual_triangles": 6840,
+        "collision_triangles": 6840
+      },
+      {
+        "material": "cad_15",
+        "rgb": [
+          24,
+          13,
+          0
+        ],
+        "visual_triangles": 788,
+        "collision_triangles": 788
+      },
+      {
+        "material": "cad_16",
+        "rgb": [
+          32,
+          32,
+          32
+        ],
+        "visual_triangles": 18910,
+        "collision_triangles": 18910
+      },
+      {
+        "material": "cad_17",
+        "rgb": [
+          34,
+          33,
+          94
+        ],
+        "visual_triangles": 8068,
+        "collision_triangles": 8068
+      },
+      {
+        "material": "cad_18",
+        "rgb": [
+          38,
+          38,
+          38
+        ],
+        "visual_triangles": 720237,
+        "collision_triangles": 720237
+      },
+      {
+        "material": "cad_19",
+        "rgb": [
+          41,
+          4,
+          4
+        ],
+        "visual_triangles": 15892,
+        "collision_triangles": 15892
+      },
+      {
+        "material": "cad_20",
+        "rgb": [
+          57,
+          34,
+          3
+        ],
+        "visual_triangles": 13948,
+        "collision_triangles": 13948
+      },
+      {
+        "material": "cad_21",
+        "rgb": [
+          78,
+          78,
+          78
+        ],
+        "visual_triangles": 912,
+        "collision_triangles": 912
+      },
+      {
+        "material": "cad_22",
+        "rgb": [
+          81,
+          81,
+          81
+        ],
+        "visual_triangles": 89386,
+        "collision_triangles": 89386
+      },
+      {
+        "material": "cad_23",
+        "rgb": [
+          81,
+          255,
+          81
+        ],
+        "visual_triangles": 4746,
+        "collision_triangles": 4746
+      },
+      {
+        "material": "cad_24",
+        "rgb": [
+          103,
+          116,
+          139
+        ],
+        "visual_triangles": 6300,
+        "collision_triangles": 6300
+      },
+      {
+        "material": "cad_25",
+        "rgb": [
+          104,
+          0,
+          62
+        ],
+        "visual_triangles": 12164,
+        "collision_triangles": 12164
+      },
+      {
+        "material": "cad_26",
+        "rgb": [
+          125,
+          48,
+          23
+        ],
+        "visual_triangles": 29312,
+        "collision_triangles": 29312
+      },
+      {
+        "material": "cad_27",
+        "rgb": [
+          133,
+          133,
+          133
+        ],
+        "visual_triangles": 2190,
+        "collision_triangles": 2184
+      },
+      {
+        "material": "cad_28",
+        "rgb": [
+          142,
+          134,
+          127
+        ],
+        "visual_triangles": 16626,
+        "collision_triangles": 16626
+      },
+      {
+        "material": "cad_29",
+        "rgb": [
+          147,
+          147,
+          116
+        ],
+        "visual_triangles": 30936,
+        "collision_triangles": 29931
+      },
+      {
+        "material": "cad_30",
+        "rgb": [
+          166,
+          166,
+          166
+        ],
+        "visual_triangles": 2895489,
+        "collision_triangles": 2892946
+      },
+      {
+        "material": "cad_31",
+        "rgb": [
+          172,
+          154,
+          120
+        ],
+        "visual_triangles": 92904,
+        "collision_triangles": 92904
+      },
+      {
+        "material": "cad_32",
+        "rgb": [
+          173,
+          200,
+          218
+        ],
+        "visual_triangles": 15817,
+        "collision_triangles": 15817
+      },
+      {
+        "material": "cad_33",
+        "rgb": [
+          190,
+          226,
+          255
+        ],
+        "visual_triangles": 3012,
+        "collision_triangles": 3012
+      },
+      {
+        "material": "cad_34",
+        "rgb": [
+          206,
+          141,
+          29
+        ],
+        "visual_triangles": 4220,
+        "collision_triangles": 4220
+      },
+      {
+        "material": "cad_35",
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "visual_triangles": 84298,
+        "collision_triangles": 84257
+      },
+      {
+        "material": "cad_36",
+        "rgb": [
+          255,
+          1,
+          1
+        ],
+        "visual_triangles": 42870,
+        "collision_triangles": 42870
+      },
+      {
+        "material": "cad_37",
+        "rgb": [
+          255,
+          255,
+          226
+        ],
+        "visual_triangles": 5975,
+        "collision_triangles": 5975
+      },
+      {
+        "material": "cad_38",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "visual_triangles": 10843,
+        "collision_triangles": 8052
+      }
+    ],
+    "navigation_map_modified": false
+  },
+  "collision_tiles": [
+    {
+      "name": "collision_0_0",
+      "triangles": 349599
+    },
+    {
+      "name": "collision_0_1",
+      "triangles": 24962
+    },
+    {
+      "name": "collision_0_2",
+      "triangles": 15844
+    },
+    {
+      "name": "collision_0_3",
+      "triangles": 22074
+    },
+    {
+      "name": "collision_0_4",
+      "triangles": 17705
+    },
+    {
+      "name": "collision_0_5",
+      "triangles": 23221
+    },
+    {
+      "name": "collision_0_6",
+      "triangles": 272536
+    },
+    {
+      "name": "collision_0_7",
+      "triangles": 591929
+    },
+    {
+      "name": "collision_1_0",
+      "triangles": 57
+    },
+    {
+      "name": "collision_1_1",
+      "triangles": 459
+    },
+    {
+      "name": "collision_1_2",
+      "triangles": 2
+    },
+    {
+      "name": "collision_1_3",
+      "triangles": 618661
+    },
+    {
+      "name": "collision_1_4",
+      "triangles": 1967
+    },
+    {
+      "name": "collision_1_5",
+      "triangles": 40908
+    },
+    {
+      "name": "collision_1_6",
+      "triangles": 98
+    },
+    {
+      "name": "collision_1_7",
+      "triangles": 694
+    },
+    {
+      "name": "collision_2_0",
+      "triangles": 9003
+    },
+    {
+      "name": "collision_2_1",
+      "triangles": 533
+    },
+    {
+      "name": "collision_2_2",
+      "triangles": 2
+    },
+    {
+      "name": "collision_2_3",
+      "triangles": 77
+    },
+    {
+      "name": "collision_2_4",
+      "triangles": 10
+    },
+    {
+      "name": "collision_2_5",
+      "triangles": 6
+    },
+    {
+      "name": "collision_2_6",
+      "triangles": 9
+    },
+    {
+      "name": "collision_2_7",
+      "triangles": 1407
+    },
+    {
+      "name": "collision_3_0",
+      "triangles": 31689
+    },
+    {
+      "name": "collision_3_1",
+      "triangles": 40185
+    },
+    {
+      "name": "collision_3_2",
+      "triangles": 42602
+    },
+    {
+      "name": "collision_3_3",
+      "triangles": 131
+    },
+    {
+      "name": "collision_3_4",
+      "triangles": 21
+    },
+    {
+      "name": "collision_3_5",
+      "triangles": 7
+    },
+    {
+      "name": "collision_3_6",
+      "triangles": 24
+    },
+    {
+      "name": "collision_3_7",
+      "triangles": 2321
+    },
+    {
+      "name": "collision_4_0",
+      "triangles": 1013
+    },
+    {
+      "name": "collision_4_1",
+      "triangles": 1079
+    },
+    {
+      "name": "collision_4_2",
+      "triangles": 12
+    },
+    {
+      "name": "collision_4_3",
+      "triangles": 192
+    },
+    {
+      "name": "collision_4_4",
+      "triangles": 28
+    },
+    {
+      "name": "collision_4_5",
+      "triangles": 6
+    },
+    {
+      "name": "collision_4_6",
+      "triangles": 6
+    },
+    {
+      "name": "collision_4_7",
+      "triangles": 31
+    },
+    {
+      "name": "collision_5_0",
+      "triangles": 16
+    },
+    {
+      "name": "collision_5_1",
+      "triangles": 496833
+    },
+    {
+      "name": "collision_5_2",
+      "triangles": 107
+    },
+    {
+      "name": "collision_5_3",
+      "triangles": 342
+    },
+    {
+      "name": "collision_5_4",
+      "triangles": 6180
+    },
+    {
+      "name": "collision_5_5",
+      "triangles": 661
+    },
+    {
+      "name": "collision_5_6",
+      "triangles": 47
+    },
+    {
+      "name": "collision_5_7",
+      "triangles": 16
+    },
+    {
+      "name": "collision_6_0",
+      "triangles": 706
+    },
+    {
+      "name": "collision_6_1",
+      "triangles": 40
+    },
+    {
+      "name": "collision_6_2",
+      "triangles": 10
+    },
+    {
+      "name": "collision_6_3",
+      "triangles": 912514
+    },
+    {
+      "name": "collision_6_4",
+      "triangles": 4430
+    },
+    {
+      "name": "collision_6_5",
+      "triangles": 50
+    },
+    {
+      "name": "collision_6_6",
+      "triangles": 730
+    },
+    {
+      "name": "collision_6_7",
+      "triangles": 658
+    },
+    {
+      "name": "collision_7_0",
+      "triangles": 1959
+    },
+    {
+      "name": "collision_7_1",
+      "triangles": 93
+    },
+    {
+      "name": "collision_7_2",
+      "triangles": 55
+    },
+    {
+      "name": "collision_7_3",
+      "triangles": 708850
+    },
+    {
+      "name": "collision_7_4",
+      "triangles": 201361
+    },
+    {
+      "name": "collision_7_5",
+      "triangles": 6
+    },
+    {
+      "name": "collision_7_6",
+      "triangles": 87
+    },
+    {
+      "name": "collision_7_7",
+      "triangles": 643
+    },
+    {
+      "name": "collision_8_0",
+      "triangles": 44
+    },
+    {
+      "name": "collision_8_1",
+      "triangles": 136
+    },
+    {
+      "name": "collision_8_2",
+      "triangles": 6700
+    },
+    {
+      "name": "collision_8_3",
+      "triangles": 375
+    },
+    {
+      "name": "collision_8_4",
+      "triangles": 53
+    },
+    {
+      "name": "collision_8_5",
+      "triangles": 496173
+    },
+    {
+      "name": "collision_8_6",
+      "triangles": 755
+    },
+    {
+      "name": "collision_8_7",
+      "triangles": 8
+    },
+    {
+      "name": "collision_9_0",
+      "triangles": 41
+    },
+    {
+      "name": "collision_9_1",
+      "triangles": 11
+    },
+    {
+      "name": "collision_9_2",
+      "triangles": 6
+    },
+    {
+      "name": "collision_9_3",
+      "triangles": 196
+    },
+    {
+      "name": "collision_9_4",
+      "triangles": 35
+    },
+    {
+      "name": "collision_9_5",
+      "triangles": 4
+    },
+    {
+      "name": "collision_9_6",
+      "triangles": 2053
+    },
+    {
+      "name": "collision_9_7",
+      "triangles": 10
+    },
+    {
+      "name": "collision_10_0",
+      "triangles": 1242
+    },
+    {
+      "name": "collision_10_1",
+      "triangles": 1
+    },
+    {
+      "name": "collision_10_2",
+      "triangles": 7
+    },
+    {
+      "name": "collision_10_3",
+      "triangles": 132
+    },
+    {
+      "name": "collision_10_4",
+      "triangles": 21
+    },
+    {
+      "name": "collision_10_5",
+      "triangles": 81358
+    },
+    {
+      "name": "collision_10_6",
+      "triangles": 16294
+    },
+    {
+      "name": "collision_10_7",
+      "triangles": 16818
+    },
+    {
+      "name": "collision_11_0",
+      "triangles": 2031
+    },
+    {
+      "name": "collision_11_1",
+      "triangles": 2
+    },
+    {
+      "name": "collision_11_2",
+      "triangles": 5
+    },
+    {
+      "name": "collision_11_3",
+      "triangles": 69
+    },
+    {
+      "name": "collision_11_4",
+      "triangles": 25
+    },
+    {
+      "name": "collision_11_5",
+      "triangles": 29
+    },
+    {
+      "name": "collision_11_6",
+      "triangles": 4431
+    },
+    {
+      "name": "collision_11_7",
+      "triangles": 5073
+    },
+    {
+      "name": "collision_12_0",
+      "triangles": 1265
+    },
+    {
+      "name": "collision_12_1",
+      "triangles": 336
+    },
+    {
+      "name": "collision_12_2",
+      "triangles": 40653
+    },
+    {
+      "name": "collision_12_3",
+      "triangles": 618673
+    },
+    {
+      "name": "collision_12_4",
+      "triangles": 1998
+    },
+    {
+      "name": "collision_12_5",
+      "triangles": 11
+    },
+    {
+      "name": "collision_12_6",
+      "triangles": 301
+    },
+    {
+      "name": "collision_12_7",
+      "triangles": 23
+    },
+    {
+      "name": "collision_13_0",
+      "triangles": 864219
+    },
+    {
+      "name": "collision_13_1",
+      "triangles": 489
+    },
+    {
+      "name": "collision_13_2",
+      "triangles": 40647
+    },
+    {
+      "name": "collision_13_3",
+      "triangles": 21999
+    },
+    {
+      "name": "collision_13_4",
+      "triangles": 18
+    },
+    {
+      "name": "collision_13_5",
+      "triangles": 40612
+    },
+    {
+      "name": "collision_13_6",
+      "triangles": 112315
+    },
+    {
+      "name": "collision_13_7",
+      "triangles": 237385
+    }
+  ],
+  "runtime_optimization": {
+    "method": "meshoptimizer 0.2.30a0 with locked borders and absolute error metric",
+    "vertex_grid_m": 0.001,
+    "simplifier_limit_m": 0.002,
+    "visual_triangles": 1783409,
+    "collision_triangles": 1777510,
+    "collision_tiles": [
+      {
+        "name": "collision_0_0",
+        "triangles": 26195
+      },
+      {
+        "name": "collision_0_1",
+        "triangles": 5408
+      },
+      {
+        "name": "collision_0_2",
+        "triangles": 830
+      },
+      {
+        "name": "collision_0_3",
+        "triangles": 2410
+      },
+      {
+        "name": "collision_0_4",
+        "triangles": 2171
+      },
+      {
+        "name": "collision_0_5",
+        "triangles": 3762
+      },
+      {
+        "name": "collision_0_6",
+        "triangles": 44711
+      },
+      {
+        "name": "collision_0_7",
+        "triangles": 78876
+      },
+      {
+        "name": "collision_1_0",
+        "triangles": 32
+      },
+      {
+        "name": "collision_1_1",
+        "triangles": 120
+      },
+      {
+        "name": "collision_1_2",
+        "triangles": 2
+      },
+      {
+        "name": "collision_1_3",
+        "triangles": 65404
+      },
+      {
+        "name": "collision_1_4",
+        "triangles": 323
+      },
+      {
+        "name": "collision_1_5",
+        "triangles": 6946
+      },
+      {
+        "name": "collision_1_6",
+        "triangles": 94
+      },
+      {
+        "name": "collision_1_7",
+        "triangles": 693
+      },
+      {
+        "name": "collision_2_0",
+        "triangles": 9004
+      },
+      {
+        "name": "collision_2_1",
+        "triangles": 534
+      },
+      {
+        "name": "collision_2_2",
+        "triangles": 2
+      },
+      {
+        "name": "collision_2_3",
+        "triangles": 78
+      },
+      {
+        "name": "collision_2_4",
+        "triangles": 10
+      },
+      {
+        "name": "collision_2_5",
+        "triangles": 8
+      },
+      {
+        "name": "collision_2_6",
+        "triangles": 10
+      },
+      {
+        "name": "collision_2_7",
+        "triangles": 1407
+      },
+      {
+        "name": "collision_3_0",
+        "triangles": 31692
+      },
+      {
+        "name": "collision_3_1",
+        "triangles": 40187
+      },
+      {
+        "name": "collision_3_2",
+        "triangles": 42602
+      },
+      {
+        "name": "collision_3_3",
+        "triangles": 131
+      },
+      {
+        "name": "collision_3_4",
+        "triangles": 21
+      },
+      {
+        "name": "collision_3_5",
+        "triangles": 6
+      },
+      {
+        "name": "collision_3_6",
+        "triangles": 25
+      },
+      {
+        "name": "collision_3_7",
+        "triangles": 2324
+      },
+      {
+        "name": "collision_4_0",
+        "triangles": 1012
+      },
+      {
+        "name": "collision_4_1",
+        "triangles": 1078
+      },
+      {
+        "name": "collision_4_2",
+        "triangles": 12
+      },
+      {
+        "name": "collision_4_3",
+        "triangles": 192
+      },
+      {
+        "name": "collision_4_4",
+        "triangles": 30
+      },
+      {
+        "name": "collision_4_5",
+        "triangles": 6
+      },
+      {
+        "name": "collision_4_6",
+        "triangles": 6
+      },
+      {
+        "name": "collision_4_7",
+        "triangles": 31
+      },
+      {
+        "name": "collision_5_0",
+        "triangles": 20
+      },
+      {
+        "name": "collision_5_1",
+        "triangles": 158772
+      },
+      {
+        "name": "collision_5_2",
+        "triangles": 108
+      },
+      {
+        "name": "collision_5_3",
+        "triangles": 342
+      },
+      {
+        "name": "collision_5_4",
+        "triangles": 6180
+      },
+      {
+        "name": "collision_5_5",
+        "triangles": 661
+      },
+      {
+        "name": "collision_5_6",
+        "triangles": 47
+      },
+      {
+        "name": "collision_5_7",
+        "triangles": 21
+      },
+      {
+        "name": "collision_6_0",
+        "triangles": 706
+      },
+      {
+        "name": "collision_6_1",
+        "triangles": 40
+      },
+      {
+        "name": "collision_6_2",
+        "triangles": 10
+      },
+      {
+        "name": "collision_6_3",
+        "triangles": 208258
+      },
+      {
+        "name": "collision_6_4",
+        "triangles": 4430
+      },
+      {
+        "name": "collision_6_5",
+        "triangles": 50
+      },
+      {
+        "name": "collision_6_6",
+        "triangles": 730
+      },
+      {
+        "name": "collision_6_7",
+        "triangles": 658
+      },
+      {
+        "name": "collision_7_0",
+        "triangles": 1959
+      },
+      {
+        "name": "collision_7_1",
+        "triangles": 93
+      },
+      {
+        "name": "collision_7_2",
+        "triangles": 55
+      },
+      {
+        "name": "collision_7_3",
+        "triangles": 125829
+      },
+      {
+        "name": "collision_7_4",
+        "triangles": 89175
+      },
+      {
+        "name": "collision_7_5",
+        "triangles": 6
+      },
+      {
+        "name": "collision_7_6",
+        "triangles": 87
+      },
+      {
+        "name": "collision_7_7",
+        "triangles": 643
+      },
+      {
+        "name": "collision_8_0",
+        "triangles": 47
+      },
+      {
+        "name": "collision_8_1",
+        "triangles": 136
+      },
+      {
+        "name": "collision_8_2",
+        "triangles": 6700
+      },
+      {
+        "name": "collision_8_3",
+        "triangles": 375
+      },
+      {
+        "name": "collision_8_4",
+        "triangles": 53
+      },
+      {
+        "name": "collision_8_5",
+        "triangles": 186729
+      },
+      {
+        "name": "collision_8_6",
+        "triangles": 755
+      },
+      {
+        "name": "collision_8_7",
+        "triangles": 11
+      },
+      {
+        "name": "collision_9_0",
+        "triangles": 40
+      },
+      {
+        "name": "collision_9_1",
+        "triangles": 10
+      },
+      {
+        "name": "collision_9_2",
+        "triangles": 9
+      },
+      {
+        "name": "collision_9_3",
+        "triangles": 196
+      },
+      {
+        "name": "collision_9_4",
+        "triangles": 35
+      },
+      {
+        "name": "collision_9_5",
+        "triangles": 3
+      },
+      {
+        "name": "collision_9_6",
+        "triangles": 2053
+      },
+      {
+        "name": "collision_9_7",
+        "triangles": 9
+      },
+      {
+        "name": "collision_10_0",
+        "triangles": 1247
+      },
+      {
+        "name": "collision_10_1",
+        "triangles": 1
+      },
+      {
+        "name": "collision_10_2",
+        "triangles": 5
+      },
+      {
+        "name": "collision_10_3",
+        "triangles": 132
+      },
+      {
+        "name": "collision_10_4",
+        "triangles": 21
+      },
+      {
+        "name": "collision_10_5",
+        "triangles": 81358
+      },
+      {
+        "name": "collision_10_6",
+        "triangles": 16297
+      },
+      {
+        "name": "collision_10_7",
+        "triangles": 16819
+      },
+      {
+        "name": "collision_11_0",
+        "triangles": 2031
+      },
+      {
+        "name": "collision_11_1",
+        "triangles": 5
+      },
+      {
+        "name": "collision_11_2",
+        "triangles": 7
+      },
+      {
+        "name": "collision_11_3",
+        "triangles": 70
+      },
+      {
+        "name": "collision_11_4",
+        "triangles": 25
+      },
+      {
+        "name": "collision_11_5",
+        "triangles": 29
+      },
+      {
+        "name": "collision_11_6",
+        "triangles": 4434
+      },
+      {
+        "name": "collision_11_7",
+        "triangles": 5073
+      },
+      {
+        "name": "collision_12_0",
+        "triangles": 1246
+      },
+      {
+        "name": "collision_12_1",
+        "triangles": 231
+      },
+      {
+        "name": "collision_12_2",
+        "triangles": 16023
+      },
+      {
+        "name": "collision_12_3",
+        "triangles": 130879
+      },
+      {
+        "name": "collision_12_4",
+        "triangles": 678
+      },
+      {
+        "name": "collision_12_5",
+        "triangles": 14
+      },
+      {
+        "name": "collision_12_6",
+        "triangles": 146
+      },
+      {
+        "name": "collision_12_7",
+        "triangles": 19
+      },
+      {
+        "name": "collision_13_0",
+        "triangles": 188254
+      },
+      {
+        "name": "collision_13_1",
+        "triangles": 444
+      },
+      {
+        "name": "collision_13_2",
+        "triangles": 17152
+      },
+      {
+        "name": "collision_13_3",
+        "triangles": 4968
+      },
+      {
+        "name": "collision_13_4",
+        "triangles": 13
+      },
+      {
+        "name": "collision_13_5",
+        "triangles": 16088
+      },
+      {
+        "name": "collision_13_6",
+        "triangles": 35713
+      },
+      {
+        "name": "collision_13_7",
+        "triangles": 73662
+      }
+    ],
+    "materials": [
+      {
+        "material": "cad_0",
+        "original_triangles": 744,
+        "triangles": 724,
+        "collision_triangles": 714,
+        "simplifier_error_m": 0.0014216310810297728,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0006592997781704159,
+          "source_sample_error_m": 0.0019570322011781796,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_1",
+        "original_triangles": 62812,
+        "triangles": 9899,
+        "collision_triangles": 9863,
+        "simplifier_error_m": 0.001983375521376729,
+        "surface_check": {
+          "restored_triangles": 1165,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0026176118579346597,
+          "source_sample_error_m": 0.0029997892067702417,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_2",
+        "original_triangles": 5452,
+        "triangles": 1543,
+        "collision_triangles": 1543,
+        "simplifier_error_m": 0.0019932081922888756,
+        "surface_check": {
+          "restored_triangles": 88,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0017568315471920158,
+          "source_sample_error_m": 0.0027119293389412246,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_3",
+        "original_triangles": 840,
+        "triangles": 171,
+        "collision_triangles": 171,
+        "simplifier_error_m": 0.0,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0008152584392376919,
+          "source_sample_error_m": 0.0007650093316320439,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_4",
+        "original_triangles": 803,
+        "triangles": 796,
+        "collision_triangles": 796,
+        "simplifier_error_m": 0.0011653100373223424,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.000729387822717551,
+          "source_sample_error_m": 0.0012198814883640462,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_5",
+        "original_triangles": 1424,
+        "triangles": 583,
+        "collision_triangles": 583,
+        "simplifier_error_m": 0.001984001835808158,
+        "surface_check": {
+          "restored_triangles": 1,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0027192301181857216,
+          "source_sample_error_m": 0.002967257916130185,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_6",
+        "original_triangles": 8176,
+        "triangles": 8176,
+        "collision_triangles": 8176,
+        "simplifier_error_m": 0.0019745822064578533,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 5,
+          "candidate_sample_error_m": 0.002991593010722841,
+          "source_sample_error_m": 0.002285370713654718,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_7",
+        "original_triangles": 1104,
+        "triangles": 1104,
+        "collision_triangles": 1104,
+        "simplifier_error_m": 0.0019901969935745,
+        "surface_check": {
+          "restored_triangles": 173,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.002150217692058476,
+          "source_sample_error_m": 0.0029542902577579704,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_8",
+        "original_triangles": 12092,
+        "triangles": 2224,
+        "collision_triangles": 2224,
+        "simplifier_error_m": 0.0019846498034894466,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.001890589937468658,
+          "source_sample_error_m": 0.00275227427482605,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_9",
+        "original_triangles": 60,
+        "triangles": 12,
+        "collision_triangles": 12,
+        "simplifier_error_m": 0.0,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0005854435084144904,
+          "source_sample_error_m": 0.0004935477641713914,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_10",
+        "original_triangles": 2082135,
+        "triangles": 437520,
+        "collision_triangles": 437514,
+        "simplifier_error_m": 0.0019992911256849766,
+        "surface_check": {
+          "restored_triangles": 27323,
+          "rejected_triangles": 194,
+          "candidate_sample_error_m": 0.002999617036002871,
+          "source_sample_error_m": 0.0029999938576017286,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_11",
+        "original_triangles": 14952,
+        "triangles": 14952,
+        "collision_triangles": 14952,
+        "simplifier_error_m": 0.0019921306520700455,
+        "surface_check": {
+          "restored_triangles": 191,
+          "rejected_triangles": 2,
+          "candidate_sample_error_m": 0.0029864836107483554,
+          "source_sample_error_m": 0.002990077904755379,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_12",
+        "original_triangles": 731106,
+        "triangles": 314090,
+        "collision_triangles": 314090,
+        "simplifier_error_m": 0.001975322375074029,
+        "surface_check": {
+          "restored_triangles": 6020,
+          "rejected_triangles": 151,
+          "candidate_sample_error_m": 0.002999758538608665,
+          "source_sample_error_m": 0.002999976271721136,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_13",
+        "original_triangles": 14680,
+        "triangles": 3351,
+        "collision_triangles": 3351,
+        "simplifier_error_m": 0.001982164103537798,
+        "surface_check": {
+          "restored_triangles": 177,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0026545003282161385,
+          "source_sample_error_m": 0.002986445100166259,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_14",
+        "original_triangles": 6840,
+        "triangles": 1076,
+        "collision_triangles": 1076,
+        "simplifier_error_m": 0.0019978187046945095,
+        "surface_check": {
+          "restored_triangles": 56,
+          "rejected_triangles": 2,
+          "candidate_sample_error_m": 0.0024096892109730676,
+          "source_sample_error_m": 0.0029920290816518296,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_15",
+        "original_triangles": 788,
+        "triangles": 326,
+        "collision_triangles": 326,
+        "simplifier_error_m": 0.0,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0007029872710330758,
+          "source_sample_error_m": 0.0006395486727019533,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_16",
+        "original_triangles": 18910,
+        "triangles": 3292,
+        "collision_triangles": 3292,
+        "simplifier_error_m": 0.001984493574127555,
+        "surface_check": {
+          "restored_triangles": 495,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.002482589971928813,
+          "source_sample_error_m": 0.0029978398305581587,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_17",
+        "original_triangles": 8068,
+        "triangles": 1268,
+        "collision_triangles": 1268,
+        "simplifier_error_m": 0.0019976745825260878,
+        "surface_check": {
+          "restored_triangles": 25,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.001639421753385407,
+          "source_sample_error_m": 0.0028091757434910345,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_18",
+        "original_triangles": 720237,
+        "triangles": 120865,
+        "collision_triangles": 120865,
+        "simplifier_error_m": 0.0019871299155056477,
+        "surface_check": {
+          "restored_triangles": 19281,
+          "rejected_triangles": 65,
+          "candidate_sample_error_m": 0.00299996137619013,
+          "source_sample_error_m": 0.0029999982082940745,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_19",
+        "original_triangles": 15892,
+        "triangles": 1604,
+        "collision_triangles": 1604,
+        "simplifier_error_m": 0.001969569129869342,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0027757506270090653,
+          "source_sample_error_m": 0.0028111727825205126,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_20",
+        "original_triangles": 13948,
+        "triangles": 3303,
+        "collision_triangles": 3303,
+        "simplifier_error_m": 0.0019958133343607187,
+        "surface_check": {
+          "restored_triangles": 251,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0027465301494495383,
+          "source_sample_error_m": 0.0029811859130859375,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_21",
+        "original_triangles": 912,
+        "triangles": 182,
+        "collision_triangles": 182,
+        "simplifier_error_m": 0.001955933403223753,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.002045529291428462,
+          "source_sample_error_m": 0.0021928412000003436,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_22",
+        "original_triangles": 89386,
+        "triangles": 15661,
+        "collision_triangles": 15661,
+        "simplifier_error_m": 0.001989195588976145,
+        "surface_check": {
+          "restored_triangles": 3415,
+          "rejected_triangles": 1,
+          "candidate_sample_error_m": 0.0027459237594232525,
+          "source_sample_error_m": 0.002999028293558176,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_23",
+        "original_triangles": 4746,
+        "triangles": 1472,
+        "collision_triangles": 1472,
+        "simplifier_error_m": 0.001998025458306074,
+        "surface_check": {
+          "restored_triangles": 22,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.002204314243247258,
+          "source_sample_error_m": 0.002733983782893375,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_24",
+        "original_triangles": 6300,
+        "triangles": 1429,
+        "collision_triangles": 1429,
+        "simplifier_error_m": 0.001992716919630766,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0024921071257186195,
+          "source_sample_error_m": 0.002593130299520363,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_25",
+        "original_triangles": 12164,
+        "triangles": 12164,
+        "collision_triangles": 12164,
+        "simplifier_error_m": 0.0019919837359339,
+        "surface_check": {
+          "restored_triangles": 198,
+          "rejected_triangles": 1,
+          "candidate_sample_error_m": 0.0027766550520366457,
+          "source_sample_error_m": 0.002997570411783695,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_26",
+        "original_triangles": 29312,
+        "triangles": 9563,
+        "collision_triangles": 9563,
+        "simplifier_error_m": 0.00197237404063344,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0024684252718451,
+          "source_sample_error_m": 0.0027011798147841075,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_27",
+        "original_triangles": 2190,
+        "triangles": 2242,
+        "collision_triangles": 2213,
+        "simplifier_error_m": 0.0,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0007653083778394261,
+          "source_sample_error_m": 0.0007534605032385186,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_28",
+        "original_triangles": 16626,
+        "triangles": 1085,
+        "collision_triangles": 1085,
+        "simplifier_error_m": 0.0019566460978239775,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0009878706182285765,
+          "source_sample_error_m": 0.0013344885518130132,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_29",
+        "original_triangles": 30936,
+        "triangles": 24469,
+        "collision_triangles": 23466,
+        "simplifier_error_m": 0.0019872342236340046,
+        "surface_check": {
+          "restored_triangles": 468,
+          "rejected_triangles": 12,
+          "candidate_sample_error_m": 0.002194201922432661,
+          "source_sample_error_m": 0.002993349676369168,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_30",
+        "original_triangles": 2895489,
+        "triangles": 727918,
+        "collision_triangles": 725552,
+        "simplifier_error_m": 0.0019820977468043566,
+        "surface_check": {
+          "restored_triangles": 22757,
+          "rejected_triangles": 497,
+          "candidate_sample_error_m": 0.002999552582745364,
+          "source_sample_error_m": 0.0029999911785125732,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_31",
+        "original_triangles": 92904,
+        "triangles": 20193,
+        "collision_triangles": 20193,
+        "simplifier_error_m": 0.001978984335437417,
+        "surface_check": {
+          "restored_triangles": 69,
+          "rejected_triangles": 5,
+          "candidate_sample_error_m": 0.002922697033436771,
+          "source_sample_error_m": 0.0029935793980409636,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_32",
+        "original_triangles": 15817,
+        "triangles": 2024,
+        "collision_triangles": 2024,
+        "simplifier_error_m": 0.0019925860688090324,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.002515063957143447,
+          "source_sample_error_m": 0.002168083097338762,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_33",
+        "original_triangles": 3012,
+        "triangles": 3012,
+        "collision_triangles": 3012,
+        "simplifier_error_m": 0.0019636868964880705,
+        "surface_check": {
+          "restored_triangles": 29,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0021235668267244245,
+          "source_sample_error_m": 0.0029479360786437807,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_34",
+        "original_triangles": 4220,
+        "triangles": 1323,
+        "collision_triangles": 1323,
+        "simplifier_error_m": 0.0019313591765239835,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.001998981225420709,
+          "source_sample_error_m": 0.0022487080082928376,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_35",
+        "original_triangles": 84298,
+        "triangles": 13074,
+        "collision_triangles": 13038,
+        "simplifier_error_m": 0.001983105670660734,
+        "surface_check": {
+          "restored_triangles": 2207,
+          "rejected_triangles": 1,
+          "candidate_sample_error_m": 0.0027443779918363146,
+          "source_sample_error_m": 0.0029990194545529325,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_36",
+        "original_triangles": 42870,
+        "triangles": 10537,
+        "collision_triangles": 10537,
+        "simplifier_error_m": 0.0019830865785479546,
+        "surface_check": {
+          "restored_triangles": 715,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.002265606144372114,
+          "source_sample_error_m": 0.0029950877852111058,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_37",
+        "original_triangles": 5975,
+        "triangles": 224,
+        "collision_triangles": 224,
+        "simplifier_error_m": 0.001987417694181204,
+        "surface_check": {
+          "restored_triangles": 0,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.001378803444657864,
+          "source_sample_error_m": 0.0029761448812779586,
+          "distance_limit_m": 0.003
+        }
+      },
+      {
+        "material": "cad_38",
+        "original_triangles": 10843,
+        "triangles": 9958,
+        "collision_triangles": 7545,
+        "simplifier_error_m": 0.0019952424336224794,
+        "surface_check": {
+          "restored_triangles": 18,
+          "rejected_triangles": 0,
+          "candidate_sample_error_m": 0.0024331452853120694,
+          "source_sample_error_m": 0.0029356062495293402,
+          "distance_limit_m": 0.003
+        }
+      }
+    ],
+    "navigation_sha256": {
+      "/home/c/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup/map/simulation/rmuc_2027.pgm": "48da965625b840853e319e16c7a373b8676c8816512697d24932ce704c5fcb2c",
+      "/home/c/ros_ws/src/pb2025_sentry_nav/pb2025_nav_bringup/pcd/simulation/rmuc_2027.pcd": "2f5c6029aeaf46ff9e24608051b11d4a9105a72c76b9f7fc0df253be95041b76"
+    },
+    "reference_meshes_preserved": true,
+    "field_shadows": false,
+    "exact_terrain": {
+      "x_min": 3,
+      "x_max": 25,
+      "z_max": 0.8,
+      "method": "Source triangles clipped at shared planes; no simplification"
+    }
+  }
+}

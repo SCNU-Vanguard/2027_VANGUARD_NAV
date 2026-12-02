@@ -14,6 +14,8 @@
 
 #include "small_gicp_relocalization/small_gicp_relocalization.hpp"
 
+#include <stdexcept>
+
 #include "pcl/common/transforms.h"
 #include "pcl_conversions/pcl_conversions.h"
 #include "small_gicp/pcl/pcl_registration.hpp"
@@ -33,6 +35,9 @@ SmallGicpRelocalizationNode::SmallGicpRelocalizationNode(const rclcpp::NodeOptio
   this->declare_parameter("global_leaf_size", 0.25);
   this->declare_parameter("registered_leaf_size", 0.25);
   this->declare_parameter("max_dist_sq", 1.0);
+  this->declare_parameter("max_iterations", 10);
+  this->declare_parameter("translation_epsilon", 0.001);
+  this->declare_parameter("rotation_epsilon", 0.001745329252);
   this->declare_parameter("map_frame", "map");
   this->declare_parameter("odom_frame", "odom");
   this->declare_parameter("base_frame", "");
@@ -41,6 +46,7 @@ SmallGicpRelocalizationNode::SmallGicpRelocalizationNode(const rclcpp::NodeOptio
   this->declare_parameter("prior_pcd_file", "");
   this->declare_parameter("init_pose", std::vector<double>{0., 0., 0., 0., 0., 0.});
   this->declare_parameter("input_cloud_topic", "registered_scan");
+  this->declare_parameter("publish_tf", true);
 
   this->get_parameter("num_threads", num_threads_);
   this->get_parameter("num_neighbors", num_neighbors_);
@@ -114,7 +120,15 @@ void SmallGicpRelocalizationNode::loadGlobalMap(const std::string & file_name)
   }
   RCLCPP_INFO(this->get_logger(), "Loaded global map with %zu points", global_map_->points.size());
 
-  // NOTE: Transform global pcd_map (based on `lidar_odom` frame) to the `odom` frame
+  const auto prior_frame = this->declare_parameter<std::string>("prior_pcd_frame", "lidar_odom");
+  if (prior_frame == "map") {
+    return;
+  }
+  if (prior_frame != "lidar_odom") {
+    throw std::invalid_argument("prior_pcd_frame must be map or lidar_odom");
+  }
+
+  // NOTE: Transform legacy global pcd_map (based on `lidar_odom` frame) to the `odom` frame
   Eigen::Affine3d odom_to_lidar_odom;
   while (true) {
     try {
@@ -167,7 +181,11 @@ void SmallGicpRelocalizationNode::performRegistration()
 
   register_->reduction.num_threads = num_threads_;
   register_->rejector.max_dist_sq = max_dist_sq_;
-  register_->optimizer.max_iterations = 10;
+  register_->optimizer.max_iterations =
+    this->get_parameter("max_iterations").as_int();
+
+  register_->criteria.translation_eps = this->get_parameter("translation_epsilon").as_double();
+  register_->criteria.rotation_eps = this->get_parameter("rotation_epsilon").as_double();
 
   auto result = register_->align(*target_, *source_, *target_tree_, previous_result_t_);
 
@@ -182,6 +200,7 @@ void SmallGicpRelocalizationNode::performRegistration()
 
 void SmallGicpRelocalizationNode::publishTransform()
 {
+  if (!this->get_parameter("publish_tf").as_bool()) {return;}
   if (result_t_.matrix().isZero()) {
     return;
   }
