@@ -102,6 +102,7 @@ install(TARGETS
 # Install executable scripts
 install(PROGRAMS
         scripts/test_chassis_cmd.py
+        scripts/test_chassis_cmd_world.py
         scripts/test_gimbal_cmd.py
         scripts/test_gimbal_cmd2.py
         scripts/test_shoot_cmd.py

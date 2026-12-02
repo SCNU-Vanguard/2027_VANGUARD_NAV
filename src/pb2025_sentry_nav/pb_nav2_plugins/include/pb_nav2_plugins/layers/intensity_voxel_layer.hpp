@@ -29,7 +29,6 @@
 #include "sensor_msgs/msg/point_cloud.hpp"
 #include "sensor_msgs/msg/point_cloud2.h"
 #include "tf2_ros/message_filter.h"
-#include "pb_nav2_plugins/layers/traversability_grid.hpp"
 
 namespace pb_nav2_costmap_2d
 {
@@ -69,7 +68,6 @@ private:
   double min_obstacle_intensity_, max_obstacle_intensity_;
   unsigned int unknown_threshold_, mark_threshold_, size_z_;
   rclcpp::Clock::SharedPtr clock_;
-  TraversabilityGrid traversability_;
 
   inline bool worldToMap3DFloat(
     double wx, double wy, double wz, double & mx, double & my, double & mz)

@@ -34,7 +34,7 @@ def generate_launch_description():
     declare_world_sdf_path = DeclareLaunchArgument(
         "world_sdf_path",
         default_value=os.path.join(
-            pkg_simulator, "resource", "worlds", "rmuc_2027_world.sdf"
+            pkg_simulator, "resource", "worlds", "rmul_2024_world.sdf"
         ),
         description="Path to the world SDF file",
     )
@@ -58,8 +58,6 @@ def generate_launch_description():
                 world_sdf_path,
                 TextSubstitution(text=" --gui-config "),
                 ign_config_path,
-                TextSubstitution(text=" "),
-                LaunchConfiguration("gz_extra_args"),
             ],
         }.items(),
     )
@@ -68,13 +66,12 @@ def generate_launch_description():
         package="ros_gz_bridge",
         executable="parameter_bridge",
         arguments=[
-            "/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock",
+            "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
         ],
     )
 
     ld = LaunchDescription()
 
-    ld.add_action(DeclareLaunchArgument("gz_extra_args", default_value=""))
     ld.add_action(declare_world_sdf_path)
     ld.add_action(declare_ign_config_path)
     ld.add_action(gazebo)

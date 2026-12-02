@@ -1,6 +1,0 @@
-cmake_minimum_required(VERSION 3.16)
-project(osqp_vendor)
-find_package(ament_cmake REQUIRED)
-install(DIRECTORY vendor/include vendor/lib DESTINATION .)
-install(FILES COPYRIGHT DESTINATION share/${PROJECT_NAME})
-ament_package()

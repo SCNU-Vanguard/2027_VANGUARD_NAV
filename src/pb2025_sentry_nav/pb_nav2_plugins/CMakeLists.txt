@@ -20,14 +20,9 @@ ament_auto_add_library(pb_back_up_frees_space_behavior SHARED
 
 ament_auto_add_library(layers SHARED
   src/layers/intensity_voxel_layer.cpp
-  src/layers/tunnel_layer.cpp
-  src/layers/passage_inflation_layer.cpp
 )
 
 if(BUILD_TESTING)
-  find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_traversability_grid test/test_traversability_grid.cpp)
-  target_include_directories(test_traversability_grid PRIVATE include)
   set(ament_cmake_clang_format_CONFIG_FILE "${CMAKE_SOURCE_DIR}/.clang-format")
   set(ament_cmake_clang_tidy_CONFIG_FILE "${CMAKE_SOURCE_DIR}/.clang-tidy")
   find_package(ament_lint_auto REQUIRED)

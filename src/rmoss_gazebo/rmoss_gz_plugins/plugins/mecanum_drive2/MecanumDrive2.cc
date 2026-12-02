@@ -130,19 +130,14 @@ void MecanumDrive2::Configure(const Entity &_entity,
     this->dataPtr->odomFrameId=this->dataPtr->model.Name(_ecm) + "/odom" ;
     this->dataPtr->odomChildFrameId = this->dataPtr->model.Name(_ecm) + "/" + ignition::common::replaceAll(this->dataPtr->chassisLinkName, "::", "/");
     //init PID
-    const double linearP = _sdf->Get<double>("linear_velocity_p", 100.0).first;
-    const double linearI = _sdf->Get<double>("linear_velocity_i", 0.0).first;
-    this->dataPtr->xPid.Init(linearP, linearI, 0, 30, -30, 100, -100, 0);
-    this->dataPtr->yPid.Init(500, linearI, 0, 30, -30, 200, -200, 0);
+    this->dataPtr->xPid.Init(100, 0, 0, 0, 0, 100, -100, 0);
+    this->dataPtr->yPid.Init(500, 0, 0, 0, 0, 200, -200, 0);
     this->dataPtr->wPid.Init(200, 0, 0, 0, 0, 100, -100, 0);
 }
 
 void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
                              ignition::gazebo::EntityComponentManager &_ecm)
 {
-    if (_info.paused || _info.dt <= std::chrono::steady_clock::duration::zero()) {
-        return;
-    }
     //control for chassis
     Link chassisLink(this->dataPtr->chassisLink);
     if (!_ecm.Component<components::WorldPose>(this->dataPtr->chassisLink))
@@ -173,7 +168,6 @@ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
         this->dataPtr->initFlag = true;
     }
     //for linear velocity control
-    // LinearVelocity and AngularVelocity are already expressed in the link frame.
     double xErr = linearVel.X() - targetVel.linear().x();
     double xCmd = this->dataPtr->xPid.Update(xErr, _info.dt);
     double yErr = linearVel.Y() - targetVel.linear().y();
@@ -223,9 +217,8 @@ void MecanumDrive2Private::UpdateOdometry(const ignition::gazebo::UpdateInfo &_i
     msgs::Odometry msg;
     msg.mutable_pose()->mutable_position()->set_x(chassisPose.X());
     msg.mutable_pose()->mutable_position()->set_y(chassisPose.Y());
-    msg.mutable_pose()->mutable_position()->set_z(chassisPose.Z());
-    // Ground truth must retain roll / pitch on ramps as well as yaw.
-    msgs::Set(msg.mutable_pose()->mutable_orientation(), chassisPose.Rot());
+    math::Quaterniond orientation(0, 0, chassisPose.Yaw());
+    msgs::Set(msg.mutable_pose()->mutable_orientation(), orientation);
 
     msg.mutable_twist()->mutable_linear()->set_x(linearVel.X());
     msg.mutable_twist()->mutable_linear()->set_y(linearVel.Y());

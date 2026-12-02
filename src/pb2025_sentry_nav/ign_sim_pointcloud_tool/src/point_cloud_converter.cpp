@@ -28,14 +28,12 @@ PointCloudConverter::PointCloudConverter(const rclcpp::NodeOptions & options)
   this->declare_parameter<int>("horizon_scan", 1875);
   this->declare_parameter<float>("ang_bottom", 7.0);
   this->declare_parameter<float>("ang_res_y", 1.0);
-  this->declare_parameter<double>("sensor_z_offset", 0.0);
 
   pcd_topic_ = this->get_parameter("pcd_topic").as_string();
   n_scan_ = this->get_parameter("n_scan").as_int();
   horizon_scan_ = this->get_parameter("horizon_scan").as_int();
   ang_bottom_ = this->get_parameter("ang_bottom").as_double();
   ang_res_y_ = this->get_parameter("ang_res_y").as_double();
-  sensor_z_offset_ = this->get_parameter("sensor_z_offset").as_double();
 
   pcd_sub_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(
     pcd_topic_, 10, std::bind(&PointCloudConverter::lidarHandle, this, std::placeholders::_1));
@@ -72,10 +70,6 @@ void PointCloudConverter::lidarHandle(const sensor_msgs::msg::PointCloud2::Share
     } else {
       continue;
     }
-
-    // Gazebo rays originate at the sensor pose, while the message frame is
-    // the parent link. Restore the configured sensor-to-link translation.
-    new_point.z += sensor_z_offset_;
 
     new_point.time = (point_id % horizon_scan_) * 0.1f / horizon_scan_;
 

@@ -21,6 +21,3 @@ __pycache__
 
 pb2025_nav_bringup/map/reality/*.yaml
 pb2025_nav_bringup/map/reality/*.pgm
-
-# Required 2027 prior for the migrated simulation
-!pb2025_nav_bringup/pcd/simulation/rmuc_2027.pcd

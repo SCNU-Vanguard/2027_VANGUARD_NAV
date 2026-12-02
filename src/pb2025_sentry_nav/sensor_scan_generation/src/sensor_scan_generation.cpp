@@ -128,18 +128,20 @@ void SensorScanGenerationNode::publishOdometry(
   out.pose.pose.position.z = origin.z();
   out.pose.pose.orientation = tf2::toMsg(transform.getRotation());
 
-  const double dt = have_previous_pose_ ? (stamp - previous_stamp_).seconds() : 0.0;
+  static tf2::Transform previous_transform;
+  static auto previous_time = std::chrono::steady_clock::now();
+  const auto current_time = std::chrono::steady_clock::now();
 
-  if (dt > 0.001 && dt < 0.5) {
-    // Odometry twist belongs to child_frame_id. Use sensor / simulation time,
-    // not wall time, and rotate the finite difference into the chassis frame.
-    const auto inverse_rotation = transform.getBasis().transpose();
-    const auto linear_velocity = inverse_rotation *
-      ((transform.getOrigin() - previous_transform_.getOrigin()) / dt);
-    tf2::Quaternion q_diff =
-      transform.getRotation() * previous_transform_.getRotation().inverse();
-    if (q_diff.w() < 0.0) {q_diff = tf2::Quaternion(-q_diff.x(), -q_diff.y(), -q_diff.z(), -q_diff.w());}
-    const auto angular_velocity = inverse_rotation * (q_diff.getAxis() * q_diff.getAngle() / dt);
+  const double dt =
+    std::chrono::duration_cast<std::chrono::nanoseconds>(current_time - previous_time).count() *
+    1e-9;
+
+  if (dt > 0) {
+    const auto linear_velocity = (transform.getOrigin() - previous_transform.getOrigin()) / dt;
+
+    const tf2::Quaternion q_diff =
+      transform.getRotation() * previous_transform.getRotation().inverse();
+    const auto angular_velocity = q_diff.getAxis() * q_diff.getAngle() / dt;
 
     out.twist.twist.linear.x = linear_velocity.x();
     out.twist.twist.linear.y = linear_velocity.y();
@@ -149,9 +151,8 @@ void SensorScanGenerationNode::publishOdometry(
     out.twist.twist.angular.z = angular_velocity.z();
   }
 
-  previous_transform_ = transform;
-  previous_stamp_ = stamp;
-  have_previous_pose_ = true;
+  previous_transform = transform;
+  previous_time = current_time;
 
   pub_chassis_odometry_->publish(out);
 }
