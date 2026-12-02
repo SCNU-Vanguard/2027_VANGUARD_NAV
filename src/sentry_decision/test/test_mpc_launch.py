@@ -27,6 +27,8 @@ def test_waypoint_tree_uses_current_robot_frame():
     remove = tree.find('.//RemovePassedGoals')
     assert remove.attrib['robot_base_frame'] == 'base_footprint'
     assert float(remove.attrib['radius']) <= 0.05
+    assert tree.find('.//BackUp') is None
+    assert tree.find('.//Wait') is not None
 
 
 @pytest.mark.skipif(os.environ.get('SENTRY_ROS_TEST') != '1', reason='Requires sourced ROS')
@@ -61,9 +63,18 @@ def test_mpc_launch_routes_navigation_through_gate_and_disables_joystick(mode, p
     assert config['controller_server']['ros__parameters']['FollowPath'][
         'plugin'] == 'rmp::controller::MPCController'
     controller = config['controller_server']['ros__parameters']['FollowPath']
+    # Grid-cell endpoint error must fit inside the mission's 0.12 m radius.
+    goal_tolerance = config['controller_server']['ros__parameters'][
+        'general_goal_checker']['xy_goal_tolerance']
+    assert goal_tolerance + 2 ** 0.5 * .025 < .12
+    if mode == 'decision':
+        assert dict(decision.launch_arguments)['pose_timeout'] == '1.5'
     if profile == 'low_profile_test':
+        progress = config['controller_server']['ros__parameters']['progress_checker']
+        assert progress['required_movement_radius'] < .25
+        assert progress['movement_time_allowance'] == 20.0
         assert controller['max_linear_velocity'] == .4
-        assert controller['tunnel_bounds'] == [11.5, 14.5, 13.1, 13.9, 13.5, 16.5, 1.1, 1.9]
+        assert controller['tunnel_bounds'] == [11.5, 15.5, 13.1, 13.9, 13.5, 16.5, 1.1, 1.9]
         assert controller['tunnel_speed'] == .25
     else:
         assert 'tunnel_bounds' not in controller

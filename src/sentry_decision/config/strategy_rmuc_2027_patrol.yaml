@@ -9,9 +9,11 @@ points:
   tunnel_entry: [12.50, 13.5, 0.0]
   tunnel_exit: [13.98, 13.5, 0.0]
   east_clearance: [15.30, 13.5, 0.0]
-  patrol_anchor: [16.75, 12.20, -1.5708]
-  patrol_a: [16.65, 12.20, -1.5708]
-  patrol_b: [16.90, 12.20, -1.5708]
+  # Leave space for Theta* to curve around the outpost's inflated costs while
+  # keeping the whole planned path inside the existing inset patrol fence.
+  patrol_anchor: [16.75, 12.10, -1.5708]
+  patrol_a: [16.65, 12.10, -1.5708]
+  patrol_b: [16.90, 12.10, -1.5708]
 outbound: [west_lower, west_upper, outpost_front, tunnel_approach, tunnel_entry, tunnel_exit, east_clearance, patrol_anchor]
 tunnel_points: [tunnel_approach, tunnel_entry, tunnel_exit]
 supply_point: supply
@@ -28,7 +30,8 @@ thresholds:
   exit_ammo: 280
   arrival_radius: 0.12
   default_speed_multiplier: 1.0
-  tunnel_speed_multiplier: 0.16
+  # MPC low_profile_test already caps tunnel speed at 0.25 m/s.
+  tunnel_speed_multiplier: 1.0
   enemy_timeout: 0.3
   enemy_lost_hold: 1.0
   enemy_confidence: 0.6

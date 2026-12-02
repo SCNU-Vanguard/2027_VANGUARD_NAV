@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-02",
+  "robot_profile": "low_profile_test",
+  "localization_source": "ground_truth",
+  "visible_gazebo": true,
+  "visible_rviz2": true,
+  "arrivals": [
+    {
+      "elapsed_wall_s": 67.07,
+      "phase": "OUTBOUND",
+      "target": "west_lower",
+      "goal_xy": [
+        7.0,
+        5.0
+      ],
+      "truth_xy": [
+        6.969827275911341,
+        4.978913470435144
+      ],
+      "truth_error_m": 0.03681080015457263,
+      "map_error_m": 0.0789117730926235
+    },
+    {
+      "elapsed_wall_s": 149.17,
+      "phase": "OUTBOUND",
+      "target": "west_upper",
+      "goal_xy": [
+        7.0,
+        10.0
+      ],
+      "truth_xy": [
+        6.974036005986799,
+        9.960084023851866
+      ],
+      "truth_error_m": 0.04761737221829745,
+      "map_error_m": 0.08513385700631813
+    },
+    {
+      "elapsed_wall_s": 296.57,
+      "phase": "OUTBOUND",
+      "target": "outpost_front",
+      "goal_xy": [
+        11.3,
+        12.3
+      ],
+      "truth_xy": [
+        11.226475956152996,
+        12.302951899646759
+      ],
+      "truth_error_m": 0.07358327755095484,
+      "map_error_m": 0.08990642545077662
+    },
+    {
+      "elapsed_wall_s": 351.38,
+      "phase": "OUTBOUND",
+      "target": "tunnel_approach",
+      "goal_xy": [
+        11.85,
+        13.5
+      ],
+      "truth_xy": [
+        11.809264865567389,
+        13.422073114264991
+      ],
+      "truth_error_m": 0.08793151140290915,
+      "map_error_m": 0.10383933490946023
+    },
+    {
+      "elapsed_wall_s": 381.98,
+      "phase": "OUTBOUND",
+      "target": "tunnel_entry",
+      "goal_xy": [
+        12.5,
+        13.5
+      ],
+      "truth_xy": [
+        12.414467306619468,
+        13.503260300243207
+      ],
+      "truth_error_m": 0.08559480822225145,
+      "map_error_m": 0.09328558043133907
+    },
+    {
+      "elapsed_wall_s": 441.77,
+      "phase": "OUTBOUND",
+      "target": "tunnel_exit",
+      "goal_xy": [
+        13.98,
+        13.5
+      ],
+      "truth_xy": [
+        13.911449218002907,
+        13.532336820027906
+      ],
+      "truth_error_m": 0.07579498427950325,
+      "map_error_m": 0.06291345557815099
+    },
+    {
+      "elapsed_wall_s": 519.17,
+      "phase": "OUTBOUND",
+      "target": "east_clearance",
+      "goal_xy": [
+        15.3,
+        13.5
+      ],
+      "truth_xy": [
+        15.239244704206248,
+        13.526490702499498
+      ],
+      "truth_error_m": 0.0662794333553271,
+      "map_error_m": 0.0809564929494267
+    },
+    {
+      "elapsed_wall_s": 705.47,
+      "phase": "OUTBOUND",
+      "target": "patrol_anchor",
+      "goal_xy": [
+        16.75,
+        12.1
+      ],
+      "truth_xy": [
+        16.72080481472266,
+        12.151677023910699
+      ],
+      "truth_error_m": 0.059353800582989225,
+      "map_error_m": 0.057717155682538886
+    },
+    {
+      "elapsed_wall_s": 709.47,
+      "phase": "PATROL",
+      "target": "patrol_a",
+      "goal_xy": [
+        16.65,
+        12.1
+      ],
+      "truth_xy": [
+        16.643537760134816,
+        12.11099004911605
+      ],
+      "truth_error_m": 0.012749185215077011,
+      "map_error_m": 0.03741783193522776
+    },
+    {
+      "elapsed_wall_s": 718.67,
+      "phase": "PATROL",
+      "target": "patrol_b",
+      "goal_xy": [
+        16.9,
+        12.1
+      ],
+      "truth_xy": [
+        16.82735938177534,
+        12.126773180913688
+      ],
+      "truth_error_m": 0.07741745689634506,
+      "map_error_m": 0.08100321522652769
+    },
+    {
+      "elapsed_wall_s": 725.97,
+      "phase": "PATROL",
+      "target": "patrol_a",
+      "goal_xy": [
+        16.65,
+        12.1
+      ],
+      "truth_xy": [
+        16.631215163999183,
+        12.109361194819469
+      ],
+      "truth_error_m": 0.020988140270771633,
+      "map_error_m": 0.02489970216847546
+    },
+    {
+      "elapsed_wall_s": 733.47,
+      "phase": "PATROL",
+      "target": "patrol_b",
+      "goal_xy": [
+        16.9,
+        12.1
+      ],
+      "truth_xy": [
+        16.827516581254855,
+        12.129638548571162
+      ],
+      "truth_error_m": 0.0783089366189387,
+      "map_error_m": 0.08077344001796646
+    },
+    {
+      "elapsed_wall_s": 737.77,
+      "phase": "PATROL",
+      "target": "patrol_a",
+      "goal_xy": [
+        16.65,
+        12.1
+      ],
+      "truth_xy": [
+        16.62985009138984,
+        12.113456265622528
+      ],
+      "truth_error_m": 0.02422993812418309,
+      "map_error_m": 0.034882311329473274
+    },
+    {
+      "elapsed_wall_s": 749.67,
+      "phase": "PATROL",
+      "target": "patrol_b",
+      "goal_xy": [
+        16.9,
+        12.1
+      ],
+      "truth_xy": [
+        16.83112719707682,
+        12.130351890129727
+      ],
+      "truth_error_m": 0.0752642027589605,
+      "map_error_m": 0.07900309884877575
+    },
+    {
+      "elapsed_wall_s": 808.27,
+      "phase": "RETURN_SUPPLY",
+      "target": "east_clearance",
+      "goal_xy": [
+        15.3,
+        13.5
+      ],
+      "truth_xy": [
+        15.280433227677241,
+        13.409839330713062
+      ],
+      "truth_error_m": 0.09225944323157008,
+      "map_error_m": 0.099961747920289
+    },
+    {
+      "elapsed_wall_s": 837.67,
+      "phase": "RETURN_SUPPLY",
+      "target": "tunnel_exit",
+      "goal_xy": [
+        13.98,
+        13.5
+      ],
+      "truth_xy": [
+        14.012398544186546,
+        13.490966620958702
+      ],
+      "truth_error_m": 0.03363432179056534,
+      "map_error_m": 0.06316344897617544
+    },
+    {
+      "elapsed_wall_s": 900.67,
+      "phase": "RETURN_SUPPLY",
+      "target": "tunnel_entry",
+      "goal_xy": [
+        12.5,
+        13.5
+      ],
+      "truth_xy": [
+        12.531841411511966,
+        13.516864473155758
+      ],
+      "truth_error_m": 0.03603173520517208,
+      "map_error_m": 0.040122735999909176
+    },
+    {
+      "elapsed_wall_s": 928.77,
+      "phase": "RETURN_SUPPLY",
+      "target": "tunnel_approach",
+      "goal_xy": [
+        11.85,
+        13.5
+      ],
+      "truth_xy": [
+        11.877828330002647,
+        13.517232936089968
+      ],
+      "truth_error_m": 0.03273209490724885,
+      "map_error_m": 0.04036346745330772
+    },
+    {
+      "elapsed_wall_s": 1005.37,
+      "phase": "RETURN_SUPPLY",
+      "target": "outpost_front",
+      "goal_xy": [
+        11.3,
+        12.3
+      ],
+      "truth_xy": [
+        11.264043317464873,
+        12.325037855407427
+      ],
+      "truth_error_m": 0.04381526243599509,
+      "map_error_m": 0.05841630659546192
+    },
+    {
+      "elapsed_wall_s": 1065.77,
+      "phase": "RETURN_SUPPLY",
+      "target": "west_upper",
+      "goal_xy": [
+        7.0,
+        10.0
+      ],
+      "truth_xy": [
+        6.963464118818464,
+        9.975042494796794
+      ],
+      "truth_error_m": 0.04424644256524362,
+      "map_error_m": 0.016043456991644653
+    },
+    {
+      "elapsed_wall_s": 1117.07,
+      "phase": "RETURN_SUPPLY",
+      "target": "west_lower",
+      "goal_xy": [
+        7.0,
+        5.0
+      ],
+      "truth_xy": [
+        6.968409451466261,
+        4.976140146663288
+      ],
+      "truth_error_m": 0.039588576103617705,
+      "map_error_m": 0.02712514325851687
+    },
+    {
+      "elapsed_wall_s": 1202.66,
+      "phase": "RETURN_SUPPLY",
+      "target": "supply",
+      "goal_xy": [
+        3.0,
+        2.0
+      ],
+      "truth_xy": [
+        2.9657711804755493,
+        1.9869809782447447
+      ],
+      "truth_error_m": 0.03662112796598741,
+      "map_error_m": 0.05408938250258843
+    }
+  ],
+  "fence": {
+    "patrol_pose_samples": 2968,
+    "patrol_pose_outside_inset": 0,
+    "patrol_enabled_samples": 390,
+    "patrol_plans": 111,
+    "patrol_plans_outside_inset": 0,
+    "phases": {
+      "SAFE_HOLD": 34,
+      "OUTBOUND": 7047,
+      "PATROL": 446,
+      "RETURN_SUPPLY": 4520,
+      "RESUPPLY": 59,
+      "WAIT": 194
+    },
+    "dwell_targets": [
+      "patrol_a",
+      "patrol_b",
+      "patrol_a",
+      "patrol_b",
+      "patrol_a",
+      "patrol_b"
+    ]
+  },
+  "resupply_reached": true,
+  "limits": [
+    "Single friendly robot, no enemy engagement or projectile validation",
+    "Ground truth map localization; Point-LIO navigation accuracy not validated",
+    "Supply HP/ammo manually injected; not referee RFID supply"
+  ],
+  "passed": true,
+  "recovery_restart_verified": true,
+  "max_truth_arrival_error_m": 0.09225944323157008,
+  "navigation_fault_count": 0,
+  "pose_stale_hold_transitions": 8,
+  "elapsed_wall_s": 1210.56,
+  "source_log_directory": "log/bt_retest_20261202_aligned",
+  "acceptance_control": {
+    "stage": "complete",
+    "events": [
+      {
+        "elapsed": 8.100000741251279e-07,
+        "event": "Awaiting actual patrol dwell arrivals"
+      },
+      {
+        "elapsed": 651.6695587099998,
+        "event": "Injected low HP after at least three actual patrol round trips"
+      },
+      {
+        "elapsed": 1105.1263129310005,
+        "event": "Arrived supply and waiting low HP"
+      },
+      {
+        "elapsed": 1110.131863778,
+        "event": "Restored supply HP/ammo after actual arrival"
+      },
+      {
+        "elapsed": 1112.1343765840006,
+        "event": "Mission restarted after recovery; paused for user inspection"
+      }
+    ]
+  },
+  "north_alignment_bounds": [
+    11.5,
+    15.5,
+    13.1,
+    13.9
+  ]
+}

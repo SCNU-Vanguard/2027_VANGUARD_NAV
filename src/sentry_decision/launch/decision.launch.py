@@ -17,6 +17,7 @@ def generate_launch_description():
         'namespace': 'red_standard_robot1', 'use_sim_time': 'false',
         'strategy_file': os.path.join(share, 'config', 'strategy_rmuc_2027_patrol.yaml'),
         'require_localization': 'true', 'legacy_adapter': 'false', 'simulation_fire': 'false',
+        'pose_timeout': '0.5',
         'legacy_input_topic': '/simulator/from_sentry', 'legacy_output_topic': '/posture_number',
     }
     arg = lambda key: LaunchConfiguration(key)
@@ -26,6 +27,7 @@ def generate_launch_description():
         Node(package='sentry_decision', executable='decision_node', namespace=arg('namespace'),
              output='screen', parameters=[common, {'strategy_file': arg('strategy_file'),
                  'require_localization': ParameterValue(arg('require_localization'), value_type=bool),
+                 'pose_timeout': ParameterValue(arg('pose_timeout'), value_type=float),
                  'simulation_fire': ParameterValue(arg('simulation_fire'), value_type=bool)}],
              remappings=[('/tf', 'tf'), ('/tf_static', 'tf_static')]),
         Node(package='sentry_decision', executable='velocity_gate', namespace=arg('namespace'),

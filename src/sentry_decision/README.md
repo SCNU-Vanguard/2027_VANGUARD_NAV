@@ -6,7 +6,7 @@
 
 用户确认的任务：先到第一张截图红圈所在的外侧灰色通道，经北侧洞口到第二张截图的红方前哨附近，在白线内巡逻；发现敌人停车，瞄准后进行 Gazebo 仿真射击；低血量或低弹量沿去程返回 `(3,2)` 模拟补给。
 
-**当前模型状态（2026-12-01 更新）：** `ros_ws` 已接入独立低矮模型 `low_profile_test`。最新 Gazebo 记录显示，北侧真实洞口正向目标 `(14.3,13.5)`、反向目标 `(11.85,13.5)` 均为 Nav2 `SUCCEEDED`，真值终点误差约 0.170 m、0.096 m。结果见 `log/visible_tunnel/low_north_full_forward.json` 和 `low_north_reverse.json`。这些是手动导航局部测试，尚不能替代本行为树完整“出生点→过洞→巡逻→补给”验收；该策略自身的到达阈值为 0.12 m，也比部分历史测试更严格。
+**当前模型状态（2026-12-02 复测）：** 使用独立低矮模型 `low_profile_test`，实际完成“出生点→北侧过洞→前哨巡逻 3 轮→低血量反向过洞→返回 `(3,2)` 补给→恢复后重新出发”。去程 8 点、实际巡逻与返程均通过，到点真值误差最大约 0.092 m。详细记录见下方实测段和 `docs/bt_retest_20261202.json`。本次使用 Gazebo 真值定位及注入的血弹数据，不构成实车或 LIO 定位验收。
 
 `mpc_simulation.launch.py` 默认仍为 `robot_profile:=example`。使用已换好的低矮模型必须显式传入 `robot_profile:=low_profile_test`；该配置同时启用对应的低速及洞口 MPC 参数。旧 `example` 模型仍高于洞口，限制仅适用于旧高模型。低矮模型目前移除了 `ProjectileShooter`，能验证导航与停车逻辑，但不会生成仿真弹丸；整合低矮射击模型后才能完成同一模型上的全流程射击验收。
 ## 行为树与信息流
@@ -38,7 +38,7 @@ Python `tree.py` 实现 `SUCCESS / FAILURE / RUNNING`。selector/sequence 每周
 
 ## 坐标与巡逻边界
 
-全部点位统一在 `config/strategy_rmuc_2027_patrol.yaml`；仿真入口和独立决策节点共用这份配置，可通过 `strategy_file` 指定其他文件。坐标从当前 CAD 俯视图和导航地图提取，`docs/mission_map.png` 标出路线；截图红圈没有精确三维点，因此红圈点仍需在 Gazebo 近景核对。未宣称所有点均已通过动态导航验收。
+全部点位统一在 `config/strategy_rmuc_2027_patrol.yaml`；仿真入口和独立决策节点共用这份配置，可通过 `strategy_file` 指定其他文件。坐标从当前 CAD 俯视图和导航地图提取，`docs/mission_map.png` 标出路线；截图红圈没有精确三维点，因此红圈点仍需在 Gazebo 近景核对。本节坐标已完成下述单车仿真动态路线复测，截图位置与实车坐标仍需现场核对。
 
 | 点 | map 坐标 / m | 用途 |
 |---|---|---|
@@ -50,12 +50,22 @@ Python `tree.py` 实现 `SUCCESS / FAILURE / RUNNING`。selector/sequence 每周
 | tunnel_entry | 12.50, 13.50 | 入口中心线 |
 | tunnel_exit | 13.98, 13.50 | 北侧出洞点 |
 | east_clearance | 15.30, 13.50 | 出洞后的引导点 |
-| patrol_anchor | 16.75, 12.20 | 红方前哨旁白线区域上臂入口 |
-| patrol_a / b | 16.65 / 16.90, 12.20 | 保守的小范围往复巡逻 |
+| patrol_anchor | 16.75, 12.10 | 红方前哨旁白线区域上臂入口 |
+| patrol_a / b | 16.65 / 16.90, 12.10 | 保守的小范围往复巡逻 |
 
 巡逻选取白线区域上臂的一小块中心位置区域，避免围绕前哨绕到台阶侧。polygon 是**底盘中心围栏**，不是整车外轮廓；向内留 0.16 m 余量。整车碰撞仍由现有 Nav2/MPC 轮廓检查。实车尺寸、白线精确边界和全车压线要求需重新标定。若要扩展巡逻范围，应同时调整 polygon 和 points，不能只把目标拖出白线。
 
-巡逻时不仅检查点位，还检查当前位置和 Nav2 `plan` 的全部路径点；凸多边形内的线段也在围栏内。路径过期、越界、错误坐标系或无法对应当前目标时，速度门控关闭；当前位置越界也停车。此检查阻止规划绕出围栏，不能代替控制误差/刹车距离的实体围栏保证。去程和补给阶段允许离开巡逻区。洞口段减速倍率 0.16，保留既有静态地图、通道标注、实时障碍层和 MPC 碰撞检查。
+巡逻时不仅检查点位，还检查当前位置和 Nav2 `plan` 的全部路径点；凸多边形内的线段也在围栏内。路径过期、越界、错误坐标系或无法对应当前目标时，速度门控关闭；当前位置越界也停车。此检查阻止规划绕出围栏，不能代替控制误差/刹车距离的实体围栏保证。去程和补给阶段允许离开巡逻区。`low_profile_test` 的 MPC 在洞口限速 0.25 m/s，策略速度倍率为 1.0，避免重复减速。保留既有静态地图、通道标注、实时障碍层和 MPC 碰撞检查。巡逻点从 y=12.20 内移到 y=12.10，为全局规划绕行膨胀代价预留空间，围栏和 0.16 m 内缩量保持不变。
+
+## 2026-12-02 可视化行为树复测
+
+Gazebo 与 RViz2 同时开启，使用 `low_profile_test`、Gazebo 真值定位、完整场地碰撞；激光、地形感知、代价地图和 MPC 碰撞检查保留。单车场景关闭没有敌方目标的真值检测节点，比赛状态和血弹数据由测试发布器注入。
+
+复测通过：出生点出发后去程 8 点全部到达，正向穿过北侧洞口；前哨区域巡逻 3 轮，2,968 个实际位置样本、111 条规划路径均在内缩围栏内；注入 HP=100 后沿已完成路线返回，反向过洞，到达 `(3,2)` 并进入 `RESUPPLY`；确认实际到达后恢复 HP=400、弹量=300，行为树重新进入去程。补给到点记录误差约 0.037 m，全部到点记录最大真值误差约 0.092 m，没有导航重试耗尽。完整一次约 20 分钟，包含双窗口慢仿真、到点等待和恢复确认。本轮有 8 次定位不新鲜导致的短暂停车，均自行恢复，仍需继续优化可视化仿真性能。
+
+初测的问题及修正：收紧 Nav2 到点容差以匹配策略 0.12 m 半径；巡逻点内移以容纳规划绕行；低矮模型的进展检查从 0.5 m 改为 0.1 m、允许时间改为 20 s，以支持 0.25 m 巡逻段；无全局路径围栏约束的后退恢复改为等待重规划；北侧洞口对中区域向东扩至 x=15.5，使返程在洞外提前对中，解决原来约 `(14.6,13.36)` 斜向接近时被碰撞保护持续拦截的问题。没有关闭碰撞保护。
+
+可随仓库查看的结果：`docs/bt_retest_20261202.json`。完整本地日志：`log/bt_retest_20261202_aligned/`，含 `validation_result.json`、`events.json`、`fence_result.json`、`acceptance_control.json` 和停车时原始代价地图快照。这些运行日志不随 Git 提交。49 项自动测试通过；没有敌人停车射击、弹丸生成、实车或 LIO 定位验收。
 
 ## 敌人检测与射击
 
@@ -76,8 +86,10 @@ source /opt/ros/humble/setup.bash
 colcon build --packages-select sentry_decision_interfaces sentry_decision --symlink-install
 source install/setup.bash
 export ROS_LOCALHOST_ONLY=1 IGN_IP=127.0.0.1
-ros2 launch sentry_decision mpc_simulation.launch.py robot_profile:=low_profile_test
+ros2 launch sentry_decision mpc_simulation.launch.py robot_profile:=low_profile_test gz_extra_args:="-r"
 ```
+
+上述命令同时显示 Gazebo 和 RViz2；省略 `gz_extra_args` 则只显示 RViz2，Gazebo 服务和传感器仍运行。仿真入口把 Nav2 到点容差限制为不超过 0.075 m，预留网格中心偏差，确保行为树 0.12 m 到点判断可推进；真值定位模式的 TF 超时为 1.5 s，LIO 模式仍为 0.5 s。
 
 当前仿真默认使用 Gazebo 真值定位，Point-LIO 和地形感知仍运行；这不等于验证了 LIO 定位过洞能力。不要同时运行旧决策、手动 RViz goal 或其他底盘速度源。统一使用上面的 `sentry_decision mpc_simulation.launch.py`；手动导航加 `navigation_mode:=manual`，洞口附近出生使用 `tunnel_simulation.launch.py`。
 
@@ -98,7 +110,7 @@ ros2 launch sentry_decision mpc_simulation.launch.py \
   spawn_config:=/home/c/VANGUARD/2027_VANGUARD_NAV/src/sentry_decision/config/patrol_enemy_demo_spawn.yaml
 ```
 
-配套场景工具持续发比赛数据，可用 `--hp 100` 或 `--ammo 10` 测试返回；`--auto-recover` 在 RESUPPLY 阶段恢复数值。工具不改变机器人或场地碰撞。低矮模型已完成北侧洞口局部往返测试，完整决策路线仍需联调。
+配套场景工具持续发比赛数据，可用 `--hp 100` 或 `--ammo 10` 测试返回；`--auto-recover` 在 RESUPPLY 阶段恢复数值。工具不改变机器人或场地碰撞。低矮模型的完整单车决策路线已完成上述复测；敌人射击和实车接入仍需联调。
 
 ```bash
 python3 /home/c/VANGUARD/2027_VANGUARD_NAV/src/sentry_decision/tools/patrol_scenario.py --auto-recover

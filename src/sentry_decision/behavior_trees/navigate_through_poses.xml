@@ -38,8 +38,9 @@
             <ClearEntireCostmap name="ClearGlobalCostmap-Subtree"
                                 service_name="global_costmap/clear_entirely_global_costmap"/>
           </Sequence>
-          <BackUp backup_dist="1.0"
-                  backup_speed="1.0"/>
+          <!-- Recovery motion has no checked global path and can leave the
+               patrol fence. Stop, wait, and replan instead. -->
+          <Wait wait_duration="1.0"/>
         </RoundRobin>
       </ReactiveFallback>
     </RecoveryNode>

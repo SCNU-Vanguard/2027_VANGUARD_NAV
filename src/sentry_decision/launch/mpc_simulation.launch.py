@@ -55,8 +55,14 @@ def generate_launch_description():
                 max_linear_velocity=0.4, min_linear_velocity=-0.4,
                 min_startup_speed=0.15, min_turning_vel=0.2, min_geo_v=0.15,
                 dynamic_v_offset=0.2, min_lookahead_dist=0.3, max_lookahead_dist=0.6,
-                tunnel_bounds=[11.5, 14.5, 13.1, 13.9, 13.5, 16.5, 1.1, 1.9],
+                # Align on the open east apron before the reverse approach
+                # reaches the lower wall; normal MPC otherwise cuts this corner.
+                tunnel_bounds=[11.5, 15.5, 13.1, 13.9, 13.5, 16.5, 1.1, 1.9],
                 tunnel_speed=0.25)
+            # A 25 cm patrol leg cannot satisfy the former 50 cm progress
+            # threshold. Check smaller physical advances on the slow chassis.
+            nav_config['controller_server']['ros__parameters']['progress_checker'].update(
+                required_movement_radius=0.10, movement_time_allowance=20.0)
         nav_config['fake_vel_transform']['ros__parameters']['local_plan_topic'] = 'FollowPath/local_plan'
         nav_config['small_gicp_relocalization']['ros__parameters']['publish_tf'] = args['localization_source'] == 'lio'
         with tempfile.NamedTemporaryFile(mode='w', suffix='.yaml', delete=False) as seeded:
@@ -64,7 +70,9 @@ def generate_launch_description():
         params = RewrittenYaml(
             source_file=seeded.name, convert_types=True,
             param_rewrites={
-                'xy_goal_tolerance': str(min(0.15, cfg['thresholds']['arrival_radius'] * 0.8)),
+                # Theta* ends at a grid-cell centre (up to 3.54 cm from the
+                # requested pose). Leave room for that offset and TF delay.
+                'xy_goal_tolerance': str(min(0.075, cfg['thresholds']['arrival_radius'] * 0.625)),
                 'default_nav_through_poses_bt_xml': os.path.join(
                     share, 'behavior_trees', 'navigate_through_poses.xml'),
             })
@@ -75,6 +83,9 @@ def generate_launch_description():
         navigation.update(world='rmuc_2027', slam='False', use_joy='False', params_file=params)
         decision = {key: args[key] for key in (
             'namespace', 'use_sim_time', 'strategy_file', 'require_localization', 'legacy_adapter', 'simulation_fire')}
+        # Visible Gazebo can run below real time; LIO-synchronized TF then has
+        # wall-clock gaps above 0.5 s. Keep the normal deadline for real LIO.
+        decision['pose_timeout'] = '1.5' if args['localization_source'] == 'ground_truth' else '0.5'
         actions = [
             GroupAction([
                 SetRemap(src='fake_vel_transform:cmd_vel', dst='cmd_vel_decision_input'),
