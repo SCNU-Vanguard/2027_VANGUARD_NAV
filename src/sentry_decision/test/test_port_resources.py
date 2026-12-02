@@ -1,7 +1,5 @@
 from pathlib import Path
-import hashlib
 import xml.etree.ElementTree as ET
-import yaml
 
 ROOT=Path(__file__).resolve().parents[3]
 

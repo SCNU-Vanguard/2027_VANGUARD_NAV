@@ -53,7 +53,7 @@ ros2 launch sentry_decision mpc_simulation.launch.py robot_profile:=low_profile_
 
 ## 验证与证据
 
-本目录保留源 ros_ws 南北四段实际通过的 JSON、最终方案说明、起伏路绕行和障碍保留结果。`source_manifest.json` 记录复制来源与文件 SHA256，后续本地适配以当前文件为准。
+本目录保留源 ros_ws 南北四段实际通过的 JSON、最终方案说明、起伏路绕行和障碍保留结果。`source_manifest.json` 记录复制来源与文件 SHA256，后续本地适配以当前文件为准。2026-12-02 清理了重复启动入口、旧说明、Conan 文件及备份；清单中的对应条目仅表示当时的复制记录。
 
 本次在目标工程完成：
 

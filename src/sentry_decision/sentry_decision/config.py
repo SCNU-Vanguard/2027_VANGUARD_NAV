@@ -6,7 +6,7 @@ from .tree import validate_tree
 from .geometry import inside
 
 CONDITIONS = {'supply_required', 'enemy_present', 'outbound_pending'}
-ACTIONS = {'resupply', 'engage', 'outbound', 'patrol', 'hold'}
+ACTIONS = {'resupply', 'engage', 'outbound', 'patrol'}
 
 
 def number(value, name, minimum=0.0, positive=False):

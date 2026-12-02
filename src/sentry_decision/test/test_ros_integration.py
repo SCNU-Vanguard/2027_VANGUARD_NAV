@@ -80,7 +80,7 @@ def test_referee_tf_action_and_final_velocity_gate():
     remapped_pub = remapped.create_publisher(Twist, 'cmd_vel', 1)
     assert remapped_pub.topic_name == '/sentry_decision_test/cmd_vel_decision_input'
     remapped.destroy_node()
-    strategy = str(Path(__file__).resolve().parents[1] / 'config' / 'strategy.yaml')
+    strategy = str(Path(__file__).resolve().parents[1] / 'config' / 'strategy_rmuc_2027_patrol.yaml')
     decision = DecisionNode(parameter_overrides=[Parameter('strategy_file', value=strategy)])
     gate = VelocityGateNode()
     state = {'play': 4, 'hp': 400, 'ammo': 300, 'trusted': True,
@@ -225,14 +225,12 @@ def test_referee_tf_action_and_final_velocity_gate():
 
 
 def test_simulation_truth_sensor_aims_only_with_visible_fresh_enemy():
-    import numpy as np
     import rclpy
     from rclpy.parameter import Parameter
     from geometry_msgs.msg import TransformStamped
     from nav_msgs.msg import Odometry, OccupancyGrid
     from sentry_decision.simulation_enemy import SimulationEnemy
     from rclpy.time import Time
-    from std_msgs.msg import Header
     rclpy.init(args=['--ros-args','-r','__ns:=/truth_sensor_test'])
     node=SimulationEnemy(parameter_overrides=[Parameter('use_sim_time',value=True)])
     try:

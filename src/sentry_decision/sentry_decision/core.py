@@ -201,7 +201,6 @@ class DecisionEngine:
             'enemy_present':lambda:self.fresh(self.enemy_seen,now,self.t['enemy_lost_hold']),
             'outbound_pending':lambda:self.outbound_index < len(self.cfg['outbound'])}
         self.tree.tick(conditions,{'resupply':self._resupply,'engage':self._engage,
-                       'outbound':self._outbound,'patrol':self._patrol,
-                       'hold':lambda:Status.RUNNING},self.trace,self._halt)
+                       'outbound':self._outbound,'patrol':self._patrol},self.trace,self._halt)
         self.phase = self.output.phase
         return self.output

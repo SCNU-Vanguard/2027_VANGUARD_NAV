@@ -7,7 +7,7 @@ setup(
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/sentry_decision']),
-        ('share/sentry_decision', ['package.xml', 'README.md', 'SIMULATION_LOCAL.md']),
+        ('share/sentry_decision', ['package.xml', 'README.md']),
         ('share/sentry_decision/docs', glob('docs/*')),
         ('share/sentry_decision/tools', glob('tools/*.py')),
         ('share/sentry_decision/config', glob('config/*.yaml')),

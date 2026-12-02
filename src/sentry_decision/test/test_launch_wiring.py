@@ -1,8 +1,6 @@
 """Validate ROS launch expansion without starting the navigation stack."""
 
-import importlib.util
 import os
-from pathlib import Path
 
 import pytest
 

@@ -7,14 +7,14 @@ X=3..25 m、Z≤0.8 m 的主要行驶地形保持原 CAD 三角面，其余区�
 一键启动 Gazebo、机器人、Nav2 和 RViz2：
 
 ```bash
-cd /home/c/ros_ws
+cd /home/c/VANGUARD/2027_VANGUARD_NAV
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 export IGN_IP=127.0.0.1
-ros2 launch pb2025_nav_bringup rmuc_2027_simulation.launch.py
+ros2 launch sentry_decision mpc_simulation.launch.py robot_profile:=low_profile_test navigation_mode:=manual
 ```
 
-也可分别启动（不要与一键入口重复运行）：
+以下为移植初期的独立 PID 启动方式；当前 MPC 过洞验证使用上面的统一入口：
 
 ```bash
 ros2 launch rmu_gazebo_simulator bringup_sim.launch.py world:=rmuc_2027 gz_extra_args:=-r

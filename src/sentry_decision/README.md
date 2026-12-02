@@ -38,7 +38,7 @@ Python `tree.py` 实现 `SUCCESS / FAILURE / RUNNING`。selector/sequence 每周
 
 ## 坐标与巡逻边界
 
-全部点位在 `config/strategy_rmuc_2027_patrol.yaml`，`strategy.yaml` 同步作为单独节点的默认配置。坐标从当前 CAD 俯视图和导航地图提取，`docs/mission_map.png` 标出路线；截图红圈没有精确三维点，因此红圈点仍需在 Gazebo 近景核对。未宣称所有点均已通过动态导航验收。
+全部点位统一在 `config/strategy_rmuc_2027_patrol.yaml`；仿真入口和独立决策节点共用这份配置，可通过 `strategy_file` 指定其他文件。坐标从当前 CAD 俯视图和导航地图提取，`docs/mission_map.png` 标出路线；截图红圈没有精确三维点，因此红圈点仍需在 Gazebo 近景核对。未宣称所有点均已通过动态导航验收。
 
 | 点 | map 坐标 / m | 用途 |
 |---|---|---|
@@ -79,7 +79,7 @@ export ROS_LOCALHOST_ONLY=1 IGN_IP=127.0.0.1
 ros2 launch sentry_decision mpc_simulation.launch.py robot_profile:=low_profile_test
 ```
 
-当前仿真默认使用 Gazebo 真值定位，Point-LIO 和地形感知仍运行；这不等于验证了 LIO 定位过洞能力。不要同时运行旧决策、手动 RViz goal 或其他底盘速度源。`sentry_simulation.launch.py` 已改为当前 MPC 入口的兼容别名，不再载入 2026 地图。
+当前仿真默认使用 Gazebo 真值定位，Point-LIO 和地形感知仍运行；这不等于验证了 LIO 定位过洞能力。不要同时运行旧决策、手动 RViz goal 或其他底盘速度源。统一使用上面的 `sentry_decision mpc_simulation.launch.py`；手动导航加 `navigation_mode:=manual`，洞口附近出生使用 `tunnel_simulation.launch.py`。
 
 另一个终端周期注入健康比赛数据（终止发布后输入超时停车）：
 
@@ -120,4 +120,6 @@ ROS_LOG_DIR=/tmp/sentry_bt_test_logs ROS_DOMAIN_ID=176 ROS_LOCALHOST_ONLY=1 \
 SENTRY_ROS_TEST=1 python3 -m pytest /home/c/VANGUARD/2027_VANGUARD_NAV/src/sentry_decision/test -q
 ```
 
-历史导航记录保存在 `SIMULATION_LOCAL.md`；旧版缺洞顶模型的“6/6 过洞”已撤回，不可作为本任务完成的证据。
+有效的过洞记录及复现实验见 [移植验证](../../docs/ros_ws_20261201/README.md)。旧版缺洞顶模型的“6/6 过洞”不能作为真实洞口通行证据。
+
+手动验证工具：`tools/verify_visible_navigation.py` 验证实际过洞，`tools/multipoint_scenario.py` 验证多点导航并保存轨迹/代价地图。南侧、偏移和反向出生分别可通过 `spawn_config` 指定 `config/tunnel_spawn_south_test.yaml`、`tunnel_spawn_offset_test.yaml`、`tunnel_spawn_reverse_test.yaml`。静态地图一致性由测试检查，动态障碍保留统一使用仓库 `tools/validation/check_obstacle_retention.py`。

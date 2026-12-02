@@ -15,7 +15,7 @@ def generate_launch_description():
     share = get_package_share_directory('sentry_decision')
     defaults = {
         'namespace': 'red_standard_robot1', 'use_sim_time': 'false',
-        'strategy_file': os.path.join(share, 'config', 'strategy.yaml'),
+        'strategy_file': os.path.join(share, 'config', 'strategy_rmuc_2027_patrol.yaml'),
         'require_localization': 'true', 'legacy_adapter': 'false', 'simulation_fire': 'false',
         'legacy_input_topic': '/simulator/from_sentry', 'legacy_output_topic': '/posture_number',
     }

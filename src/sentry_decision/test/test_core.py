@@ -1,5 +1,4 @@
 from pathlib import Path
-import copy
 import pytest
 import yaml
 from sentry_decision.config import load_strategy
@@ -7,7 +6,7 @@ from sentry_decision.core import DecisionEngine, Match
 from sentry_decision.tree import BehaviourTree, Status
 from sentry_decision.geometry import inside, path_inside
 
-CONFIG=Path(__file__).resolve().parents[1]/'config/strategy.yaml'
+CONFIG=Path(__file__).resolve().parents[1]/'config/strategy_rmuc_2027_patrol.yaml'
 
 @pytest.fixture
 def engine():

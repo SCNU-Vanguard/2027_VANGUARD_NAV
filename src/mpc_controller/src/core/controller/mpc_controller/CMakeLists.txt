@@ -23,7 +23,6 @@ find_package(Protobuf REQUIRED)
 
 # 项目内部依赖（请确认这些包确实存在且通过find_package可发现）
 find_package(controller REQUIRED)
-find_package(nav2_core REQUIRED)
 find_package(nav2_controller REQUIRED)
 find_package(common REQUIRED)
 find_package(system_config REQUIRED)
@@ -90,7 +89,7 @@ install(DIRECTORY include/
 install(FILES plugins.xml
   DESTINATION share/${PROJECT_NAME}
 )
-install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 
 # ament导出（关键步骤）
 ament_export_include_directories(include)
