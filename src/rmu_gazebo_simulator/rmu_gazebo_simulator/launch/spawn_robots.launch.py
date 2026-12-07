@@ -114,29 +114,30 @@ def launch_setup(context):
     xmacro = XMLMacro4sdf()
     xmacro.set_xml_file(robot_xmacro_path)
 
+    robot_profile = LaunchConfiguration("robot_profile").perform(context)
+    if robot_profile not in ('example', 'low_profile_test'):
+        raise ValueError('robot_profile must be example or low_profile_test')
+    if selected_world == "rmuc_2027":
+        sensor_profile = LaunchConfiguration("sensor_profile").perform(context)
+        if sensor_profile not in ("balanced", "full"):
+            raise ValueError("sensor_profile must be balanced or full")
+
     ld = LaunchDescription()
 
     for robot in robots:
         # Generate SDF from xmacro
         xmacro.generate({"global_initial_color": robot["color"]})
         robot_xml = xmacro.to_string()
-        robot_profile = LaunchConfiguration("robot_profile").perform(context)
-        if robot_profile not in ('example', 'low_profile_test'):
-            raise ValueError('robot_profile must be example or low_profile_test')
+        if robot_profile == 'low_profile_test' or selected_world == "rmuc_2027":
+            sdf = ET.fromstring(robot_xml)
         if robot_profile == 'low_profile_test':
-            low_sdf = ET.fromstring(robot_xml)
-            low_profile_test_robot(low_sdf)
-            robot_xml = ET.tostring(low_sdf, encoding='unicode')
+            low_profile_test_robot(sdf)
             print('LOW PROFILE TEST ROBOT: temporary geometry, not the real sentry model')
         if selected_world == "rmuc_2027":
-            sdf = ET.fromstring(robot_xml)
             drive = sdf.find(".//plugin[@name='ignition::gazebo::systems::MecanumDrive2']")
             ET.SubElement(drive, "linear_velocity_p").text = "500"
             ET.SubElement(drive, "linear_velocity_i").text = "100"
-            profile = LaunchConfiguration("sensor_profile").perform(context)
-            if profile not in ("balanced", "full"):
-                raise ValueError("sensor_profile must be balanced or full")
-            if profile == "balanced":
+            if sensor_profile == "balanced":
                 # Navigation uses the lidars. Keep their sampling and rate intact;
                 # reduce only the preview camera and GUI sensor overlays.
                 for sensor in sdf.findall(".//sensor"):
@@ -147,6 +148,7 @@ def launch_setup(context):
                         sensor.find("update_rate").text = "10"
                         sensor.find("camera/image/width").text = "640"
                         sensor.find("camera/image/height").text = "360"
+        if robot_profile == 'low_profile_test' or selected_world == "rmuc_2027":
             robot_xml = ET.tostring(sdf, encoding="unicode")
 
         # Generate URDF from SDF

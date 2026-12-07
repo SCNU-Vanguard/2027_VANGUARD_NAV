@@ -14,7 +14,6 @@
 
 #include <mutex>
 #include <ignition/common/Util.hh>
-#include <ignition/common/Profiler.hh>
 #include <ignition/plugin/Register.hh>
 #include <ignition/transport/Node.hh>
 
@@ -27,31 +26,18 @@
 #include <ignition/gazebo/Conversions.hh>
 
 #include <ignition/math/Vector3.hh>
-#include <ignition/math/Pose3.hh>
-#include <ignition/math/Quaternion.hh>
 #include <ignition/math/PID.hh>
 
 #include "MecanumDrive2.hh"
 
-#define WHEEL_NUM 4
 using namespace ignition;
 using namespace gazebo;
 using namespace systems;
 
-const std::string kSdfElemJointNames[WHEEL_NUM] = {"front_right_joint", "front_left_joint", "rear_right_joint", "rear_left_joint"};
+const std::string kSdfElemJointNames[] = {"front_right_joint", "front_left_joint", "rear_right_joint", "rear_left_joint"};
 
 class ignition::gazebo::systems::MecanumDrive2Private
 {
-public:
-    // Indicates joint/link of which wheel
-    enum
-    {
-        FRONT_RIGHT = 0,
-        FRONT_LEFT = 1,
-        REAR_RIGHT = 2,
-        REAR_LEFT = 3
-    };
-
 public:
     void OnCmdVel(const ignition::msgs::Twist &_msg);
 
@@ -64,20 +50,13 @@ public:
     //chassis link
     std::string chassisLinkName;
     Entity chassisLink{kNullEntity};
-    //wheel joint
-    std::string wheelJointNames[WHEEL_NUM];
-    Entity wheelJoints[WHEEL_NUM];
-    Entity wheelLinks[WHEEL_NUM];
     //pid
     ignition::math::PID xPid;
     ignition::math::PID yPid;
     ignition::math::PID wPid;
     //for Odometry
-    bool initFlag = false;
     std::string odomFrameId;
     std::string odomChildFrameId;
-    ignition::math::Pose3d initPose;
-    ignition::math::Pose3d lastPose;
     transport::Node::Publisher odomPub;
     //velocity cmd
     msgs::Twist targetVel;
@@ -109,14 +88,13 @@ void MecanumDrive2::Configure(const Entity &_entity,
         ignerr << "chassis link with name[" << this->dataPtr->chassisLinkName << "] not found. " << std::endl;
         return;
     }
-    //Get joints and links of wheel
-    for (int i = 0; i < WHEEL_NUM; i++)
+    // Validate wheel joints; chassis motion is driven by a world wrench.
+    for (const auto &elementName : kSdfElemJointNames)
     {
-        this->dataPtr->wheelJointNames[i] = _sdf->Get<std::string>(kSdfElemJointNames[i]);
-        this->dataPtr->wheelJoints[i] = this->dataPtr->model.JointByName(_ecm, this->dataPtr->wheelJointNames[i]);
-        if (this->dataPtr->wheelJoints[i] == kNullEntity)
+        const auto jointName = _sdf->Get<std::string>(elementName);
+        if (this->dataPtr->model.JointByName(_ecm, jointName) == kNullEntity)
         {
-            ignerr << "wheel joint with name[" << this->dataPtr->wheelJointNames[i] << "] not found. " << std::endl;
+            ignerr << "wheel joint with name[" << jointName << "] not found. " << std::endl;
             return;
         }
     }
@@ -167,11 +145,6 @@ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
     const auto chassisPose = _ecm.Component<components::WorldPose>(this->dataPtr->chassisLink)->Data();
     const auto linearVel = _ecm.Component<components::LinearVelocity>(this->dataPtr->chassisLink)->Data();
     const auto angularVel = _ecm.Component<components::AngularVelocity>(this->dataPtr->chassisLink)->Data();
-    if (!this->dataPtr->initFlag)
-    {
-        this->dataPtr->initPose = chassisPose;
-        this->dataPtr->initFlag = true;
-    }
     //for linear velocity control
     // LinearVelocity and AngularVelocity are already expressed in the link frame.
     double xErr = linearVel.X() - targetVel.linear().x();
@@ -187,17 +160,12 @@ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
     // transform to world frame
     auto force = chassisPose.Rot().RotateVector(tmpForce);
     auto torque = chassisPose.Rot().RotateVector(tmpTorque);
-    // ignmsg << "MecanumDrive2 (force,torque):[" << force << "], [" << torque << "]" << std::endl;
     // Apply the wrench
     chassisLink.AddWorldWrench(_ecm, force, torque);
 }
 void MecanumDrive2::PostUpdate(const ignition::gazebo::UpdateInfo &_info,
                               const ignition::gazebo::EntityComponentManager &_ecm)
 {
-
-    // 1.check collsion  of wheel's link and set the wheel's state true if the wheel contacts with ground plane, and
-    // then can compute force and torque based wheel states. (TODO)
-    // 2.for odometer
     this->dataPtr->UpdateOdometry(_info, _ecm);
 }
 
@@ -207,18 +175,15 @@ void MecanumDrive2Private::OnCmdVel(const ignition::msgs::Twist &_msg)
 {
     std::lock_guard<std::mutex> lock(this->targetVelMutex);
     this->targetVel = _msg;
-    //ignmsg << "MecanumDrive2 msg x: [" << _msg.linear().x() << "]" << std::endl;
 }
 
 void MecanumDrive2Private::UpdateOdometry(const ignition::gazebo::UpdateInfo &_info,
                                          const ignition::gazebo::EntityComponentManager &_ecm)
 {
     //get pose and velocity of chassis
-    Link chassisLink(this->chassisLink);
     const auto chassisPose = _ecm.Component<components::WorldPose>(this->chassisLink)->Data();
     const auto linearVel = _ecm.Component<components::LinearVelocity>(this->chassisLink)->Data();
     const auto angularVel = _ecm.Component<components::AngularVelocity>(this->chassisLink)->Data();
-    auto diffPose = chassisPose - initPose;
     // Construct the odometry message and publish it.
     msgs::Odometry msg;
     msg.mutable_pose()->mutable_position()->set_x(chassisPose.X());
