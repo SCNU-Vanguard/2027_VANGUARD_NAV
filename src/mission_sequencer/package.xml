@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mission_sequencer</name>
+  <version>1.0.0</version>
+  <description>
+    一次性任务脚本节点：跑到目标点1 → 给云台发 1（伸缩标志）→ 等 3 s → 调
+    /rotate_to_angle 顺时针转 90° → 跑到目标点2 → 给云台发 0 → 退出。
+    两步导航都走 nav2 的 waypoint_follower（FollowWaypoints），所以不需要自己写控制。
+  </description>
+  <maintainer email="ros_ws@example.com">ros_ws</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>action_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>pb_rotate_to_angle</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -13,22 +13,33 @@
 # limitations under the License.
 
 
+import math
 import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import (
-    DeclareLaunchArgument,
-    GroupAction,
-    IncludeLaunchDescription,
-    SetEnvironmentVariable,
-)
-from launch.conditions import IfCondition
-from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.actions import DeclareLaunchArgument, GroupAction, SetEnvironmentVariable
+from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import LoadComposableNodes, Node
 from launch_ros.descriptions import ComposableNode, ParameterFile
 from nav2_common.launch import RewrittenYaml
+
+# ---------------------------------------------------------------------------
+# 实车 map->odom 固定偏航角（弧度）。这里是硬编码的 180°。
+#
+# 背景：实车默认 use_relocalization:=False，不发 small_gicp，map->odom 由下面那个
+#       static_transform_publisher 发一个恒定变换。实车用的先验点云/栅格地图与场地
+#       实际朝向差 180°，所以直接把静态 map->odom 的 yaw 定成 pi 来一次性补偿。
+#
+# 效果：等价于把整张地图绕 map 原点转 180°（机器人的 map 位姿也随之绕原点转 180°）。
+#       如果实测发现不是绕原点而是绕机器人自身转，说明还需要同时改 x/y，见 README。
+#
+# 想改回不旋转：把这个值改成 0.0。
+# 想在线微调：另开 `ros2 run map_odom_rotator map_odom_rotator`（注意它会接管
+#             map->odom 发布权，需先停掉本静态发布节点，否则静态缓存会盖掉动态 TF）。
+# ---------------------------------------------------------------------------
+MAP_ODOM_YAW_RAD = math.pi  # 180°
 
 
 def generate_launch_description():
@@ -47,32 +58,6 @@ def generate_launch_description():
     use_respawn = LaunchConfiguration("use_respawn")
     log_level = LaunchConfiguration("log_level")
     use_relocalization = LaunchConfiguration("use_relocalization")
-    use_zloc = LaunchConfiguration("use_zloc")
-    zloc_config = LaunchConfiguration("zloc_config")
-    zloc_prior_map = LaunchConfiguration("zloc_prior_map")
-
-    # 条件组合用 Python 表达式，避免不同 launch 版本缺少 Not/And 替换类。
-    zloc_on = PythonExpression(["('", use_zloc, "').lower() == 'true'"])
-    # small_gicp 与静态 map→odom 只在「未启用 zloc」时按原逻辑生效。
-    small_gicp_on = PythonExpression(
-        [
-            "not (('",
-            use_zloc,
-            "').lower() == 'true') and (('",
-            use_relocalization,
-            "').lower() == 'true')",
-        ]
-    )
-    static_map_odom_on = PythonExpression(
-        [
-            "not (('",
-            use_zloc,
-            "').lower() == 'true') and not (('",
-            use_relocalization,
-            "').lower() == 'true')",
-        ]
-    )
-
 
     lifecycle_nodes = ["map_server"]
 
@@ -139,38 +124,6 @@ def generate_launch_description():
         description="the name of container that nodes will load in if use composition",
     )
 
-    declare_use_relocalization_cmd = DeclareLaunchArgument(
-        "use_relocalization",
-        default_value="True",
-        description=(
-            "Whether to run small_gicp_relocalization. If False, small_gicp is not launched and a "
-            "static identity tf (map->odom) is published instead, so that the odom origin "
-            "coincides with the map origin."
-        ),
-    )
-
-    declare_use_zloc_cmd = DeclareLaunchArgument(
-        "use_zloc",
-        default_value="False",
-        description=(
-            "用 Z-Localization 后端替换 small_gicp 作为 map→odom 的唯一来源。"
-            "启用后 small_gicp 与静态 map→odom 都不再启动，改由 backend 发布，"
-            "并在其后端冻结时由 zloc_bridge 兜底。"
-        ),
-    )
-
-    declare_zloc_config_cmd = DeclareLaunchArgument(
-        "zloc_config",
-        default_value=os.path.join(bringup_dir, "config", "simulation", "zloc_backend.yaml"),
-        description="Z-Localization 后端配置文件路径",
-    )
-
-    declare_zloc_prior_map_cmd = DeclareLaunchArgument(
-        "zloc_prior_map",
-        default_value=os.path.join(bringup_dir, "pcd", "simulation", "rmuc_2026_bundle"),
-        description="Z-Localization 先验地图包目录（build_pcd_map_bundle 的输出）",
-    )
-
     declare_use_respawn_cmd = DeclareLaunchArgument(
         "use_respawn",
         default_value="False",
@@ -181,7 +134,16 @@ def generate_launch_description():
         "log_level", default_value="info", description="log level"
     )
 
-    # 里程计前端：point_lio（BSD-3，逐点更新）。
+    declare_use_relocalization_cmd = DeclareLaunchArgument(
+        "use_relocalization",
+        default_value="True",
+        description=(
+            "Whether to run small_gicp_relocalization. If False, small_gicp is not launched and a "
+            "static tf (map->odom) is published instead, with yaw = MAP_ODOM_YAW_RAD "
+            "(hardcoded 180 deg to compensate the prior map being flipped)."
+        ),
+    )
+
     start_point_lio_node = Node(
         package="point_lio",
         executable="pointlio_mapping",
@@ -214,7 +176,7 @@ def generate_launch_description():
                 executable="small_gicp_relocalization_node",
                 name="small_gicp_relocalization",
                 output="screen",
-                condition=IfCondition(small_gicp_on),
+                condition=IfCondition(use_relocalization),
                 respawn=use_respawn,
                 respawn_delay=2.0,
                 parameters=[configured_params, {"prior_pcd_file": prior_pcd_file}],
@@ -232,75 +194,6 @@ def generate_launch_description():
                     {"node_names": lifecycle_nodes},
                 ],
             ),
-        ],
-    )
-
-    # NOTE: static_transform_publisher is NOT available as a composable node, so it has to be
-    # launched as a standalone process in both composition and non-composition modes.
-    # It is placed outside `load_nodes` so that it is started regardless of `use_composition`.
-    start_static_map_to_odom_node = Node(
-        package="tf2_ros",
-        executable="static_transform_publisher",
-        name="static_transform_publisher_map2odom",
-        output="screen",
-        condition=IfCondition(static_map_odom_on),
-        # Must follow the same clock as the rest of the stack, otherwise the
-        # static transform stamped with wall-clock time cannot be matched
-        # against simulated-time lookups and `map` appears to not exist.
-        parameters=[{"use_sim_time": use_sim_time}],
-        arguments=[
-            "--x",
-            "0.0",
-            "--y",
-            "0.0",
-            "--z",
-            "0.0",
-            "--roll",
-            "0.0",
-            "--pitch",
-            "0.0",
-            "--yaw",
-            "0.0",
-            "--frame-id",
-            "map",
-            "--child-frame-id",
-            "odom",
-        ],
-    )
-
-    # Z-Localization 后端：作为 map→odom 的唯一权威来源，替换 small_gicp。
-    # 它通过 legacy 接口读取 loam_interface 输出的 lidar_odometry 与 registered_scan，
-    # 因此 point_lio 与地图资产都不需要改。
-    start_zloc_backend = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(get_package_share_directory("backend"), "launch", "backend.launch.py")
-        ),
-        condition=IfCondition(zloc_on),
-        launch_arguments={
-            "config_file": zloc_config,
-            "use_sim_time": use_sim_time,
-            "mode": "localization",
-            "prior_map": zloc_prior_map,
-            "rviz": "false",
-        }.items(),
-    )
-
-    # 后端在 INITIALIZING / SUSPECT / LOST 期间不广播 map→odom，
-    # 这里兜底保持 TF 链不断，否则 Nav2 会整栈停摆。
-    start_map_odom_fallback = Node(
-        package="zloc_bridge",
-        executable="map_odom_fallback.py",
-        name="map_odom_fallback",
-        output="screen",
-        condition=IfCondition(zloc_on),
-        parameters=[
-            {
-                "use_sim_time": use_sim_time,
-                "map_frame": "map",
-                "odom_frame": "odom",
-                # 相对话题名：本节点与 backend 处在同一命名空间下。
-                "state_topic": "backend_node/localization_state",
-            }
         ],
     )
 
@@ -329,6 +222,40 @@ def generate_launch_description():
         ],
     )
 
+    # NOTE: static_transform_publisher is NOT available as a composable node, so it has to be
+    # launched as a standalone process in both composition and non-composition modes.
+    # It is placed outside `load_nodes` so that it is started regardless of `use_composition`.
+    # yaw 取 MAP_ODOM_YAW_RAD（硬编码 180°），用于补偿先验地图与场地实际朝向的 180° 偏差。
+    start_static_map_to_odom_node = Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        name="static_transform_publisher_map2odom",
+        output="screen",
+        condition=UnlessCondition(use_relocalization),
+        # Must follow the same clock as the rest of the stack, otherwise the
+        # static transform stamped with wall-clock time cannot be matched
+        # against simulated-time lookups and `map` appears to not exist.
+        parameters=[{"use_sim_time": use_sim_time}],
+        arguments=[
+            "--x",
+            "0.0",
+            "--y",
+            "0.0",
+            "--z",
+            "0.0",
+            "--roll",
+            "0.0",
+            "--pitch",
+            "0.0",
+            "--yaw",
+            str(MAP_ODOM_YAW_RAD),
+            "--frame-id",
+            "map",
+            "--child-frame-id",
+            "odom",
+        ],
+    )
+
     # Create the launch description and populate
     ld = LaunchDescription()
 
@@ -345,18 +272,13 @@ def generate_launch_description():
     ld.add_action(declare_autostart_cmd)
     ld.add_action(declare_use_composition_cmd)
     ld.add_action(declare_container_name_cmd)
-    ld.add_action(declare_use_relocalization_cmd)
-    ld.add_action(declare_use_zloc_cmd)
-    ld.add_action(declare_zloc_config_cmd)
-    ld.add_action(declare_zloc_prior_map_cmd)
     ld.add_action(declare_use_respawn_cmd)
     ld.add_action(declare_log_level_cmd)
+    ld.add_action(declare_use_relocalization_cmd)
 
     # Add the actions to launch all of the localiztion nodes
     ld.add_action(start_point_lio_node)
     ld.add_action(start_static_map_to_odom_node)
-    ld.add_action(start_zloc_backend)
-    ld.add_action(start_map_odom_fallback)
     ld.add_action(load_nodes)
     ld.add_action(load_composable_nodes)
 

@@ -49,11 +49,9 @@ def generate_launch_description():
     autostart = LaunchConfiguration("autostart")
     use_composition = LaunchConfiguration("use_composition")
     use_respawn = LaunchConfiguration("use_respawn")
-    use_relocalization = LaunchConfiguration("use_relocalization")
-    use_zloc = LaunchConfiguration("use_zloc")
-    zloc_config = LaunchConfiguration("zloc_config")
-    zloc_prior_map = LaunchConfiguration("zloc_prior_map")
     log_level = LaunchConfiguration("log_level")
+    use_relocalization = LaunchConfiguration("use_relocalization")
+    use_rotate_to_angle = LaunchConfiguration("use_rotate_to_angle")
 
     # Create our own temporary YAML files that include substitutions
     param_substitutions = {"use_sim_time": use_sim_time, "yaml_filename": map_yaml_file}
@@ -136,6 +134,10 @@ def generate_launch_description():
         description="Whether to respawn if a node crashes. Applied when composition is disabled.",
     )
 
+    declare_log_level_cmd = DeclareLaunchArgument(
+        "log_level", default_value="info", description="log level"
+    )
+
     declare_use_relocalization_cmd = DeclareLaunchArgument(
         "use_relocalization",
         default_value="True",
@@ -146,29 +148,10 @@ def generate_launch_description():
         ),
     )
 
-    declare_use_zloc_cmd = DeclareLaunchArgument(
-        "use_zloc",
-        default_value="False",
-        description=(
-            "用 Z-Localization 后端替换 small_gicp 作为 map→odom 的唯一来源。"
-            "启用后 small_gicp 与静态 map→odom 都不再启动。"
-        ),
-    )
-
-    declare_zloc_config_cmd = DeclareLaunchArgument(
-        "zloc_config",
-        default_value=os.path.join(bringup_dir, "config", "simulation", "zloc_backend.yaml"),
-        description="Z-Localization 后端配置文件路径",
-    )
-
-    declare_zloc_prior_map_cmd = DeclareLaunchArgument(
-        "zloc_prior_map",
-        default_value=os.path.join(bringup_dir, "pcd", "simulation", "rmuc_2026_bundle"),
-        description="Z-Localization 先验地图包目录",
-    )
-
-    declare_log_level_cmd = DeclareLaunchArgument(
-        "log_level", default_value="info", description="log level"
+    declare_use_rotate_to_angle_cmd = DeclareLaunchArgument(
+        "use_rotate_to_angle",
+        default_value="True",
+        description="Launch the rotate_to_angle action server (pb_rotate_to_angle)",
     )
 
     # Specify the actions
@@ -214,9 +197,6 @@ def generate_launch_description():
                     "use_composition": use_composition,
                     "use_respawn": use_respawn,
                     "use_relocalization": use_relocalization,
-                    "use_zloc": use_zloc,
-                    "zloc_config": zloc_config,
-                    "zloc_prior_map": zloc_prior_map,
                     "container_name": "nav2_container",
                 }.items(),
             ),
@@ -231,6 +211,7 @@ def generate_launch_description():
                     "params_file": params_file,
                     "use_composition": use_composition,
                     "use_respawn": use_respawn,
+                    "use_rotate_to_angle": use_rotate_to_angle,
                     "container_name": "nav2_container",
                 }.items(),
             ),
@@ -255,9 +236,7 @@ def generate_launch_description():
     ld.add_action(declare_use_composition_cmd)
     ld.add_action(declare_use_respawn_cmd)
     ld.add_action(declare_use_relocalization_cmd)
-    ld.add_action(declare_use_zloc_cmd)
-    ld.add_action(declare_zloc_config_cmd)
-    ld.add_action(declare_zloc_prior_map_cmd)
+    ld.add_action(declare_use_rotate_to_angle_cmd)
     ld.add_action(declare_log_level_cmd)
 
     # Add the actions to launch all of the navigation nodes

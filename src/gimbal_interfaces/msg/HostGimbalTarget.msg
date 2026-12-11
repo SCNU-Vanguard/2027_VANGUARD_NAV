@@ -1,0 +1,9 @@
+float32 rol
+float32 pit
+float32 yaw
+float32 rol_dot
+float32 pit_dot
+float32 yaw_dot
+float32 rol_ddot
+float32 pit_ddot
+float32 yaw_ddot

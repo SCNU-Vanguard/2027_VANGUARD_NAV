@@ -17,13 +17,34 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    OpaqueFunction,
+    SetEnvironmentVariable,
+)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, TextSubstitution
 from launch_ros.actions import Node
 from launch_ros.descriptions import ParameterFile
 from nav2_common.launch import RewrittenYaml
+
+
+def _sanitize_ros_library_path(context):
+    """Keep the camera SDK's bundled libraries from shadowing ROS/system libs."""
+    current_path = context.environment.get("LD_LIBRARY_PATH", "")
+    filtered_paths = [
+        entry
+        for entry in current_path.split(os.pathsep)
+        if entry and entry != "/opt/MVS" and not entry.startswith("/opt/MVS/")
+    ]
+    return [
+        SetEnvironmentVariable(
+            name="LD_LIBRARY_PATH",
+            value=os.pathsep.join(filtered_paths),
+        )
+    ]
 
 
 def generate_launch_description():
@@ -34,7 +55,6 @@ def generate_launch_description():
     # Create the launch configuration variables
     namespace = LaunchConfiguration("namespace")
     slam = LaunchConfiguration("slam")
-    use_relocalization = LaunchConfiguration("use_relocalization")
     world = LaunchConfiguration("world")
     map_yaml_file = LaunchConfiguration("map")
     prior_pcd_file = LaunchConfiguration("prior_pcd_file")
@@ -46,6 +66,10 @@ def generate_launch_description():
     rviz_config_file = LaunchConfiguration("rviz_config_file")
     use_robot_state_pub = LaunchConfiguration("use_robot_state_pub")
     use_rviz = LaunchConfiguration("use_rviz")
+    use_relocalization = LaunchConfiguration("use_relocalization")
+    use_rotate_to_angle = LaunchConfiguration("use_rotate_to_angle")
+    start_serial_bridge = LaunchConfiguration("start_serial_bridge")
+    serial_device = LaunchConfiguration("serial_device")
 
     # Declare the launch arguments
     declare_namespace_cmd = DeclareLaunchArgument(
@@ -62,11 +86,12 @@ def generate_launch_description():
 
     declare_use_relocalization_cmd = DeclareLaunchArgument(
         "use_relocalization",
-        default_value="True",
+        default_value="False",
         description=(
             "Whether to run small_gicp_relocalization. If False, small_gicp is not launched and a "
-            "static identity tf (map->odom) is published, so that the odom origin coincides with "
-            "the map origin and only point_lio odometry drifts."
+            "static tf (map->odom) is published instead, with yaw = 180 deg "
+            "(MAP_ODOM_YAW_RAD in localization_launch.py), compensating the flipped prior map. "
+            "Only point_lio odometry drifts."
         ),
     )
 
@@ -187,6 +212,41 @@ def generate_launch_description():
         }.items(),
     )
 
+    declare_start_serial_bridge_cmd = DeclareLaunchArgument(
+        "start_serial_bridge",
+        default_value="True",
+        description="Start ros2_libxr_node and bridge navigation /cmd_vel to the gimbal board",
+    )
+
+    declare_serial_device_cmd = DeclareLaunchArgument(
+        "serial_device",
+        default_value=(
+            "/dev/serial/by-id/usb-QDU-Future_MainCtrl_"
+            "QDU-Future-MainCtrl-2D000F000E51333330353835-if02"
+        ),
+        description="USB CDC interface connected to the gimbal-board shared-topic UART",
+    )
+
+    start_ros2_libxr_node = Node(
+        condition=IfCondition(start_serial_bridge),
+        package="ros2_libxr",
+        executable="ros2_libxr_node",
+        name="rm_serial_driver",
+        output="screen",
+        parameters=[
+            {
+                "serial_device": serial_device,
+                "cmd_vel_topic": "/cmd_vel",
+            }
+        ],
+    )
+
+    declare_use_rotate_to_angle_cmd = DeclareLaunchArgument(
+        "use_rotate_to_angle",
+        default_value="True",
+        description="Launch the rotate_to_angle action server (pb_rotate_to_angle)",
+    )
+
     bringup_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(launch_dir, "bringup_launch.py")),
         launch_arguments={
@@ -200,6 +260,7 @@ def generate_launch_description():
             "use_composition": use_composition,
             "use_respawn": use_respawn,
             "use_relocalization": use_relocalization,
+            "use_rotate_to_angle": use_rotate_to_angle,
         }.items(),
     )
 
@@ -213,11 +274,17 @@ def generate_launch_description():
     )
 
     ld = LaunchDescription()
+    # The MVS SDK bundles an incompatible libusb that can prevent Point-LIO and
+    # other ROS nodes from loading. Keep those SDK paths out of this launch tree.
+    ld.add_action(OpaqueFunction(function=_sanitize_ros_library_path))
 
     # Declare the launch options
     ld.add_action(declare_namespace_cmd)
     ld.add_action(declare_slam_cmd)
     ld.add_action(declare_use_relocalization_cmd)
+    ld.add_action(declare_use_rotate_to_angle_cmd)
+    ld.add_action(declare_start_serial_bridge_cmd)
+    ld.add_action(declare_serial_device_cmd)
     ld.add_action(declare_world_cmd)
     ld.add_action(declare_map_yaml_cmd)
     ld.add_action(declare_prior_pcd_file_cmd)
@@ -233,6 +300,7 @@ def generate_launch_description():
     # Add the actions to launch all of the navigation nodes
     ld.add_action(start_robot_state_publisher_cmd)
     ld.add_action(start_livox_ros_driver2_node)
+    ld.add_action(start_ros2_libxr_node)
     ld.add_action(bringup_cmd)
     ld.add_action(joy_teleop_cmd)
     ld.add_action(rviz_cmd)

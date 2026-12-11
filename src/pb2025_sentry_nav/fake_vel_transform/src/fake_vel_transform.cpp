@@ -36,6 +36,7 @@ FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)
   this->declare_parameter<std::string>("input_cmd_vel_topic", "");
   this->declare_parameter<std::string>("output_cmd_vel_topic", "");
   this->declare_parameter<float>("init_spin_speed", 0.0);
+  this->declare_parameter<double>("velocity_scale", 1.0);
 
   this->get_parameter("robot_base_frame", robot_base_frame_);
   this->get_parameter("fake_robot_base_frame", fake_robot_base_frame_);
@@ -45,6 +46,7 @@ FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)
   this->get_parameter("input_cmd_vel_topic", input_cmd_vel_topic_);
   this->get_parameter("output_cmd_vel_topic", output_cmd_vel_topic_);
   this->get_parameter("init_spin_speed", spin_speed_);
+  this->get_parameter("velocity_scale", velocity_scale_);
 
   tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
 
@@ -148,9 +150,14 @@ geometry_msgs::msg::Twist FakeVelTransform::transformVelocity(
   const geometry_msgs::msg::Twist::SharedPtr & twist, float yaw_diff)
 {
   geometry_msgs::msg::Twist aft_tf_vel;
-  aft_tf_vel.angular.z = twist->angular.z + spin_speed_;
-  aft_tf_vel.linear.x = twist->linear.x * cos(yaw_diff) + twist->linear.y * sin(yaw_diff);
-  aft_tf_vel.linear.y = -twist->linear.x * sin(yaw_diff) + twist->linear.y * cos(yaw_diff);
+  aft_tf_vel.angular.z = twist->angular.z * velocity_scale_ + spin_speed_;
+  // 导航轴与底盘轴在零 yaw 时交换：Nav2 +x → 底盘 -y，Nav2 +y → 底盘 +x。
+  // ros2_libxr 的 vy_sign=-1 会再翻转输出 y，因此这里先按 (y, x) 交换轴，
+  // 再应用当前底盘 yaw 的坐标变换。
+  aft_tf_vel.linear.x =
+    velocity_scale_ * (twist->linear.y * cos(yaw_diff) + twist->linear.x * sin(yaw_diff));
+  aft_tf_vel.linear.y =
+    velocity_scale_ * (-twist->linear.y * sin(yaw_diff) + twist->linear.x * cos(yaw_diff));
   return aft_tf_vel;
 }
 

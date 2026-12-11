@@ -97,7 +97,7 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 50
+        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Best Effort
         Value: obstacle_scan
@@ -131,7 +131,7 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 50
+        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: sensor_scan
@@ -165,7 +165,7 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 50
+        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: terrain_map_ext
@@ -181,14 +181,13 @@ Visualization Manager:
       Topic:
         Depth: 1
         Durability Policy: Transient Local
-        Filter size: 50
+        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: map
       Update Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 50
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: map_updates
@@ -205,14 +204,13 @@ Visualization Manager:
           Topic:
             Depth: 1
             Durability Policy: Transient Local
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: global_costmap/costmap
           Update Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: global_costmap/costmap_updates
@@ -241,7 +239,7 @@ Visualization Manager:
           Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: plan
@@ -254,7 +252,7 @@ Visualization Manager:
           Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: global_costmap/published_footprint
@@ -272,14 +270,13 @@ Visualization Manager:
           Topic:
             Depth: 1
             Durability Policy: Transient Local
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: local_costmap/costmap
           Update Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: local_costmap/costmap_updates
@@ -308,7 +305,7 @@ Visualization Manager:
           Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: local_plan
@@ -323,7 +320,7 @@ Visualization Manager:
           Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: lookahead_point
@@ -336,7 +333,7 @@ Visualization Manager:
           Topic:
             Depth: 5
             Durability Policy: Volatile
-            Filter size: 50
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
             Value: local_costmap/published_footprint
@@ -351,7 +348,6 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 50
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: waypoints
@@ -375,7 +371,6 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 50
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: initialpose

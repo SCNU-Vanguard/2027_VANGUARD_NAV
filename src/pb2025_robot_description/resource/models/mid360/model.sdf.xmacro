@@ -31,7 +31,10 @@
 
       <sensor name="${prefix}mid360_lidar" type="gpu_lidar">
         <ignition_frame_id>${prefix}mid360</ignition_frame_id>
-        <pose>0 0 0.03 0 0 0</pose>
+        <!-- 射线原点 = link 原点 = 实测安装点 = IMU 原点。
+             原来抬到 0.03 m 上，起点在 mesh 顶面之外，会变成看不见的固定外参误差
+             （点云整体比 TF 高 3 cm，地面回波距离同步漂移）。 -->
+        <pose>0 0 0 0 0 0</pose>
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>${update_rate}</update_rate>
@@ -45,8 +48,77 @@
             </horizontal>
             <vertical>
               <samples>32</samples>
-              <min_angle>-0.12217304764</min_angle>
-              <max_angle>0.90757121104</max_angle>
+              <!-- 视场中心对准 +42.29°（原侧装角度），保留 mid360 原有 59° 垂直视场 -->
+              <min_angle>${42.29*pi/180-0.12217304764}</min_angle>
+              <max_angle>${42.29*pi/180+0.90757121104}</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>40.0</max>
+          </range>
+        </ray>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </sensor>
+    </link>
+  </xmacro_define_block>
+
+  <!-- 只提供 link/joint/sensor 定义的块：雷达传感器独立成 link（id 为 ${prefix}mid360），
+       不是 chassis 的子元素，因此不与原版 livox 块冲突（兼容 xmacro 生成与 SDF 直接解析两条链路）。
+       pose 为相对 parent（默认 base_footprint）的位姿 -->
+  <xmacro_define_block name="livox_link" params="prefix parent pose update_rate samples">
+    <joint name="${prefix}livox_joint" type="fixed">
+      <pose relative_to="${parent}">${pose}</pose>
+      <parent>${parent}</parent>
+      <child>${prefix}mid360</child>
+    </joint>
+    <link name="${prefix}mid360">
+      <pose relative_to="${prefix}livox_joint">0.0 0.0 0.0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.02 0 0 0</pose>
+        <xmacro_block name="inertia_cylinder" m="0.005" r="0.04" l="0.04" />
+      </inertial>
+      <visual name="visual">
+        <pose>0.0 0.0 0.0 0 0 ${pi}</pose>
+        <geometry>
+          <mesh>
+            <uri>model://mid360/meshes/mid360.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <sensor name="${prefix}mid360_imu" type="imu">
+        <ignition_frame_id>${prefix}mid360</ignition_frame_id>
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <visualize>true</visualize>
+      </sensor>
+
+      <sensor name="${prefix}mid360_lidar" type="gpu_lidar">
+        <ignition_frame_id>${prefix}mid360</ignition_frame_id>
+        <!-- 射线原点 = link 原点 = 实测安装点 = IMU 原点。
+             原来抬到 0.03 m 上，起点在 mesh 顶面之外，会变成看不见的固定外参误差
+             （点云整体比 TF 高 3 cm，地面回波距离同步漂移）。 -->
+        <pose>0 0 0 0 0 0</pose>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>${update_rate}</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>${samples}</samples>
+              <resolution>1.0</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>6.2831852</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>32</samples>
+              <min_angle>${42.29*pi/180-0.12217304764}</min_angle>
+              <max_angle>${42.29*pi/180+0.90757121104}</max_angle>
             </vertical>
           </scan>
           <range>

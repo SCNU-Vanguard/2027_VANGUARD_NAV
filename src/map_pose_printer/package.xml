@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>map_pose_printer</name>
+  <version>1.0.0</version>
+  <description>
+    实时打印 map -> base_footprint 的相对位姿（位置 x/y/z 与 yaw），用于确认定位是否收敛、
+    检查起点是否落在地图上的正确位置。参数化到 ROS 参数，可被 launch 复用。
+  </description>
+  <maintainer email="ros_ws@example.com">ros_ws</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>tf2_ros</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

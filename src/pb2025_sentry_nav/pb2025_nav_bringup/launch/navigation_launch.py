@@ -37,6 +37,7 @@ def generate_launch_description():
     container_name = LaunchConfiguration("container_name")
     container_name_full = (namespace, "/", container_name)
     use_respawn = LaunchConfiguration("use_respawn")
+    use_rotate_to_angle = LaunchConfiguration("use_rotate_to_angle")
     log_level = LaunchConfiguration("log_level")
 
     lifecycle_nodes = [
@@ -110,30 +111,43 @@ def generate_launch_description():
         description="Whether to respawn if a node crashes. Applied when composition is disabled.",
     )
 
-    declare_log_level_cmd = DeclareLaunchArgument(
-        "log_level", default_value="info", description="log level"
+    declare_use_rotate_to_angle_cmd = DeclareLaunchArgument(
+        "use_rotate_to_angle",
+        default_value="True",
+        description="Launch the rotate_to_angle action server (pb_rotate_to_angle)",
     )
 
-    # 自车点云剔除（见 zloc_bridge/scripts/cloud_self_filter.py）。
-    # 车体四周的八角围板会被自己的雷达扫到（0.179~0.317 m），不滤掉的话 terrain_analysis
-    # 会在车周打一圈障碍，局部代价地图直接失效。terrain_analysis(_ext) 的输入改到过滤后的
-    # 话题；point_lio 有自己的 blind:0.5，不经过这里。
-    start_cloud_self_filter_cmd = Node(
-        package="zloc_bridge",
-        executable="cloud_self_filter.py",
-        name="cloud_self_filter",
+    start_rotate_to_angle_cmd = Node(
+        condition=IfCondition(
+            PythonExpression(["not ", use_composition, " and ", use_rotate_to_angle])
+        ),
+        package="pb_rotate_to_angle",
+        executable="rotate_to_angle_server",
+        name="rotate_to_angle_server",
         output="screen",
         respawn=use_respawn,
         respawn_delay=2.0,
-        parameters=[
-            {
-                "use_sim_time": use_sim_time,
-                "input_topic": "registered_scan",
-                "odom_topic": "lidar_odometry",
-                "output_topic": "registered_scan_filtered",
-                "self_radius": 0.34,
-            }
+        parameters=[configured_params],
+        arguments=["--ros-args", "--log-level", log_level],
+    )
+
+    load_rotate_to_angle_composable = LoadComposableNodes(
+        condition=IfCondition(
+            PythonExpression([use_composition, " and ", use_rotate_to_angle])
+        ),
+        target_container=container_name_full,
+        composable_node_descriptions=[
+            ComposableNode(
+                package="pb_rotate_to_angle",
+                plugin="pb_rotate_to_angle::RotateToAngleServer",
+                name="rotate_to_angle_server",
+                parameters=[configured_params],
+            ),
         ],
+    )
+
+    declare_log_level_cmd = DeclareLaunchArgument(
+        "log_level", default_value="info", description="log level"
     )
 
     start_terrain_analysis_cmd = Node(
@@ -145,7 +159,6 @@ def generate_launch_description():
         respawn_delay=2.0,
         arguments=["--ros-args", "--log-level", log_level],
         parameters=[configured_params],
-        remappings=[("registered_scan", "registered_scan_filtered")],
     )
 
     start_terrain_analysis_ext_cmd = Node(
@@ -157,7 +170,6 @@ def generate_launch_description():
         respawn_delay=2.0,
         arguments=["--ros-args", "--log-level", log_level],
         parameters=[configured_params],
-        remappings=[("registered_scan", "registered_scan_filtered")],
     )
 
     load_nodes = GroupAction(
@@ -389,11 +401,13 @@ def generate_launch_description():
     ld.add_action(declare_container_name_cmd)
     ld.add_action(declare_use_respawn_cmd)
     ld.add_action(declare_log_level_cmd)
+    ld.add_action(declare_use_rotate_to_angle_cmd)
     # Add the actions to launch all of the navigation nodes
-    ld.add_action(start_cloud_self_filter_cmd)
     ld.add_action(start_terrain_analysis_cmd)
     ld.add_action(start_terrain_analysis_ext_cmd)
+    ld.add_action(start_rotate_to_angle_cmd)
     ld.add_action(load_nodes)
     ld.add_action(load_composable_nodes)
+    ld.add_action(load_rotate_to_angle_composable)
 
     return ld

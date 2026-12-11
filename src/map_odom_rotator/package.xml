@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>map_odom_rotator</name>
+  <version>1.0.0</version>
+  <description>
+    键盘微调 map->odom 的偏航角：按 q 逆时针转 1°，按 e 顺时针转 1°（角度到弧度的换算在节点内部完成）。
+    节点接管 map->odom 的发布权，以固定频率输出「外部基准 + 累计偏角」的变换，用于手动对齐地图/调试导航。
+  </description>
+  <maintainer email="ros_ws@example.com">ros_ws</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_msgs</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

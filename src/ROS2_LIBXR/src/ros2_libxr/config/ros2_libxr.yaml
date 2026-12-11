@@ -1,0 +1,91 @@
+/**:
+  ros__parameters:
+    # ---------------------------------------------------------------------
+    # 串口
+    # ---------------------------------------------------------------------
+    # serial_device 非空时按路径打开，否则按 USB VID/PID 查找。
+    # 云台板把共享话题挂在 usb_otg_hs_cdc2（第二个 USB CDC）上，整机 1D50:6199
+    # 会枚举出两个 CDC ACM；serial_interface 用来挑出第二个口（留空取第一个匹配）。
+    # 更稳的做法是填 /dev/serial/by-id/usb-QDU-Future_...-if02 之类的固定路径。
+    #
+    # 注意：写在 by-id 里的序列号只属于一块板子，换板子/换 USB 口后该路径永久失效。
+    # 这种情况下节点会按 serial_id_hint 在本机重新找同族设备（优先 serial_if_suffix），
+    # 所以 serial_device 留空即可；想固定就填自动识别后打日志里的那个路径。
+    serial_device: ""
+    serial_vid: "1D50"
+    serial_pid: "6199"
+    serial_interface: ""
+    # by-id 里用来认板子的产品名片段；留空表示不按名字过滤
+    serial_id_hint: "QDU-Future_MainCtrl"
+    # 共享话题所在的 CDC 控制接口后缀，by-id 里表现为 -if02
+    serial_if_suffix: "-if02"
+    # 串口一直找不到时，等这么久打一次带排查步骤的 ERROR（之后仍每秒重试，不阻塞节点）；
+    # <= 0 表示只保留每秒一条 WARN
+    serial_wait_timeout_sec: 15.0
+
+    # CDC ACM 不真正使用波特率，但 LibXR 的 serial 层仍要求一个合法值
+    baudrate: 115200
+
+    # 云台 TF / joint_states 的发布频率。云台转得比底盘快，单独给高一点的频率，
+    # 否则导航的 base 帧（gimbal_yaw）会明显滞后。
+    gimbal_pub_rate_hz: 50.0
+
+    # chassis_data 周期刷新参数：仅在收到新鲜 /cmd_vel 后按此频率刷新。
+    tx_rate_hz: 20.0
+    cmd_vel_timeout: 0.25
+
+    # ---------------------------------------------------------------------
+    # /cmd_vel → chassis_data
+    # ---------------------------------------------------------------------
+    #   vx = linear.x
+    #   vy = vy_sign * linear.y   （默认 -1，与 auto_aim_debug 里 (vx, -vy) 一致）
+    #   w  = w_sign  * angular.z
+    # 实车方向不对时改这两个符号即可，不用重编译。
+    vy_sign: -1.0
+    w_sign: 1.0
+
+    # ---------------------------------------------------------------------
+    # gimbal_quat → 导航 TF
+    # ---------------------------------------------------------------------
+    # gimbal_quat 是云台板 AHRS 的姿态：roll/pitch 相对重力，yaw 相对上电朝向，
+    # 不是「相对底盘」的关节角。zero_on_start 把第一帧当零位，让 gimbal_yaw
+    # 在上电瞬间与底盘对齐；若云台固定偏装，再调 yaw_offset_rad 补偿。
+    yaw_sign: 1.0
+    pitch_sign: 1.0
+    yaw_offset_rad: 0.0
+    pitch_offset_rad: 0.0
+    zero_on_start: true
+
+    # 输出开关：
+    #   publish_gimbal_tf   —— 直接把姿态发成 /tf（chassis→gimbal_yaw→gimbal_pitch）
+    #   publish_static_tf   —— 发 base_footprint→chassis、chassis→lidar 两条静态 TF
+    #   publish_joint_state —— 发 serial/gimbal_joint_state（给 robot_state_publisher 用）
+    # 注意：publish_gimbal_tf 和 robot_state_publisher 不能同时接管 gimbal_yaw，
+    # 否则同一对父子帧有两个发布者。用 RSP（use_robot_state_pub:=true）时把
+    # publish_gimbal_tf 设 false，只留 joint_states；反之保持默认。
+    publish_gimbal_tf: true
+    publish_static_tf: true
+    publish_joint_state: true
+
+    # 坐标系名，必须与 URDF / nav2 参数一致
+    base_frame: "base_footprint"
+    chassis_frame: "chassis"
+    gimbal_yaw_frame: "gimbal_yaw"      # nav2 的 robot_base_frame
+    gimbal_pitch_frame: "gimbal_pitch"
+    lidar_frame: "front_mid360"         # point_lio / sensor_scan_generation 的 lidar_frame
+
+    # 安装尺寸，取自 pb2025_robot_description/resource/xmacro/pb2025_sentry_robot.sdf.xmacro
+    chassis_z: 0.08094        # base_footprint → chassis
+    gimbal_yaw_z: 0.131       # chassis → gimbal_yaw
+    gimbal_pitch_z: 0.181     # gimbal_yaw → gimbal_pitch
+
+    # 雷达与底盘固连（不随云台转）：前 55.76 mm、右 156.89 mm、上 133.61 mm；
+    # 半圆球朝车体右侧外倾 15°，因此 rpy = (-15°, 0, 180°)
+    lidar_mount_xyz: [0.05576, -0.15689, 0.13361]
+    lidar_mount_rpy: [-0.26179939, 0.0, 3.14159265]
+
+    # ---------------------------------------------------------------------
+    # ROS 侧话题名
+    # ---------------------------------------------------------------------
+    cmd_vel_topic: "/cmd_vel"
+    gimbal_telec_state_topic: "/gimbal_telec_state"

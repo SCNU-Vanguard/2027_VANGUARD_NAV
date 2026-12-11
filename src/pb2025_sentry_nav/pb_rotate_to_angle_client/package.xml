@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>pb_rotate_to_angle_client</name>
+  <version>1.0.0</version>
+  <description>
+    Interactive action client for pb_rotate_to_angle. Publishes a heartbeat on
+    /gimbal_telec_state (1) before rotating the chassis to a user supplied angle,
+    then sends 0 once the action has finished.
+  </description>
+  <maintainer email="ros_ws@example.com">ros_ws</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>pb_rotate_to_angle</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

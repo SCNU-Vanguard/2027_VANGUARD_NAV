@@ -5,19 +5,13 @@
     <RecoveryNode name="NavigateRecovery"
                   number_of_retries="10">
       <PipelineSequence name="NavigateWithReplanning">
-        <RateController hz="1.0">
+        <RateController hz="3.0">
           <RecoveryNode name="ComputePathThroughPoses"
                         number_of_retries="1">
-            <!-- RemovePassedGoals: 重规划前先把已通过/已到达的途经点从 goals 列表里剔除。
-                 缺了这一个节点，机器人越过第一个点后每次重规划仍会以第一个点为起点规划，
-                 于是路径会掉头回到第一个点（来回拉锯）。radius 应 >= controller 的
-                 xy_goal_tolerance(0.7)，否则切内弯通过的点不会被剔除。 -->
             <ReactiveSequence>
               <RemovePassedGoals input_goals="{goals}"
                                  output_goals="{goals}"
-                                 radius="1.0"
-                                 global_frame="map"
-                                 robot_base_frame="gimbal_yaw_fake"/>
+                                 radius="0.7"/>
               <ComputePathThroughPoses goals="{goals}"
                                        path="{path}"
                                        planner_id="GridBased"/>

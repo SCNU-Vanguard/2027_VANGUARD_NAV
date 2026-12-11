@@ -18,8 +18,8 @@ point_lio:
     init_map_size: 10
     point_filter_num: 8                                 # Options: 4, 3
     space_down_sample: True
-    filter_size_surf: 0.2                               # Options: 0.5, 0.3, 0.2, 0.15, 0.1
-    filter_size_map: 0.2                                # Options: 0.5, 0.3, 0.15, 0.1
+    filter_size_surf: 0.05                               # Options: 0.5, 0.3, 0.2, 0.15, 0.1
+    filter_size_map: 0.15                                # Options: 0.5, 0.3, 0.15, 0.1
     ivox_nearby_type: 18                                # Options: 0, 6, 18, 26
     runtime_pos_log_enable: False                       # Option: True
 
@@ -64,8 +64,19 @@ point_lio:
       plane_thr: 0.1                                    # 0.05, the threshold for plane criteria, the smaller, the flatter a plane
       match_s: 81.0
       ivox_grid_resolution: 0.5
-      gravity: [0.0, 0.5305473804473877, -0.8383715748786926]            # gravity to be aligned
-      gravity_init: [0.0, 0.5305473804473877, -0.8383715748786926]       # preknown gravity in the first IMU body frame, use when imu_en is False or start from a non-stationary state
+      gravity: [-0.01853, 0.27682, -0.96075]   # gravity to be aligned（本车实测，雷达系）
+      gravity_init: [-0.01853, 0.27682, -0.96075]    # preknown gravity in the first IMU body frame
+      # 本文件 acc_norm=1.0（g 为单位），故填单位向量；若改 m/s²（acc_norm=9.81）整体乘 9.81。
+      # 实测（静止 300 帧）：acc = [0.0185, -0.2756, +0.9565] g，归一化 [0.0185, -0.2768, +0.9608]，
+      # gravity = -acc ⇒ [-0.0185, +0.2768, -0.9607]。对应绕雷达 +x 的 roll = -16.1°，
+      # 与 xmacro 的 roll=-15°（结构值）一致，残差来自支架加工/地面。
+      # 关键：yaw 在重力上不可观。yaw=180 + roll=-15 与 yaw=0 + roll=+15 给出一模一样的重力，
+      # 但只有前者能让 odom→base_footprint 保持水平（后者实测 -30.4°）。
+      # 符号规矩：gravity.y 与 xmacro.roll 的符号【相同】（roll 负 ⇒ y 正）。
+      #     取值规则：静止时采集 livox/imu，mean_acc 归一化后【取负】即本组参数；
+      #     唯一的外部实测项是 x 分量（本机 IMU 相对重力的 pitch 残差），本机实测接近 0 故填 0。
+      #     参考：另一台车实测 x=0.0123（0.73° pitch），换车必须用 tools/imu_gravity_calib.py 重标，不要照抄。
+      #     历史值 [0, +0.258819, -0.965926] 对应左侧倾的旧装位，已不适用。
       extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
       extrinsic_R: [ 1.0, 0.0, 0.0,
                      0.0, 1.0, 0.0,
@@ -122,13 +133,13 @@ terrain_analysis:
     minDyObsPointNum: 1
     noDataObstacle: False               # treat no data as obstacle
     noDataBlockSkipNum: 0
-    minBlockPointNum: 10
+    minBlocointNum: 10
     vehicleHeight: 0.5                  # 小于车辆高度的点才会进行处理
     voxelPointUpdateThre: 100
     voxelTimeUpdateThre: 1.0
     minRelZ: -1.5                       # min_rel_z 以及 max_rel_z 限制了有效点云点的Z值范围，用于对天花板和地板进行处理
-    maxRelZ: 0.5
-    disRatioZ: 0.2                      # Z 值的最大最小范围由这两个值决定，但是并不等于这两个值，是有一个比例关系的，距离机器人越远，限定范围就越大，这其中考虑了坡度
+    maxRelZ: 0.11                       # 相对雷达（lidar_odometry 的 z）最高只处理 0.11 m 的点：高于雷达 11 cm 的点云直接丢弃，不参与通过代价计算（原来 0.5）
+    disRatioZ: 0.0                      # Z 值的最大最小范围由这两个值决定，但是并不等于这两个值，是有一个比例关系的，距离机器人越远，限定范围就越大，这其中考虑了坡度；置 0 保证任意距离都严格按 0.11 m 卡高度（原来 0.2）
 
 terrain_analysis_ext:
   ros__parameters:
@@ -142,8 +153,8 @@ terrain_analysis_ext:
     voxelPointUpdateThre: 100
     voxelTimeUpdateThre: 2.0
     lowerBoundZ: -1.5
-    upperBoundZ: 0.5
-    disRatioZ: 0.2
+    upperBoundZ: 0.11                   # 同 terrain_analysis 的 maxRelZ：高于雷达 11 cm 的点云不进入全局代价计算（原来 0.5）
+    disRatioZ: 0.0                      # 与 upperBoundZ 配合，任意距离都严格按 0.11 m 卡高度（原来 0.2）
     checkTerrainConn: False
     terrainUnderVehicle: -0.75
     terrainConnThre: 0.5
@@ -160,14 +171,32 @@ fake_vel_transform:
     output_cmd_vel_topic: "cmd_vel"
     cmd_spin_topic: "cmd_spin"
     init_spin_speed: 3.14
+    velocity_scale: 0.5
+
+# /rotate_to_angle 使用弧度目标；速度 PI 通过 target_euler.yaw_dot 输出 rad/s。
+rotate_to_angle_server:
+  ros__parameters:
+    use_sim_time: False
+    map_frame: "map"
+    base_frame: "base_footprint"
+    target_topic: "target_euler"          # gimbal_interfaces/msg/HostGimbalTarget
+    kp: 1.3726646                         # PI 比例增益 [1/s]
+    ki: 0.1                                # PI 积分增益 [1/s^2]
+    integral_limit: 0.08726646             # 积分输出限幅 [rad/s]
+    max_speed: 1.1708                  # 最大云台速度 [rad/s]
+    control_frequency: 50.0                # [Hz]
+    tolerance: 0.0349                  # 到位误差 [rad]
+    timeout: 10000.0                       # [s]
+    transform_timeout: 0.05                # [s]
+
 
 # NOTE: small_gicp_relocalization is DISABLED when launched with `use_relocalization:=False`
-# (default for reality launch is still True). When disabled, a static identity tf (map->odom)
-# is published instead, so the odom origin coincides with the map origin and only point_lio
-# odometry drifts. To re-enable it, launch with `use_relocalization:=True` and uncomment below.
+# (the default for rm_navigation_reality_launch.py). When disabled, a static identity tf
+# (map->odom) is published instead, so the odom origin coincides with the map origin and
+# only point_lio odometry drifts.
+# To re-enable it, launch with `use_relocalization:=True` and uncomment below.
 # small_gicp_relocalization:
 #   ros__parameters:
-#     enable_relocalization: true
 #     use_sim_time: False
 #     num_threads: 4
 #     num_neighbors: 20
@@ -353,7 +382,7 @@ controller_server:
     general_goal_checker:
       stateful: True
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.15
+      xy_goal_tolerance: 0.05
       yaw_goal_tolerance: 6.28
     FollowPath:
       plugin: "pb_omni_pid_pursuit_controller::OmniPidPursuitController"
@@ -374,8 +403,8 @@ controller_server:
       use_interpolation: false
       use_rotate_to_heading: false
       use_rotate_to_heading_treshold: 0.1
-      min_approach_linear_velocity: 0.5
-      approach_velocity_scaling_dist: 1.0
+      min_approach_linear_velocity: 0.9
+      approach_velocity_scaling_dist: 0.6
       v_linear_min: -2.5
       v_linear_max: 2.5
       v_angular_min: -3.0
@@ -423,7 +452,7 @@ local_costmap:
           # '<robot_namespace>' keyword shall be replaced with 'namespace' where user defined.
           # It doesn't need to start with '/'
           topic: <robot_namespace>/terrain_map
-          sensor_frame: front_mid360
+          sensor_frame: odom
           min_obstacle_height: 0.0
           max_obstacle_height: 2.0
           obstacle_max_range: 5.0
@@ -433,8 +462,8 @@ local_costmap:
         map_subscribe_transient_local: True
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 4.0
-        inflation_radius: 0.7
+        cost_scaling_factor: 5.0
+        inflation_radius: 0.25
       always_send_full_costmap: False
 
 global_costmap:
@@ -471,7 +500,7 @@ global_costmap:
           # '<robot_namespace>' keyword shall be replaced with 'namespace' where user defined.
           # It doesn't need to start with '/'
           topic: <robot_namespace>/terrain_map_ext
-          sensor_frame: front_mid360
+          sensor_frame: odom
           min_obstacle_height: 0.0
           max_obstacle_height: 2.0
           obstacle_max_range: 10.0
@@ -481,8 +510,8 @@ global_costmap:
         map_subscribe_transient_local: True
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 4.0
-        inflation_radius: 0.7
+        cost_scaling_factor: 5.0
+        inflation_radius: 0.25
       always_send_full_costmap: False
 
 # The yaml_filename does not need to be specified since it going to be set by defaults in launch.
@@ -505,7 +534,6 @@ planner_server:
     use_sim_time: False
     expected_planner_frequency: 10.0
     planner_plugins: ["GridBased"]
-    transform_tolerance: 0.5
     GridBased:
       plugin: "nav2_theta_star_planner/ThetaStarPlanner" # In Iron and older versions, "/" was used instead of "::"
       how_many_corners: 8

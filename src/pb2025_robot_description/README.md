@@ -49,8 +49,10 @@ git clone https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_robot_descripti
 vcs import --recursive < dependencies.repos
 ```
 
+安装机器人描述 launch 使用的 Python 依赖（必须使用与 ROS 2 launch 相同的 Python 解释器）：
+
 ```bash
-pip install xmacro
+python3 -m pip install --user xmacro
 ```
 
 ### 2.3 Build

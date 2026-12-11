@@ -26,8 +26,6 @@ from launch_ros.descriptions import ParameterFile
 from nav2_common.launch import RewrittenYaml
 
 
-
-
 def generate_launch_description():
     # Get the launch directory
     bringup_dir = get_package_share_directory("pb2025_nav_bringup")
@@ -36,10 +34,6 @@ def generate_launch_description():
     # Create the launch configuration variables
     namespace = LaunchConfiguration("namespace")
     slam = LaunchConfiguration("slam")
-    use_relocalization = LaunchConfiguration("use_relocalization")
-    use_zloc = LaunchConfiguration("use_zloc")
-    zloc_config = LaunchConfiguration("zloc_config")
-    zloc_prior_map = LaunchConfiguration("zloc_prior_map")
     world = LaunchConfiguration("world")
     map_yaml_file = LaunchConfiguration("map")
     prior_pcd_file = LaunchConfiguration("prior_pcd_file")
@@ -50,13 +44,8 @@ def generate_launch_description():
     use_respawn = LaunchConfiguration("use_respawn")
     rviz_config_file = LaunchConfiguration("rviz_config_file")
     use_rviz = LaunchConfiguration("use_rviz")
-    use_costmap_transformer = LaunchConfiguration("use_costmap_transformer")
-    costmap_transformer_tx = LaunchConfiguration("costmap_transformer_tx")
-    costmap_transformer_ty = LaunchConfiguration("costmap_transformer_ty")
-    costmap_transformer_tz = LaunchConfiguration("costmap_transformer_tz")
-    costmap_transformer_roll = LaunchConfiguration("costmap_transformer_roll")
-    costmap_transformer_pitch = LaunchConfiguration("costmap_transformer_pitch")
-    costmap_transformer_yaw = LaunchConfiguration("costmap_transformer_yaw")
+    use_relocalization = LaunchConfiguration("use_relocalization")
+    use_rotate_to_angle = LaunchConfiguration("use_rotate_to_angle")
 
     configured_params = ParameterFile(
         RewrittenYaml(
@@ -79,41 +68,6 @@ def generate_launch_description():
         "slam",
         default_value="False",
         description="Whether run a SLAM. If True, it will disable small_gicp and send static tf (map->odom)",
-    )
-
-    declare_use_relocalization_cmd = DeclareLaunchArgument(
-        "use_relocalization",
-        default_value="False",
-        description=(
-            "Whether to run small_gicp_relocalization. If False (default), small_gicp is not "
-            "launched and a static identity tf (map->odom) is published, so that the odom origin "
-            "coincides with the map origin and only point_lio odometry drifts."
-        ),
-    )
-
-    declare_use_zloc_cmd = DeclareLaunchArgument(
-        "use_zloc",
-        default_value="False",
-        description=(
-            "用 Z-Localization 后端替换 small_gicp 作为 map→odom 的唯一来源。"
-            "启用后 small_gicp 与静态 map→odom 都不再启动。"
-        ),
-    )
-
-    declare_zloc_config_cmd = DeclareLaunchArgument(
-        "zloc_config",
-        default_value=os.path.join(
-            bringup_dir, "config", "simulation", "zloc_backend.yaml"
-        ),
-        description="Z-Localization 后端配置文件路径",
-    )
-
-    declare_zloc_prior_map_cmd = DeclareLaunchArgument(
-        "zloc_prior_map",
-        default_value=os.path.join(
-            bringup_dir, "pcd", "simulation", "rmuc_2026_bundle"
-        ),
-        description="Z-Localization 先验地图包目录",
     )
 
     declare_world_cmd = DeclareLaunchArgument(
@@ -184,46 +138,14 @@ def generate_launch_description():
         "use_rviz", default_value="True", description="Whether to start RVIZ"
     )
 
-    declare_use_costmap_transformer_cmd = DeclareLaunchArgument(
-        "use_costmap_transformer",
-        default_value="False",
-        description="Whether to enable costmap transformer",
-    )
-
-    declare_costmap_transformer_tx_cmd = DeclareLaunchArgument(
-        "costmap_transformer_tx",
-        default_value="0.0",
-        description="Costmap transformer translation X (meters)",
-    )
-
-    declare_costmap_transformer_ty_cmd = DeclareLaunchArgument(
-        "costmap_transformer_ty",
-        default_value="0.0",
-        description="Costmap transformer translation Y (meters)",
-    )
-
-    declare_costmap_transformer_tz_cmd = DeclareLaunchArgument(
-        "costmap_transformer_tz",
-        default_value="0.0",
-        description="Costmap transformer translation Z (meters)",
-    )
-
-    declare_costmap_transformer_roll_cmd = DeclareLaunchArgument(
-        "costmap_transformer_roll",
-        default_value="0.0",
-        description="Costmap transformer rotation roll (radians)",
-    )
-
-    declare_costmap_transformer_pitch_cmd = DeclareLaunchArgument(
-        "costmap_transformer_pitch",
-        default_value="0.0",
-        description="Costmap transformer rotation pitch (radians)",
-    )
-
-    declare_costmap_transformer_yaw_cmd = DeclareLaunchArgument(
-        "costmap_transformer_yaw",
-        default_value="0.0",
-        description="Costmap transformer rotation yaw (radians)",
+    declare_use_relocalization_cmd = DeclareLaunchArgument(
+        "use_relocalization",
+        default_value="True",
+        description=(
+            "Whether to run small_gicp_relocalization. If False, small_gicp is not launched and a "
+            "static identity tf (map->odom) is published instead, so that the odom origin "
+            "coincides with the map origin."
+        ),
     )
 
     start_velodyne_convert_tool = Node(
@@ -245,6 +167,12 @@ def generate_launch_description():
         }.items(),
     )
 
+    declare_use_rotate_to_angle_cmd = DeclareLaunchArgument(
+        "use_rotate_to_angle",
+        default_value="True",
+        description="Launch the rotate_to_angle action server (pb_rotate_to_angle)",
+    )
+
     bringup_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(launch_dir, "bringup_launch.py")),
         launch_arguments={
@@ -258,9 +186,7 @@ def generate_launch_description():
             "use_composition": use_composition,
             "use_respawn": use_respawn,
             "use_relocalization": use_relocalization,
-            "use_zloc": use_zloc,
-            "zloc_config": zloc_config,
-            "zloc_prior_map": zloc_prior_map,
+            "use_rotate_to_angle": use_rotate_to_angle,
         }.items(),
     )
 
@@ -273,34 +199,11 @@ def generate_launch_description():
         }.items(),
     )
 
-    costmap_transformer_cmd = Node(
-        package="costmap_transformer",
-        executable="costmap_transformer_node",
-        name="costmap_transformer",
-        output="screen",
-        condition=IfCondition(use_costmap_transformer),
-        parameters=[
-            {"input_topic": [namespace, "/global_costmap/costmap"]},
-            {"output_topic": [namespace, "/global_costmap/costmap_transformed"]},
-            {"output_frame_id": "map"},
-            {"translation_x": costmap_transformer_tx},
-            {"translation_y": costmap_transformer_ty},
-            {"translation_z": costmap_transformer_tz},
-            {"rotation_roll": costmap_transformer_roll},
-            {"rotation_pitch": costmap_transformer_pitch},
-            {"rotation_yaw": costmap_transformer_yaw},
-        ],
-    )
-
     ld = LaunchDescription()
 
     # Declare the launch options
     ld.add_action(declare_namespace_cmd)
     ld.add_action(declare_slam_cmd)
-    ld.add_action(declare_use_relocalization_cmd)
-    ld.add_action(declare_use_zloc_cmd)
-    ld.add_action(declare_zloc_config_cmd)
-    ld.add_action(declare_zloc_prior_map_cmd)
     ld.add_action(declare_world_cmd)
     ld.add_action(declare_map_yaml_cmd)
     ld.add_action(declare_prior_pcd_file_cmd)
@@ -311,19 +214,13 @@ def generate_launch_description():
     ld.add_action(declare_rviz_config_file_cmd)
     ld.add_action(declare_use_rviz_cmd)
     ld.add_action(declare_use_respawn_cmd)
-    ld.add_action(declare_use_costmap_transformer_cmd)
-    ld.add_action(declare_costmap_transformer_tx_cmd)
-    ld.add_action(declare_costmap_transformer_ty_cmd)
-    ld.add_action(declare_costmap_transformer_tz_cmd)
-    ld.add_action(declare_costmap_transformer_roll_cmd)
-    ld.add_action(declare_costmap_transformer_pitch_cmd)
-    ld.add_action(declare_costmap_transformer_yaw_cmd)
+    ld.add_action(declare_use_relocalization_cmd)
+    ld.add_action(declare_use_rotate_to_angle_cmd)
 
     # Add the actions to launch all of the navigation nodes
     ld.add_action(start_velodyne_convert_tool)
     ld.add_action(bringup_cmd)
     ld.add_action(joy_teleop_cmd)
-    ld.add_action(costmap_transformer_cmd)
     ld.add_action(rviz_cmd)
 
     return ld

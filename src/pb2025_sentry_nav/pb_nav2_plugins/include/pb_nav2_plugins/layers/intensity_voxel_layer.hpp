@@ -38,24 +38,24 @@ class IntensityVoxelLayer : public nav2_costmap_2d::ObstacleLayer
 public:
   IntensityVoxelLayer() : voxel_grid_(0, 0, 0)
   {
-    // this is the unsigned char* member of parent class's parent class Costmap2D.
-    costmap_ = nullptr;
+    costmap_ = NULL;  // this is the unsigned char* member of parent class's parent class Costmap2D.
   }
 
-  ~IntensityVoxelLayer() override;
+  virtual ~IntensityVoxelLayer();
 
-  void onInitialize() override;
-  void updateBounds(
+  virtual void onInitialize();
+  virtual void updateBounds(
     double robot_x, double robot_y, double robot_yaw, double * min_x, double * min_y,
-    double * max_x, double * max_y) override;
+    double * max_x, double * max_y);
 
-  void updateOrigin(double new_origin_x, double new_origin_y) override;
-  void matchSize() override;
-  void reset() override;
-  bool isClearable() override { return false; }
+  void updateOrigin(double new_origin_x, double new_origin_y);
+  bool isDiscretized() { return true; }
+  virtual void matchSize();
+  virtual void reset();
+  virtual bool isClearable() { return false; }
 
 protected:
-  void resetMaps() override;
+  virtual void resetMaps();
   void updateFootprint(
     double robot_x, double robot_y, double robot_yaw, double * min_x, double * min_y,
     double * max_x, double * max_y);

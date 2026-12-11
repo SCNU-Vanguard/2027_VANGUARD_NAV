@@ -1,0 +1,15 @@
+# Absolute yaw target in map frame, radians; positive is clockwise.
+float32 target_angle_rad
+---
+bool success
+bool timed_out
+float32 target_angle_rad
+float32 final_angle_rad
+float32 residual_error_rad
+string message
+---
+float32 current_angle_rad
+float32 target_angle_rad
+float32 error_rad
+float32 commanded_gimbal_yaw_rad
+float32 commanded_gimbal_yaw_dot_rad_s
